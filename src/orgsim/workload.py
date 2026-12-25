@@ -38,7 +38,7 @@ class Job(BaseModel):
     gpus: PositiveInt
     runtime: PositiveInt  # ground truth: only the engine, evaluator and oracle policies see it
     estimate: PositiveInt  # advisory runtime estimate, visible to every policy
-    colocated: bool = Field(default=False, strict=True)  # needs all its GPUs on one node
+    colocated: bool = Field(default=False, strict=True)  # needs as few nodes as possible
 
 
 class Workload(BaseModel):

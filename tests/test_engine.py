@@ -95,7 +95,10 @@ def test_jobs_needing_every_gpu_run_one_at_a_time(policy):
 
 HAND_WORKED = {
     "fifo": ({0: 0, 1: 10, 2: 15, 3: 15, 4: 19}, 14.6),
+    "fifo_skip": ({0: 0, 1: 10, 2: 2, 3: 6, 4: 15}, 9.4),
     "easy_backfill": ({0: 0, 1: 10, 2: 2, 3: 15, 4: 18}, 11.8),
+    "easy_sjbf": ({0: 0, 1: 10, 2: 2, 3: 15, 4: 18}, 11.8),
+    "conservative_backfill": ({0: 0, 1: 10, 2: 2, 3: 15, 4: 18}, 11.8),
     "sjf_estimate": ({0: 0, 1: 12, 2: 17, 3: 17, 4: 10}, 14.0),
     "sjf_skip": ({0: 0, 1: 12, 2: 2, 3: 6, 4: 10}, 8.8),
     "sjf_oracle": ({0: 0, 1: 15, 2: 2, 3: 12, 4: 10}, 10.6),
@@ -118,7 +121,7 @@ def test_hand_worked_example_separates_every_policy(policy):
 
 def test_reservation_arithmetic():
     # 1 free now; +2 at t=10, +3 at t=20. Needing 5 waits until 20 and leaves 1 spare.
-    head = lambda gpus: JobView(0, 0, gpus, 1, False)  # noqa: E731
+    head = lambda gpus: JobView(0, 0, gpus, 1, 1)  # noqa: E731
     assert reserve(0, head(5), [1], [(20, {0: 3}), (10, {0: 2})]) == Reservation(20, (6,))
     # Every release at the shadow time counts towards the spare GPUs.
     assert reserve(0, head(2), [1], [(10, {0: 1}), (10, {0: 4})]) == Reservation(10, (6,))
@@ -149,6 +152,38 @@ def test_backfill_may_end_exactly_at_the_shadow_time_but_not_after():
 def test_backfill_accounts_for_jobs_started_in_the_same_call():
     jobs = workload((0, 3, 10), (0, 4, 5), (0, 1, 8), (0, 1, 9))
     assert starts(run(jobs, 4, "easy_backfill")[0]) == {0: 0, 1: 10, 2: 0, 3: 15}
+
+
+def test_skip_ahead_fifo_passes_a_blocked_job_and_reserves_nothing_for_it():
+    """Job 1 needs all 4 GPUs. Job 2 slips past it and then keeps it waiting to 22, not 10."""
+    jobs = workload((0, 3, 10), (1, 4, 5), (2, 1, 20))
+    assert starts(run(jobs, 4, "fifo_skip")[0]) == {0: 0, 1: 22, 2: 2}
+    assert starts(run(jobs, 4, "easy_backfill")[0]) == {0: 0, 1: 10, 2: 15}
+
+
+def test_shortest_first_backfilling_changes_only_who_fills_the_gap():
+    """Job 1 is promised 10. The one spare GPU can finish job 2 (8 s) or job 3 (3 s) before then,
+    not both: 8 + 3 > 9. EASY takes the first to arrive, EASY-SJBF the shorter one."""
+    jobs = workload((0, 3, 10), (1, 4, 5), (1, 1, 8), (1, 1, 3))
+    assert starts(run(jobs, 4, "easy_backfill")[0]) == {0: 0, 1: 10, 2: 1, 3: 15}
+    assert starts(run(jobs, 4, "easy_sjbf")[0]) == {0: 0, 1: 10, 2: 15, 3: 1}
+
+
+def test_conservative_backfilling_protects_every_waiting_job_not_only_the_first():
+    """Job 1 is promised 10 and job 2 is promised 20. Job 3 would run from 2 to 22.
+
+    That does not disturb job 1, which leaves one GPU spare, so EASY starts job 3 and pushes
+    job 2 to 22. Conservative backfilling keeps job 2's promise and makes job 3 wait to 30.
+    """
+    jobs = workload((0, 2, 10), (1, 3, 10), (1, 4, 10), (2, 1, 20))
+    assert starts(run(jobs, 4, "easy_backfill")[0]) == {0: 0, 1: 10, 2: 22, 3: 2}
+    assert starts(run(jobs, 4, "conservative_backfill")[0]) == {0: 0, 1: 10, 2: 20, 3: 30}
+
+
+def test_conservative_backfilling_moves_jobs_up_when_one_ends_early():
+    """Job 0 was expected to hold 3 GPUs to 10 but ends at 4, so job 1 starts then."""
+    jobs = workload((0, 3, 4, 10), (1, 4, 5), (2, 1, 9))
+    assert starts(run(jobs, 4, "conservative_backfill")[0]) == {0: 0, 1: 4, 2: 9}
 
 
 def test_wide_job_starves_under_sjf_skip_but_not_easy():
@@ -270,4 +305,4 @@ def test_only_the_labelled_oracle_receives_runtimes():
     spy = Spy()
     spy.oracle = True
     simulate(workload((0, 1, 7, 9)), 1, spy)
-    assert spy.states[0].pending == (OracleJobView(0, 0, 1, 9, False, 7),)
+    assert spy.states[0].pending == (OracleJobView(0, 0, 1, 9, 1, 7),)

@@ -8,6 +8,7 @@ from helpers import starts, workload
 from hypothesis import given, settings
 from hypothesis import strategies as st
 
+from orgsim.bound import mean_jct_bound
 from orgsim.engine import simulate
 from orgsim.evaluation import audit, compute_metrics, fragmented_time
 from orgsim.placement import PLACEMENTS, fits, place
@@ -28,7 +29,7 @@ def workloads(max_size: int = 12, estimate=None) -> st.SearchStrategy[Workload]:
 
 
 # Clusters with GPUS GPUs in total, so one-node results bound the others.
-CLUSTERS = [(4,), (2, 2), (3, 1), (1, 1, 2)]
+CLUSTERS = [(4,), (2, 2), (3, 1), (1, 1, 2), (1, 1, 1, 1)]
 
 
 @st.composite
@@ -36,7 +37,7 @@ def scenarios(draw, **options) -> tuple[Workload, tuple[int, ...], str]:
     """A workload, a cluster it can run on, and a placement rule."""
     nodes = draw(st.sampled_from(CLUSTERS))
     jobs = tuple(
-        job.model_copy(update={"colocated": job.gpus <= max(nodes) and draw(st.booleans())})
+        job.model_copy(update={"colocated": draw(st.booleans())})
         for job in draw(workloads(**options)).jobs
     )
     return Workload(jobs=jobs), nodes, draw(st.sampled_from(sorted(PLACEMENTS)))
@@ -99,7 +100,7 @@ class RecordingEasy(EasyBackfill):
             free = list(state.free_by_node)
             for i in started:
                 job = by_id[i]
-                allocation = place(job.gpus, job.colocated, free, state.placement)
+                allocation = place(job.gpus, job.max_nodes, free, state.placement)
                 free = [count - allocation.get(node, 0) for node, count in enumerate(free)]
                 running.append((state.now + job.estimate, allocation))
             promise = reserve(state.now, rest[0], free, running).shadow_time
@@ -113,6 +114,22 @@ def test_easy_never_breaks_a_reservation_if_no_estimate_is_too_low(scenario):
     policy = RecordingEasy()
     actual = starts(simulate(jobs, nodes, policy, placement=rule))
     assert all(actual[job_id] <= promise for job_id, promise in policy.promised.items())
+
+
+@given(jobs=workloads(max_size=25, estimate=st.just(0)))
+def test_conservative_backfilling_keeps_every_promise_when_estimates_are_exact(jobs):
+    """By definition each arriving job is promised the earliest gap that moves no earlier job.
+    With exact estimates nothing ends early, so those promises are the whole schedule."""
+    used = [0] * (16 + 25 * 10)
+    promised = {}
+    for job in jobs.jobs:
+        start = job.submit_time
+        while any(used[t] + job.gpus > GPUS for t in range(start, start + job.runtime)):
+            start += 1
+        for t in range(start, start + job.runtime):
+            used[t] += job.gpus
+        promised[job.job_id] = start
+    assert starts(simulate(jobs, GPUS, POLICIES["conservative_backfill"]())) == promised
 
 
 @pytest.mark.parametrize("policy", REALISTIC)
@@ -171,6 +188,20 @@ def test_no_policy_beats_the_brute_force_optimum(scenario):
         assert sum(r.end_time - r.submit_time for r in records) >= best
 
 
+@settings(max_examples=60, deadline=None)
+@given(jobs=workloads(max_size=5).filter(lambda w: w.jobs))
+def test_the_lower_bound_never_exceeds_the_brute_force_optimum(jobs):
+    bound = mean_jct_bound(jobs, GPUS)
+    assert bound <= optimal_total_jct(jobs) / len(jobs.jobs) + 1e-9
+    assert bound >= statistics.fmean(job.runtime for job in jobs.jobs)
+
+
+def test_the_lower_bound_is_exact_when_jobs_need_the_whole_cluster():
+    """Jobs of 1, 2 and 3 s run one after another: they end at 1, 3 and 6."""
+    jobs = workload((0, 4, 3), (0, 4, 1), (0, 4, 2))
+    assert mean_jct_bound(jobs, 4) == pytest.approx((1 + 3 + 6) / 3)
+
+
 def test_oracle_sjf_is_not_an_upper_bound():
     """Optimal pairs jobs 0 and 2, then runs job 1 (5 + 5 + 9). SJF starts with job 1."""
     jobs = workload((0, 1, 5), (0, 4, 4), (0, 3, 5))
@@ -196,18 +227,20 @@ def test_on_one_node_neither_placement_nor_colocation_matters(policy, jobs, colo
 
 @given(
     gpus=st.integers(1, 12),
-    colocated=st.booleans(),
+    max_nodes=st.integers(1, 5),
     free=st.lists(st.integers(0, 8), min_size=1, max_size=5),
     rule=st.sampled_from(sorted(PLACEMENTS)),
 )
-def test_placement_is_exact_and_never_splits_a_job_needlessly(gpus, colocated, free, rule):
-    allocation = place(gpus, colocated, free, rule)
-    assert (allocation is None) == (gpus > (max(free) if colocated else sum(free)))
-    assert (allocation is not None) == fits(gpus, colocated, free)
+def test_placement_is_exact_and_never_splits_a_job_needlessly(gpus, max_nodes, free, rule):
+    allocation = place(gpus, max_nodes, free, rule)
+    choices = itertools.combinations(free, min(max_nodes, len(free)))
+    assert (allocation is not None) == any(sum(chosen) >= gpus for chosen in choices)
+    assert (allocation is not None) == fits(gpus, max_nodes, free)
     if allocation is not None:
         assert sum(allocation.values()) == gpus
         assert all(0 < count <= free[node] for node, count in allocation.items())
         assert (len(allocation) == 1) == (max(free) >= gpus)
+        assert len(allocation) <= max_nodes
 
 
 def fifo_second_by_second(jobs: Workload, nodes, rule) -> dict[int, tuple[int, tuple[int, ...]]]:
@@ -223,9 +256,18 @@ def fifo_second_by_second(jobs: Workload, nodes, rule) -> dict[int, tuple[int, t
             if rule != "first_fit":
                 ranked.sort(key=lambda n: len(free[n]), reverse=rule == "worst_fit")
             whole = [n for n in ranked if len(free[n]) >= job.gpus]
+            use = whole[:1] or ranked
             if job.colocated and not whole:
-                break
-            chosen = [(n, gpu) for n in whole[:1] or ranked for gpu in free[n]][: job.gpus]
+                sizes, limit = sorted(nodes), 1
+                while sum(sizes[-limit:]) < job.gpus:
+                    limit += 1
+                freest = sorted(ranked, key=lambda n: (-len(free[n]), n))[: limit - 1]
+                rest = job.gpus - sum(len(free[n]) for n in freest)
+                last = [n for n in ranked if n not in freest and len(free[n]) >= rest]
+                if not last:
+                    break
+                use = ranked if limit == len(nodes) else freest + last[:1]
+            chosen = [(n, gpu) for n in use for gpu in free[n]][: job.gpus]
             if len(chosen) < job.gpus:
                 break
             for n, gpu in chosen:
@@ -242,6 +284,15 @@ def test_fifo_on_nodes_matches_an_independent_simulation(scenario):
     events = simulate(jobs, nodes, POLICIES["fifo"](), placement=rule)
     actual = {e.job_id: (e.time, e.gpu_ids) for e in events if e.kind == "started"}
     assert actual == fifo_second_by_second(jobs, nodes, rule)
+
+
+def can_hold(gpus: int, free, nodes) -> bool:
+    """Whether some smallest group of nodes that could hold the job has room now."""
+    for size in range(1, len(nodes) + 1):
+        groups = list(itertools.combinations(range(len(nodes)), size))
+        if any(sum(nodes[n] for n in group) >= gpus for group in groups):
+            return any(sum(free[n] for n in group) >= gpus for group in groups)
+    return False
 
 
 @pytest.mark.parametrize("policy", ["fifo", "easy_backfill", "sjf_skip"])
@@ -264,7 +315,8 @@ def test_fragmented_time_matches_counting_every_second(policy, scenario, horizon
             r.colocated
             and r.submit_time <= now
             and (r.start_time is None or now < r.start_time)
-            and max(free) < r.gpus <= sum(free)
+            and r.gpus <= sum(free)
+            and not can_hold(r.gpus, free, nodes)
             for r in schedule.records
         )
     assert fragmented_time(schedule) == count

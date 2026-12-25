@@ -1,8 +1,12 @@
-import type { Condition, Job } from "./artifact";
+import type { Condition } from "./artifact";
+import type { Track } from "./replay";
 
 const NAMES: Record<string, string> = {
   fifo: "FIFO",
+  fifo_skip: "Skip-ahead FIFO",
   easy_backfill: "EASY backfill",
+  easy_sjbf: "EASY, shortest first",
+  conservative_backfill: "Conservative backfill",
   sjf_estimate: "SJF",
   sjf_skip: "SJF Skip",
   sjf_oracle: "SJF, true runtimes",
@@ -34,8 +38,9 @@ export const percent = (share: number | null | undefined) =>
   share == null ? "–" : `${(100 * share).toFixed(1)}%`;
 export const rate = (value: number | null | undefined) => (value == null ? "–" : value.toFixed(1));
 export const plural = (n: number, noun: string) => `${n} ${noun}${n === 1 ? "" : "s"}`;
-export const need = (job: Job) =>
-  `${plural(job.gpus, "GPU")}${job.colocated && job.gpus > 1 ? " on one node" : ""}`;
+export const need = ({ job, maxNodes }: Track) =>
+  plural(job.gpus, "GPU") +
+  (job.colocated && job.gpus > 1 ? ` on ${maxNodes === 1 ? "one node" : `${maxNodes} nodes`}` : "");
 
 /**
  * Neighboring colors are told apart under the common forms of color blindness (checked with a

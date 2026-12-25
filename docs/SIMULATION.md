@@ -14,7 +14,7 @@ cluster is a single pool. Job *j* has:
 | g | `gpus` | GPUs needed, 1 to *G* | after arrival |
 | p | `runtime` | true runtime, at least 1 | **oracle policies only** |
 | e | `estimate` | advisory runtime estimate, at least 1 | after arrival |
-| | `colocated` | whether all its GPUs must be on one node (default no) | after arrival |
+| | `colocated` | whether it must use as few nodes as possible (default no); see below | as `max_nodes` |
 
 A schedule gives each job a start *s*. It is valid if *s >= a* and, at every moment, the GPUs held by
 running jobs total at most the GPUs of each node. A job holds exactly *g* GPUs from *s* to *s + p*, without interruption.
@@ -36,8 +36,7 @@ A job arriving exactly when another ends can therefore start at once. The policy
 changes only the picture, because GPUs are identical.
 
 The engine raises an error if a policy starts a job that is not pending or does not fit. It refuses to
-run a workload containing a job that could not start even on an empty cluster, such as a colocated job
-larger than every node, instead of dropping the job.
+run a workload containing a job larger than the whole cluster, instead of dropping the job.
 
 ### Nodes and placement
 
@@ -51,15 +50,20 @@ decides *where* it goes. Any policy runs with any rule, so their effects can be 
 | `worst_fit` | most free GPUs first | spread load; a deliberately poor reference for packing |
 
 Ties go to the lowest-numbered node. The job goes to the first node in that order that can hold it whole.
-If none can, a colocated job does not fit. Any other job takes free GPUs from nodes in the same order.
+If none can, a job that is not colocated takes free GPUs from nodes in the same order.
+
+**A colocated job may use only as many nodes as an empty cluster would need for it.** On 8-GPU nodes a 4-GPU job
+must be on one node. A 16-GPU job may use two, so it needs two completely free ones. A 12-GPU job also gets two,
+such as 8 + 4 or 6 + 6. When several nodes are allowed, the nodes with the most free GPUs are used, and the rule
+chooses only where the last part goes. Policies see the limit as `max_nodes`.
 
 GPU ids are consecutive: with `nodes: [4, 2]`, node 0 has GPUs 0 to 3 and node 1 has 4 and 5. A config sets
 either `gpus` (one node) or `nodes`. On one node all rules, and `colocated`, make no difference. Tests check
 this, and that one-node schedules are identical to those from before nodes existed.
 
 **Colocation is a modelling assumption.** Real frameworks can train across nodes, usually more slowly.
-OrgSim has only the two extremes: a job that must not be split, and one that loses nothing if it is. In
-synthetic workloads `colocated_fraction` sets the share of multi-GPU jobs that must not be split.
+OrgSim has only the two extremes: a job that must be packed as tightly as possible, and one that loses nothing if
+it is spread. In synthetic workloads `colocated_fraction` sets the share of multi-GPU jobs of the first kind.
 
 ### How a run ends
 
@@ -107,7 +111,10 @@ it at a time limit instead.
 | Name | Order | If a job does not fit | Information |
 |---|---|---|---|
 | `fifo` | arrival | stop | arrivals |
+| `fifo_skip` | arrival | skip it and try the next | arrivals |
 | `easy_backfill` | arrival | reserve for the first blocked job, backfill the rest | estimates |
+| `easy_sjbf` | arrival, then shortest estimate for backfilling | as `easy_backfill` | estimates |
+| `conservative_backfill` | arrival | reserve for every blocked job | estimates |
 | `sjf_estimate` | shortest estimate | stop | estimates |
 | `sjf_skip` | shortest estimate | skip it and try the next | estimates |
 | `sjf_oracle` | shortest true runtime | stop | **true runtimes** |
@@ -121,6 +128,22 @@ example. The true optimum is computed only in tests, by brute force on up to fiv
 
 **`sjf_skip` can starve wide jobs.** It never holds GPUs back. It has the best mean JCT of the
 non-oracle policies in the example and the worst maximum wait among them. Always read the two together.
+
+### Four ways to treat a job that does not fit
+
+Suppose a 16-GPU job is first in line and only 6 GPUs are free. What should happen to the 2-GPU job behind it?
+
+- **`fifo`: it waits too.** Fair in order, but the 6 GPUs stand idle.
+- **`fifo_skip`: it starts.** Nothing idles that could be used, and no runtime estimate is needed. The danger is
+  starvation: if small jobs keep coming, 16 GPUs may never be free at once.
+- **`easy_backfill`: it starts only if that does not delay the 16-GPU job.** The scheduler works out when 16 GPUs
+  should become free and promises them to that job. Small jobs may use the gap before then. Only the first job in line
+  has such a promise. `easy_sjbf` keeps the promise but fills the gap with the shortest jobs first, because they are
+  the most likely to fit in it.
+- **`conservative_backfill`: it starts only if that delays nobody ahead of it.** Every waiting job has a promised
+  time. That is safer for wide jobs further back, and leaves fewer gaps to fill.
+
+The last three depend on estimates. If those are wrong, so are the promises.
 
 ### EASY backfilling
 
@@ -151,7 +174,21 @@ Details that implementations often leave unstated:
 - A later job is tested only on the nodes the placement rule gives it. It is held back if that would block
   the head, even if another node would not. A scheduler that chose nodes for backfilled jobs could do better.
 - Jobs behind the head can be delayed by backfilling even with perfect estimates.
+- `easy_sjbf` differs only in rule 4: later jobs are taken from shortest to longest estimate. [Tsafrir et al.][tsafrir]
+  call this shortest job backfilled first.
 - Whether inaccurate estimates help backfilling is disputed. [Tsafrir et al. 2007][tsafrir] call it a misconception.
+
+### Conservative backfilling
+
+Also described in [Mu'alem and Feitelson][mualem]. Take the waiting jobs in arrival order. Plan each at the earliest
+time at which it fits, for its whole estimated runtime, around the running jobs and every job already planned. Start
+those planned for now.
+
+- The plan is made again from nothing at every call. When a job ends early, the ones behind it move up in arrival order.
+- With exact estimates on one node, no job starts later than it was first promised, and the schedule equals an
+  independent "earliest gap" calculation. Both are tested. On several nodes, or if a job outruns its estimate, there is no
+  such guarantee.
+- It is the slowest policy, because it looks at the whole queue in detail.
 
 [lifka]: https://www.cs.huji.ac.il/~feit/parsched/jsspp95/p-95-16.pdf
 [mualem]: https://www.cs.huji.ac.il/~feit/papers/SP2backfil01TPDS.pdf
@@ -219,11 +256,17 @@ JCTs are 10, 14, 4, 15 and 16, so the mean is 59 / 5 = 11.8. Start times for eve
 | Policy | Job 0 | 1 | 2 | 3 | 4 | Mean JCT |
 |---|---:|---:|---:|---:|---:|---:|
 | `fifo` | 0 | 10 | 15 | 15 | 19 | 14.6 |
+| `fifo_skip` | 0 | 10 | 2 | 6 | 15 | 9.4 |
 | `easy_backfill` | 0 | 10 | 2 | 15 | 18 | 11.8 |
+| `easy_sjbf` | 0 | 10 | 2 | 15 | 18 | 11.8 |
+| `conservative_backfill` | 0 | 10 | 2 | 15 | 18 | 11.8 |
 | `sjf_estimate` | 0 | 12 | 17 | 17 | 10 | 14.0 |
 | `sjf_skip` | 0 | 12 | 2 | 6 | 10 | 8.8 |
 | `sjf_oracle` | 0 | 15 | 2 | 12 | 10 | 10.6 |
 | `sjf_skip_oracle` | 0 | 12 | 2 | 6 | 10 | 8.8 |
+
+The example is too small to separate the last three; `tests/test_engine.py` has hand-worked cases that do.
+`fifo_skip` and the two new backfilling policies are not in the config, so that the viewer example stays small.
 
 Watch it in the viewer ("Backfilling"), or print any of these schedules with
 `uv run orgsim run --config configs/handworked.yaml --policy easy_backfill`.
@@ -266,7 +309,7 @@ built to show the effect. It is not evidence that `best_fit` is better in genera
 
 | Not modelled | Likely effect |
 |---|---|
-| Speed loss when a job spans nodes; racks and network | A job either must not be split or loses nothing. Real jobs are in between. |
+| Speed loss when a job spans nodes; racks and network | A job either must be packed tightly or loses nothing. Real jobs are in between. |
 | Migration | A running job never moves, so fragmentation clears only when jobs end. |
 | GPU types, CPU and memory limits | Conflicts over scarce types or CPUs do not appear. |
 | GPU sharing | Whole GPUs only. |

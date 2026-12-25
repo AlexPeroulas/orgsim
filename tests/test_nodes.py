@@ -12,7 +12,7 @@ from orgsim.cli import main
 from orgsim.engine import Event, PolicyError, simulate
 from orgsim.evaluation import AuditError, audit, compute_metrics
 from orgsim.experiment import ExperimentConfig, execute, load_config, load_workloads
-from orgsim.placement import PLACEMENTS, place
+from orgsim.placement import PLACEMENTS, node_limit, place
 from orgsim.policies import POLICIES, Fifo
 from orgsim.workload import SyntheticSpec, Workload, generate
 
@@ -40,15 +40,31 @@ def gpus_of(events: list[Event]) -> dict[int, tuple[int, ...]]:
     ],
 )
 def test_rules_differ_only_in_node_order(rule, one_node, spread):
-    assert place(2, True, [1, 3, 2, 4], rule) == one_node
-    assert place(2, False, [1, 3, 2, 4], rule) == one_node  # kept together when possible
+    assert place(2, 1, [1, 3, 2, 4], rule) == one_node
+    assert place(2, 4, [1, 3, 2, 4], rule) == one_node  # kept together when possible
     free = [1, 3, 2, 4] if rule == "worst_fit" else [1, 3, 2, 0]
-    assert place(5, False, free, rule) == spread
-    assert place(5, True, free, rule) is None
+    assert place(5, 4, free, rule) == spread
+    assert place(5, 1, free, rule) is None
+
+
+@pytest.mark.parametrize(
+    ("rule", "remainder"), [("first_fit", 0), ("best_fit", 2), ("worst_fit", 4)]
+)
+def test_a_node_limit_takes_the_freest_nodes_and_the_rule_places_the_remainder(rule, remainder):
+    """12 GPUs on at most two 8-GPU nodes: all of node 1, then 4 more somewhere."""
+    assert place(12, 2, [5, 8, 4, 1, 8], rule) == {1: 8, remainder: 4}
+    assert place(16, 2, [5, 8, 4, 1, 8], rule) == {1: 8, 4: 8}
+    assert place(16, 2, [7, 8, 7, 7, 7], rule) is None  # 36 are free, but only 15 on two nodes
+
+
+def test_a_colocated_job_may_use_only_as_many_nodes_as_it_must():
+    assert [node_limit(gpus, True, (8,) * 4) for gpus in (1, 8, 9, 16, 32)] == [1, 1, 2, 2, 4]
+    assert node_limit(5, True, (2, 4, 1)) == 2
+    assert node_limit(1, False, (8,) * 4) == 4
 
 
 def test_ties_go_to_the_lowest_numbered_node():
-    assert {rule: place(2, True, [0, 4, 4], rule) for rule in PLACEMENTS} == {
+    assert {rule: place(2, 1, [0, 4, 4], rule) for rule in PLACEMENTS} == {
         rule: {1: 2} for rule in PLACEMENTS
     }
 
@@ -68,6 +84,16 @@ def test_colocated_job_waits_although_enough_gpus_are_free():
     assert gpus_of(flexible)[2] == (1, 3)
     assert starts(flexible)[2] == 1
     assert m.fragmentation_share == 0
+
+
+def test_a_colocated_job_wider_than_a_node_waits_for_whole_nodes():
+    """Job 2 needs two whole nodes. Four GPUs are free from the start, but on three nodes."""
+    rows = ((0, 1, 10), (0, 1, 20), (1, 4, 5))
+    events, m = run(workload(*rows, colocated=True), (2, 2, 2), placement="worst_fit")
+    assert gpus_of(events) == {0: (0,), 1: (2,), 2: (0, 1, 4, 5)}
+    assert starts(events)[2] == 10
+    assert m.fragmentation_share == (10 - 1) / 20
+    assert starts(run(workload(*rows), (2, 2, 2), placement="worst_fit")[0])[2] == 1
 
 
 def test_a_shortage_of_gpus_is_not_counted_as_fragmentation():
@@ -121,11 +147,11 @@ def test_nodes_may_have_different_sizes():
 # --- Invalid input ---
 
 
-def test_a_colocated_job_larger_than_every_node_is_rejected_not_dropped():
-    rows = (0, 3, 1)
-    assert starts(run(workload(rows), (2, 2))[0]) == {0: 0}
+@pytest.mark.parametrize("colocated", [False, True])
+def test_a_job_larger_than_the_cluster_is_rejected_not_dropped(colocated):
+    assert starts(run(workload((0, 4, 1), colocated=colocated), (2, 2))[0]) == {0: 0}
     with pytest.raises(ValueError, match="more than the cluster has"):
-        simulate(workload(rows, colocated=True), (2, 2), Fifo())
+        simulate(workload((0, 5, 1), colocated=colocated), (2, 2), Fifo())
 
 
 @pytest.mark.parametrize("nodes", [0, (), (4, 0), (-1,)])
@@ -145,7 +171,9 @@ def test_the_engine_rejects_a_start_that_fits_the_cluster_but_no_node():
             return [job.job_id for job in state.pending]
 
     jobs = workload((0, 1, 9), (0, 1, 9), (0, 2, 9), colocated=True)
-    with pytest.raises(PolicyError, match=r"needs 2 GPUs on one node; free by node: \[1, 1\]"):
+    with pytest.raises(
+        PolicyError, match=r"needs 2 GPUs on at most 1 node.*; free by node: \[1, 1\]"
+    ):
         simulate(jobs, (2, 2), StartAll(), placement="worst_fit")
 
 
@@ -188,6 +216,12 @@ def test_the_audit_rejects_a_colocated_job_split_across_nodes():
         audit(jobs, (2, 2), split)
     audit(jobs, 4, split)  # the same GPUs are fine if they share a node
     audit(workload((0, 2, 5)), (2, 2), split)  # or if the job may span nodes
+    wide = workload((0, 3, 5), colocated=True)  # needs two of three nodes, not all of them
+    log = simulate(wide, (2, 2, 2), Fifo())
+    audit(wide, (2, 2, 2), log)
+    split = [replace(e, gpu_ids=(0, 2, 4)) if e.gpu_ids else e for e in log]
+    with pytest.raises(AuditError, match="colocated job is split across nodes"):
+        audit(wide, (2, 2, 2), split)
 
 
 # --- Synthetic colocation ---

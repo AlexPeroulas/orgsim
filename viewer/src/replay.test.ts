@@ -244,6 +244,26 @@ describe("jobs that may be split, on two nodes of 2 GPUs", () => {
   });
 });
 
+test("a colocated job wider than a node is fragmented until enough whole nodes are free", () => {
+  // Three nodes of 2 GPUs. Job 1 needs two whole nodes; jobs 0 and 2 each occupy part of one.
+  const job = (id: number, gpus: number) =>
+    ({ id, submit: 0, gpus, runtime: 5, estimate: 5, colocated: true });
+  const log = [
+    { time: 0, kind: "submitted", jobId: 0, gpuIds: [] },
+    { time: 0, kind: "submitted", jobId: 1, gpuIds: [] },
+    { time: 0, kind: "submitted", jobId: 2, gpuIds: [] },
+    { time: 0, kind: "started", jobId: 0, gpuIds: [0] },
+    { time: 0, kind: "started", jobId: 2, gpuIds: [2] },
+    { time: 5, kind: "completed", jobId: 0, gpuIds: [0] },
+    { time: 6, kind: "horizon", jobId: null, gpuIds: [] },
+  ] as SimEvent[];
+  const r = buildReplay([job(0, 1), job(1, 4), job(2, 1)], [2, 2, 2], log);
+  const reasonAt = (time: number) => waitReason(r.byId.get(1)!, at(r, time));
+  expect(r.byId.get(1)!.maxNodes).toBe(2);
+  expect([reasonAt(0), reasonAt(5)]).toEqual(["fragmented", "fits"]);
+  expect(r.series.fragmented).toEqual([1, 0, 0]);
+});
+
 describe("files that cannot be shown", () => {
   test.each([
     ["an older schema", '{"schema_version": 3}', "schema version 3. The viewer reads version 4"],

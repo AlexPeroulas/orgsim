@@ -9,8 +9,9 @@ but provisional. Later phases have not started. There is no agent code, no trace
 
 ### Working
 
-- Event-driven simulator for nodes of identical GPUs with non-preemptive jobs, some of which must stay on one node
-- Policies: `fifo`, `easy_backfill`, `sjf_estimate`, `sjf_skip`, and the oracles `sjf_oracle` and `sjf_skip_oracle`
+- Event-driven simulator for nodes of identical GPUs with non-preemptive jobs, some of which must use as few nodes as possible
+- Policies: `fifo`, `fifo_skip`, `easy_backfill`, `easy_sjbf`, `conservative_backfill`, `sjf_estimate`, `sjf_skip`, and
+  the oracles `sjf_oracle` and `sjf_skip_oracle`
 - Placement rules, combined freely with any policy: `first_fit`, `best_fit`, `worst_fit`
 - Independent evaluator that audits event logs, including node placement, before computing metrics
 - Fragmentation metric: share of time a job is blocked by node boundaries alone
@@ -18,15 +19,14 @@ but provisional. Later phases have not started. There is no agent code, no trace
 - `orgsim run`, `compare` and `verify`; saved runs with provenance
 - Provisional objective: mean JCT with a P99 wait limit relative to EASY, reported at four limits
 - Replay viewer: two runs side by side, playback, charts, job inspector, four recorded examples, and any saved run
-- 240 Python and 71 viewer tests, strict type checking, linting, and a CI workflow for Linux and Windows on Python
+- Python and viewer tests, strict type checking, linting, and a CI workflow for Linux and Windows on Python
   3.11 and 3.14, plus the viewer
 
 ### Verified how
 
 All tests, lint and type checks pass on Windows 11 with Python 3.14. Both documented installation methods were
 tested from a clean copy at Milestone 0.2. The viewer was operated and inspected in Chrome at 1280 to 1920 pixels
-wide; other browsers are untested. **The CI workflow has not run yet**, because nothing has been pushed. Linux and Python
-3.11 are therefore untested.
+wide; other browsers are untested. CI passed on Linux and Windows with Python 3.11 and 3.14 for commit `bca538a`.
 
 ### Fixed in 0.1.1 after an outside review
 

@@ -9,7 +9,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 from typing import Literal
 
-from orgsim.placement import PLACEMENTS, fits, place
+from orgsim.placement import PLACEMENTS, node_limit, place
 from orgsim.policies import ClusterState, JobView, OracleJobView, Policy, RunningView
 from orgsim.workload import Job, Workload, cluster_nodes
 
@@ -30,12 +30,10 @@ class Event:
     gpu_ids: tuple[int, ...] = ()
 
 
-def _view(job: Job, oracle: bool) -> JobView:
-    if oracle:
-        return OracleJobView(
-            job.job_id, job.submit_time, job.gpus, job.estimate, job.colocated, job.runtime
-        )
-    return JobView(job.job_id, job.submit_time, job.gpus, job.estimate, job.colocated)
+def _view(job: Job, nodes: Sequence[int], oracle: bool) -> JobView:
+    seen = (job.job_id, job.submit_time, job.gpus, job.estimate)
+    limit = node_limit(job.gpus, job.colocated, nodes)
+    return OracleJobView(*seen, limit, job.runtime) if oracle else JobView(*seen, limit)
 
 
 def simulate(
@@ -62,7 +60,7 @@ def simulate(
         raise ValueError(f"unknown placement {placement!r}; choose from {sorted(PLACEMENTS)}")
     if horizon is not None and horizon < 0:
         raise ValueError("horizon must not be negative")
-    too_big = [job.job_id for job in workload.jobs if not fits(job.gpus, job.colocated, nodes)]
+    too_big = [job.job_id for job in workload.jobs if job.gpus > sum(nodes)]
     if too_big:
         raise ValueError(f"jobs {too_big[:5]} need more than the cluster has, even when empty")
 
@@ -103,7 +101,7 @@ def simulate(
         while next_arrival < len(arrivals) and arrivals[next_arrival].submit_time == now:
             job = arrivals[next_arrival]
             next_arrival += 1
-            pending[job.job_id] = _view(job, policy.oracle)
+            pending[job.job_id] = _view(job, nodes, policy.oracle)
             log.append(Event(now, "submitted", job.job_id))
 
         if not pending:
@@ -122,12 +120,13 @@ def simulate(
             if job_id not in pending:
                 raise PolicyError(f"t={now}: job {job_id!r} is not pending")
             job = jobs[job_id]
+            limit = pending[job_id].max_nodes
             free_by_node = [len(gpus) for gpus in free]
-            allocation = place(job.gpus, job.colocated, free_by_node, placement)
+            allocation = place(job.gpus, limit, free_by_node, placement)
             if allocation is None:
-                where = "GPUs on one node" if job.colocated else "GPUs"
                 raise PolicyError(
-                    f"t={now}: job {job_id} needs {job.gpus} {where}; free by node: {free_by_node}"
+                    f"t={now}: job {job_id} needs {job.gpus} GPUs on at most {limit} node(s); "
+                    f"free by node: {free_by_node}"
                 )
             del pending[job_id]
             gpu_ids = tuple(

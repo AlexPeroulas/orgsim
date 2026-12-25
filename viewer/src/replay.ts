@@ -9,6 +9,8 @@ import { ArtifactError, type Job, type SimEvent } from "./artifact";
 
 export interface Track {
   job: Job;
+  /** The most nodes the job may use: for a colocated one, the fewest that could hold it. */
+  maxNodes: number;
   /** Position in the workload. It picks the color, so a job looks the same in every run. */
   order: number;
   /** Positions in the event log; Infinity if it never happened. */
@@ -25,7 +27,7 @@ export interface Series {
   allocated: number[];
   waiting: number[];
   completed: number[];
-  /** Waiting colocated jobs with enough free GPUs in total but on no single node. */
+  /** Waiting colocated jobs with enough free GPUs in total, but spread over too many nodes. */
   fragmented: number[];
 }
 
@@ -75,11 +77,16 @@ const upperBound = (values: number[], value: number) => {
   return low;
 };
 
+/** The most GPUs that `count` nodes can offer together. */
+export const mostOn = (count: number, free: number[]) =>
+  [...free].sort((a, b) => b - a).slice(0, count).reduce((sum, n) => sum + n, 0);
+
 export function buildReplay(jobs: Job[], nodes: number[], events: SimEvent[]): Replay {
   const nodeOf = nodes.flatMap((gpus, node) => Array<number>(gpus).fill(node));
   const tracks = jobs.map(
     (job, order): Track => ({
       job,
+      maxNodes: job.colocated ? 1 + nodes.findIndex((_, i) => mostOn(i + 1, nodes) >= job.gpus) : nodes.length,
       order,
       submittedAt: Infinity,
       startedAt: Infinity,
@@ -92,7 +99,8 @@ export function buildReplay(jobs: Job[], nodes: number[], events: SimEvent[]): R
   const byId = new Map(tracks.map((track) => [track.job.id, track]));
   const busy = new Set<number>();
   const free = [...nodes];
-  const demand = new Map<number, number>(); // GPUs needed -> waiting colocated jobs
+  // GPUs needed -> waiting colocated jobs, and the most nodes each may use
+  const demand = new Map<number, { count: number; maxNodes: number }>();
   const times: number[] = [];
   const counts: number[] = [];
   const series: Series = { allocated: [], waiting: [], completed: [], fragmented: [] };
@@ -109,11 +117,16 @@ export function buildReplay(jobs: Job[], nodes: number[], events: SimEvent[]): R
     if (event.kind === "submitted" || event.kind === "started" || event.kind === "completed") {
       const track = byId.get(event.jobId ?? NaN) ?? fail(i, `unknown job ${event.jobId}`);
       const { gpus, colocated, id } = track.job;
+      const queue = (change: number) => {
+        if (!colocated) return;
+        const count = (demand.get(gpus)?.count ?? 0) + change;
+        demand.set(gpus, { count, maxNodes: track.maxNodes });
+      };
       if (event.kind === "submitted") {
         if (track.submittedAt !== Infinity) fail(i, `job ${id} arrives twice`);
         track.submittedAt = i;
         waiting++;
-        if (colocated) demand.set(gpus, (demand.get(gpus) ?? 0) + 1);
+        queue(1);
       } else if (event.kind === "started") {
         if (track.submittedAt === Infinity || track.startedAt !== Infinity)
           fail(i, `job ${id} starts but is not waiting`);
@@ -128,7 +141,7 @@ export function buildReplay(jobs: Job[], nodes: number[], events: SimEvent[]): R
         track.start = event.time;
         track.gpuIds = event.gpuIds;
         waiting--;
-        if (colocated) demand.set(gpus, demand.get(gpus)! - 1);
+        queue(-1);
       } else {
         if (track.startedAt === Infinity || track.completedAt !== Infinity)
           fail(i, `job ${id} finishes but is not running`);
@@ -151,9 +164,9 @@ export function buildReplay(jobs: Job[], nodes: number[], events: SimEvent[]): R
             (series.fragmented[previous] ? event.time - times[previous]! : 0),
     );
     const total = nodeOf.length - busy.size;
-    const largest = Math.max(...free);
     let split = 0;
-    for (const [gpus, count] of demand) if (largest < gpus && gpus <= total) split += count;
+    for (const [gpus, { count, maxNodes }] of demand)
+      if (count && gpus <= total && mostOn(maxNodes, free) < gpus) split += count;
     times.push(event.time);
     counts.push(i + 1);
     series.allocated.push(busy.size);
@@ -227,10 +240,10 @@ export function stateAt(replay: Replay, count: number): State {
 export type WaitReason = "too_few" | "fragmented" | "fits" | "deciding";
 
 /** Why a waiting job is not running, from the free GPUs alone. It says nothing about the policy. */
-export function waitReason({ job }: Track, state: State): WaitReason {
+export function waitReason({ job, maxNodes }: Track, state: State): WaitReason {
   if (!state.settled) return "deciding";
   if (job.gpus > state.freeTotal) return "too_few";
-  if (job.colocated && job.gpus > Math.max(...state.free)) return "fragmented";
+  if (job.gpus > mostOn(maxNodes, state.free)) return "fragmented";
   return "fits";
 }
 

@@ -14,7 +14,7 @@ workload, sharing no logic with the engine, and rejects any log where:
 - a job is unknown, arrives at the wrong time, or is missing
 - a job starts before arrival, starts twice, or holds the wrong number of GPUs
 - two jobs hold the same GPU, or a GPU does not exist
-- a colocated job holds GPUs on more than one node
+- a colocated job holds GPUs on more nodes than an empty cluster would need for it
 - a job ends at any time other than start + runtime, or releases GPUs it did not hold
 - the recorded outcome does not match what happened, or a cut run does not end at the configured horizon
 
@@ -55,6 +55,8 @@ machine that runs the experiment. That becomes important when agents produce the
 | FIFO with placement against a second-by-second simulation that shares no code; fragmented time against counting each second | Placement or metric errors | `test_properties.py` |
 | The published EASY example (Lifka 1995), both variants | Misreading the algorithm | `test_engine.py` |
 | FIFO against an independent recurrence with no event queue | Event-loop errors | `test_properties.py` |
+| Conservative backfilling with exact estimates against an independent earliest-gap calculation; no job starts after its first promise | Planning errors | `test_properties.py` |
+| The lower bound on mean JCT never exceeds a brute-force optimum, and is exact in a hand-worked case | A bound that is not one | `test_properties.py` |
 | No policy beats a brute-force optimum on small random workloads | Impossible schedules | `test_properties.py` |
 | EASY never breaks a reservation when no estimate is too low | Backfilling errors | `test_properties.py` |
 | Changing everything unobservable at time *t* leaves decisions up to *t* unchanged | Leaks of future information | `test_properties.py` |

@@ -103,6 +103,8 @@ reserved node. If agents are to design placement too, add a second interface the
 A limit on the number of nodes, or a slowdown for spanning them, would be more realistic. Both need numbers we do not
 have. Two extremes bound the effect, and default to "no" so that old workloads and their hashes keep their meaning.
 
+Extended by D31.
+
 ### D24. Fragmentation is measured as time blocked by node boundaries alone
 It can be checked by hand, needs no assumptions and is zero on one node. The measure of
 [Weng et al. 2023](https://www.usenix.org/system/files/atc23-weng.pdf) also counts plain shortage and needs a
@@ -135,3 +137,14 @@ An exception to "never commit run artifacts": the viewer must work at first laun
 
 ### D30. "Inference Inc." is the visual brand of the website
 Decided 2026-12-24. OrgSim remains the name of the project, package, repository and command.
+
+### D31. A colocated job may use as many nodes as it needs, and no more
+Until now a colocated job wider than a node was rejected. In Helios such jobs exist: its paper describes packing into as
+few nodes as possible and gives the example of a 16-GPU job waiting for two free 8-GPU nodes. Marking them as "may be
+spread anywhere" would have hidden their hardest constraint. For jobs that fit on one node nothing changed, so
+existing workloads, results and the schema version keep their meaning.
+
+### D32. Conservative backfilling plans again at every call
+Published versions either keep old promises and compress the schedule, or plan again. Planning again needs no stored state,
+so the policy is a function of what it is shown, like all others. The cost is speed, and on several nodes a promise may
+move.

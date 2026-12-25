@@ -10,6 +10,7 @@ same process can still inspect the interpreter, so untrusted policies need a sep
 process (see docs/VALIDATION.md).
 """
 
+from bisect import bisect_left
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from typing import ClassVar, Protocol
@@ -25,7 +26,7 @@ class JobView:
     submit_time: int
     gpus: int
     estimate: int
-    colocated: bool  # needs all its GPUs on one node
+    max_nodes: int  # how many nodes its GPUs may be spread over; 1 means a single node
 
 
 @dataclass(frozen=True, slots=True)
@@ -72,11 +73,11 @@ class _FreeGpus:
         self.total = sum(self.by_node)
         self._placement = state.placement
         # Answers by job shape, valid until a job is started. Long queues repeat few shapes.
-        self._known: dict[tuple[int, bool], Allocation | None] = {}
+        self._known: dict[tuple[int, int], Allocation | None] = {}
 
     def place(self, job: JobView) -> Allocation | None:
         """Where the job would go now, or None if it does not fit."""
-        shape = job.gpus, job.colocated
+        shape = job.gpus, job.max_nodes
         if shape not in self._known:
             self._known[shape] = place(*shape, self.by_node, self._placement)
         return self._known[shape]
@@ -125,6 +126,19 @@ class Fifo:
 
     def schedule(self, state: ClusterState) -> Sequence[int]:
         return list(_start_in_order(state.pending, _FreeGpus(state)))
+
+
+class FifoSkip:
+    """Skip-ahead FIFO: arrival order, passing over any job that does not fit.
+
+    Nothing is held back for a job that was passed over, so a wide job can wait for as long as
+    narrower ones keep arriving.
+    """
+
+    oracle: ClassVar[bool] = False
+
+    def schedule(self, state: ClusterState) -> Sequence[int]:
+        return list(_start_what_fits(state.pending, _FreeGpus(state)))
 
 
 class SjfEstimate:
@@ -198,7 +212,7 @@ def reserve(
     shadow_time = now
     for end, allocation in sorted(running, key=lambda item: item[0]):
         end = max(end, now + 1)
-        if end > shadow_time and fits(head.gpus, head.colocated, by_node):
+        if end > shadow_time and fits(head.gpus, head.max_nodes, by_node):
             break
         shadow_time = end
         for node, gpus in allocation.items():
@@ -221,6 +235,10 @@ class EasyBackfill:
 
     oracle: ClassVar[bool] = False
 
+    def order(self, waiting: Sequence[JobView]) -> Sequence[JobView]:
+        """The order in which jobs behind the head are tried."""
+        return waiting
+
     def schedule(self, state: ClusterState) -> Sequence[int]:
         free = _FreeGpus(state)
         started = _start_in_order(state.pending, free)
@@ -236,19 +254,19 @@ class EasyBackfill:
         reservation = reserve(state.now, head, free.by_node, running)
 
         at_shadow = list(reservation.free_by_node)
-        delays_head: set[tuple[int, bool]] = set()  # job shapes, valid until a job is started
-        for job in blocked[1:]:
+        delays_head: set[tuple[int, int]] = set()  # job shapes, valid until a job is started
+        for job in self.order(blocked[1:]):
             if not free.total:
                 break
             allocation = free.place(job)
             if allocation is None:
                 continue
             if state.now + job.estimate > reservation.shadow_time:
-                shape = job.gpus, job.colocated
+                shape = job.gpus, job.max_nodes
                 if shape in delays_head:
                     continue
                 left = [gpus - allocation.get(node, 0) for node, gpus in enumerate(at_shadow)]
-                if not fits(head.gpus, head.colocated, left):
+                if not fits(head.gpus, head.max_nodes, left):
                     delays_head.add(shape)
                     continue
                 at_shadow = left
@@ -258,9 +276,117 @@ class EasyBackfill:
         return list(started)
 
 
+class EasySjbf(EasyBackfill):
+    """EASY with shortest-first backfilling: the same reservation for the head job, but the jobs
+    behind it are tried from shortest to longest estimate instead of in arrival order."""
+
+    def order(self, waiting: Sequence[JobView]) -> Sequence[JobView]:
+        return sorted(waiting, key=lambda j: j.estimate)
+
+
+class _Plan:
+    """Free GPUs by node over future time, as a step function that never ends."""
+
+    def __init__(self, state: ClusterState) -> None:
+        self.times = [state.now]
+        self.free = [list(state.free_by_node)]
+        ends = sorted(
+            (max(job.start_time + job.estimate, state.now + 1), job.gpus_by_node)
+            for job in state.running
+        )
+        for end, gpus_by_node in ends:
+            if end > self.times[-1]:
+                self.times.append(end)
+                self.free.append(self.free[-1].copy())
+            for node, gpus in gpus_by_node:
+                self.free[-1][node] += gpus
+
+    def _step_at(self, time: int) -> int:
+        """The index of the step that starts at `time`, splitting one if needed."""
+        index = bisect_left(self.times, time)
+        if index == len(self.times) or self.times[index] != time:
+            self.times.insert(index, time)
+            self.free.insert(index, self.free[index - 1].copy())
+        return index
+
+    def take(self, start: int, end: int, allocation: Allocation) -> None:
+        for step in range(self._step_at(start), self._step_at(end)):
+            for node, gpus in allocation.items():
+                self.free[step][node] -= gpus
+
+    def earliest(self, job: JobView, first: int) -> tuple[int, list[int]]:
+        """The first step, from `first` on, at which `job` could start and run to its estimated
+        end without moving, and the GPUs that stay free on each node for that long."""
+        start = first
+        while True:
+            end = self.times[start] + job.estimate
+            lowest = self.free[start]
+            for step in range(start, len(self.times)):
+                if self.times[step] >= end:
+                    break
+                lowest = [min(pair) for pair in zip(lowest, self.free[step], strict=True)]
+                if not fits(job.gpus, job.max_nodes, lowest):
+                    # If this step is too full by itself, no earlier start can work either.
+                    alone = fits(job.gpus, job.max_nodes, self.free[step])
+                    start = start + 1 if alone else step + 1
+                    break
+            else:
+                return start, lowest
+            if self.times[step] >= end:
+                return start, lowest
+
+
+class ConservativeBackfill:
+    """Conservative backfilling: every waiting job gets a reservation, not only the first.
+
+    Jobs are planned in arrival order, each at the earliest time that disturbs no job planned
+    before it. Those planned for now are started. The plan is made again on every call, so jobs
+    move up when others end early. If estimates are exact and there is one node, no job starts
+    later than it was first promised.
+
+    Like EASY, a job starts now only where the placement rule would put it.
+    """
+
+    oracle: ClassVar[bool] = False
+
+    def schedule(self, state: ClusterState) -> Sequence[int]:
+        free = _FreeGpus(state)
+        jobs = state.pending
+        # Fewest GPUs wanted by this job or any after it. Once that is more than are free, no
+        # further job can start now, and later reservations no longer matter.
+        smallest = [job.gpus for job in jobs]
+        for i in range(len(jobs) - 2, -1, -1):
+            smallest[i] = min(smallest[i], smallest[i + 1])
+
+        plan = _Plan(state)
+        started = []
+        for job, fewest in zip(jobs, smallest, strict=True):
+            if fewest > free.total:
+                break
+            step, lowest = plan.earliest(job, 0)
+            allocation = free.place(job) if step == 0 else None
+            if allocation is not None and any(
+                gpus > lowest[node] for node, gpus in allocation.items()
+            ):
+                allocation = None
+                step, lowest = plan.earliest(job, 1)
+            if allocation is not None:
+                free.take(allocation)
+                started.append(job.job_id)
+            else:
+                allocation = place(job.gpus, job.max_nodes, lowest, state.placement)
+                assert allocation is not None
+            begin = plan.times[step]
+            plan.take(begin, begin + job.estimate, allocation)
+        return started
+
+
 POLICIES: dict[str, Callable[[], Policy]] = {
     "fifo": Fifo,
+    "fifo_skip": FifoSkip,
     "easy_backfill": EasyBackfill,
+    "easy_sjbf": EasySjbf,
+    "conservative_backfill": ConservativeBackfill,
     "sjf_estimate": SjfEstimate,
     "sjf_skip": SjfSkip,
     "sjf_oracle": SjfOracle,

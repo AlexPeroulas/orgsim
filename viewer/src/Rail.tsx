@@ -91,7 +91,7 @@ export function Inspector(props: {
         <dt>Arrives</dt>
         <dd className="num">{clock(job.submit, end)}</dd>
         <dt>Needs</dt>
-        <dd>{need(job)}</dd>
+        <dd>{need(tracks[0]!)}</dd>
         <dt>Estimated runtime</dt>
         <dd className="num">{duration(job.estimate)}</dd>
       </dl>

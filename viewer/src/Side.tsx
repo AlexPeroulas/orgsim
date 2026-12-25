@@ -1,7 +1,7 @@
 import { type CSSProperties, memo, useLayoutEffect, useRef, useState } from "react";
 import type { Condition, Experiment, SimEvent } from "./artifact";
 import { clock, colorOf, duration, inkOf, nameOf, need, plural } from "./format";
-import { type Cursor, type Replay, type State, type Track, appliedCount, overtaken, waitReason } from "./replay";
+import { type Cursor, type Replay, type State, type Track, appliedCount, mostOn, overtaken, waitReason } from "./replay";
 
 export interface Selection {
   selected: number | null;
@@ -81,7 +81,7 @@ const Gpu = memo(function Gpu(props: {
     <button
       className={`gpu busy${lit ? " lit" : ""}`}
       style={jobStyle(track.order)}
-      title={`GPU ${id}: job ${job.id}, ${need(job)}, estimated ${duration(job.estimate)}. The bar is time used of the estimate.`}
+      title={`GPU ${id}: job ${job.id}, ${need(track)}, estimated ${duration(job.estimate)}. The bar is time used of the estimate.`}
       aria-label={`GPU ${id}, running job ${job.id}`}
       aria-pressed={pressed}
       onClick={() => onSelect(pressed ? null : job.id)}
@@ -145,12 +145,11 @@ function Cluster({ replay, state, time, pick }: { replay: Replay; state: State; 
 }
 
 function reasonText(track: Track, state: State): string {
-  const largest = Math.max(...state.free);
   switch (waitReason(track, state)) {
     case "too_few":
       return `Too few free (${state.freeTotal})`;
     case "fragmented":
-      return `${state.freeTotal} free, at most ${largest} on one node`;
+      return `${state.freeTotal} free, at most ${mostOn(track.maxNodes, state.free)} on ${track.maxNodes === 1 ? "one node" : `${track.maxNodes} nodes`}`;
     case "fits":
       return "Fits now, held by the policy";
     case "deciding":
@@ -195,7 +194,7 @@ function Queue({ state, time, rows, pick }: { state: State; time: number; rows: 
                     Job <span className="num">{job.id}</span>
                   </button>
                 </td>
-                <td className="num" title={need(job)}>
+                <td className="num" title={need(track)}>
                   {job.gpus} GPU{job.gpus > 1 && "s"}
                 </td>
                 <td className="num right">{duration(job.estimate)}</td>
@@ -216,7 +215,7 @@ function describe(event: SimEvent, replay: Replay): string {
   const track = replay.byId.get(event.jobId ?? NaN);
   switch (event.kind) {
     case "submitted":
-      return `Job ${event.jobId} arrived, needs ${need(track!.job)}`;
+      return `Job ${event.jobId} arrived, needs ${need(track!)}`;
     case "started": {
       const passed = overtaken(replay, track!);
       return `Job ${event.jobId} started${passed ? `, ahead of ${plural(passed, "earlier job")}` : ""}`;

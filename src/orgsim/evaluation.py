@@ -56,6 +56,16 @@ def _node_of_gpu(nodes: Sequence[int]) -> list[int]:
     return [node for node, size in enumerate(nodes) for _ in range(size)]
 
 
+def _most_gpus(count: int, free: Sequence[int]) -> int:
+    """The most GPUs that `count` nodes can offer together."""
+    return sum(sorted(free)[-count:])
+
+
+def _fewest_nodes(gpus: int, nodes: Sequence[int]) -> int:
+    """How many nodes a job needs on an empty cluster."""
+    return next(n for n in range(1, len(nodes) + 1) if _most_gpus(n, nodes) >= gpus)
+
+
 def audit(
     workload: Workload,
     cluster: int | Sequence[int],
@@ -95,8 +105,9 @@ def audit(
             _check(len(event.gpu_ids) == len(gpus) == job.gpus, f"{where}: wrong GPU count")
             _check(gpus <= set(range(len(node_of))), f"{where}: nonexistent GPU")
             _check(
-                not job.colocated or len({node_of[gpu] for gpu in gpus}) == 1,
-                f"{where}: colocated job is split across nodes",
+                not job.colocated
+                or len({node_of[gpu] for gpu in gpus}) <= _fewest_nodes(job.gpus, nodes),
+                f"{where}: colocated job is split across nodes needlessly",
             )
             _check(not gpus & busy, f"{where}: GPU already in use")
             busy |= gpus
@@ -209,8 +220,8 @@ def nearest_rank(values: Sequence[_Number], percent: int) -> _Number:
 def fragmented_time(schedule: Schedule) -> int:
     """Seconds in which some waiting job was blocked by node boundaries alone.
 
-    That is, enough GPUs were free in total for a waiting colocated job, but no single node
-    had enough. Always 0 on one node, where a lack of GPUs is only a lack of GPUs.
+    That is, enough GPUs were free in total for a waiting colocated job, but spread over more
+    nodes than it may use. Always 0 on one node, where a lack of GPUs is only a lack of GPUs.
     """
     node_of = _node_of_gpu(schedule.nodes)
     free = list(schedule.nodes)
@@ -223,17 +234,20 @@ def fragmented_time(schedule: Schedule) -> int:
             changes.append((r.start_time, -1, -1, r))
         if r.end_time is not None:
             changes.append((r.end_time, 0, 1, r))
+    fewest = {g: _fewest_nodes(g, schedule.nodes) for g in {r.gpus for r in schedule.records}}
+
+    def is_blocked() -> bool:
+        return any(_most_gpus(fewest[g], free) < g <= sum(free) for g in +waiting)
+
     total = clock = 0
     for time, queued, released, r in sorted(changes, key=lambda change: change[0]):
         if time > clock:
-            blocked = any(max(free) < gpus <= sum(free) for gpus in +waiting)
-            total += (time - clock) * blocked
+            total += (time - clock) * is_blocked()
             clock = time
         waiting[r.gpus] += queued * r.colocated
         for gpu in r.gpu_ids if released else ():
             free[node_of[gpu]] += released
-    blocked = any(max(free) < gpus <= sum(free) for gpus in +waiting)
-    return total + (schedule.end_time - clock) * blocked
+    return total + (schedule.end_time - clock) * is_blocked()
 
 
 def _wait_groups(
