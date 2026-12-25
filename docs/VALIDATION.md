@@ -79,9 +79,12 @@ injected into the replay logic. Three survived, tests were added, and those thre
 
 ### What this does not show
 
-The simulator is correct *for its model*. Nothing yet shows that the model predicts a real cluster. The
-first test of that is planned for Milestone 0.5: simulate the original FIFO policy on Helios and compare
-simulated with observed queueing delay. See [DATASET.md](DATASET.md).
+The simulator is correct *for its model*. It does not predict a real cluster well. On 69 Helios workloads, skip-ahead FIFO
+reproduces recorded mean waits within a factor of two on 46 of the 66 with real waiting, and strict FIFO, the documented
+policy, on only 15. See [DATASET.md](DATASET.md#does-the-simulator-reproduce-what-happened).
+
+The Helios converter is tested on hand-made rows, and the committed split is checked for completeness: every GPU job is
+used or counted as excluded. Rebuilding from the source must give the same hashes.
 
 ## 2. Information and evaluation integrity
 

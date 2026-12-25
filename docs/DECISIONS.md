@@ -160,3 +160,13 @@ Frozen 2026-12-24, before any policy was run on it, in `configs/helios_split.jso
 Development is April to June, validation July, held-out August and September plus all of Uranus. The converter fails if its
 output differs. Changing the split, the estimates or the exclusion rules after an agent has been tuned invalidates the
 held-out results.
+
+### D35. Helios studies are scripts, not features
+`studies/` holds scripts for the development and validation splits. They use the engine and evaluator directly, because a config
+describes one cluster and Helios has one per workload. They save results but no event logs, so `orgsim verify` does not apply. To check one, run
+it again and compare. The tuned policy lives there too: it is a reference, not a baseline.
+
+### D36. The headroom gate failed on Helios as recorded
+An oracle with hindsight beats skip-ahead FIFO by under 3%, against a threshold of 10% fixed beforehand. Proposed, not decided: scale
+arrivals so that every workload has 90% load, where the same measure gives 17% on validation. The alternative of keeping only congested workloads was
+rejected: fewer than half are left, and choosing them by simulated waits would tie the held-out set to a policy.

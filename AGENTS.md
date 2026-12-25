@@ -45,7 +45,10 @@ uv run python viewer/build_examples.py           # re-record its examples (from 
 | `evaluation.py` | Audits an event log, then computes metrics |
 | `experiment.py` | Configs, runs, paired comparison, artifacts, `verify` |
 | `objective.py` | Provisional objective: P99 wait limit against EASY |
+| `bound.py` | Lower bound on mean JCT for any schedule |
+| `helios.py` | Helios trace to workloads; the frozen split |
 | `cli.py` | Argument parsing and printing |
+| `studies/*.py` | One-off Helios studies: fidelity, baselines, P99 noise, headroom |
 | `viewer/src/artifact.ts` | Loads and validates a saved run |
 | `viewer/src/replay.ts` | Cluster state at any moment, from events alone |
 | `viewer/src/*.tsx` | The interface |
@@ -67,6 +70,8 @@ Breaking one of these invalidates results, even if every test passes.
 - The 125% wait limit in `docs/OBJECTIVE.md` is provisional. Report all four limits, never only one.
 - The viewer replays recorded events. It never schedules, and never shows a partial statistic as a result.
 - Label findings exploratory unless the analysis was fixed in advance. Report negative results.
+- **Never run a policy on a held-out workload** (`configs/helios_split.json`) before the final evaluation. Do not change the split.
+- Call workloads with scaled arrivals semi-synthetic.
 - Cite only sources you have opened. Never invent results.
 
 ## Engineering rules

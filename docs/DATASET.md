@@ -125,6 +125,11 @@ recorded one. The paper describes the scheduler as first-in-first-out within eac
 - **So: use Helios for realistic arrivals, sizes and runtimes. Do not claim that OrgSim predicts waits in the real cluster.** Compare
   simulated policies only with each other.
 
+### Are the workloads useful for testing schedulers?
+
+Not as recorded: there is too little waiting to improve. Scaling the arrivals to 90% load fixes this and makes them
+semi-synthetic. See [EXPERIMENTS.md](EXPERIMENTS.md#headroom-how-much-could-a-better-scheduler-gain).
+
 ## Alibaba cluster-trace-gpu-v2020
 
 Sources: [repository][r20] and Weng et al., *MLaaS in the Wild*, NSDI 2022 ([paper][p20]).

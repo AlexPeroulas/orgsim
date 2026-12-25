@@ -8,7 +8,8 @@ restructure their own organization outperform fixed organizations and single age
 The first environment is GPU cluster scheduling. In later phases, agents will write scheduling policies, and an
 independent simulator will score them.
 
-**Status: Phase 0.** The simulator, the baseline policies, the evaluator and an interactive replay viewer work.
+**Status: Phase 0.** The simulator, the baseline policies, the evaluator and an interactive replay viewer work, and
+workloads from the public SenseTime Helios trace are prepared.
 **There are no AI agents yet, and there are no research results.** See [docs/PROGRESS.md](docs/PROGRESS.md).
 
 ## Quick start

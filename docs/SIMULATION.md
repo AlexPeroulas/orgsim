@@ -303,7 +303,7 @@ Job 0 ends at 20, leaving 2 + 2: 4 free GPUs, and still no node with 3. Job 4 st
 Watch it in the viewer ("Fragmentation"), or print one with
 `uv run orgsim run --config configs/fragmentation.yaml --placement best_fit`. The example was
 built to show the effect. It is not evidence that `best_fit` is better in general; see
-[EXPERIMENTS.md](EXPERIMENTS.md#exploratory-observations-so-far) for a case where it is not.
+[EXPERIMENTS.md](EXPERIMENTS.md#exploratory-observations-on-synthetic-workloads) for a case where it is not.
 
 ## Simplifications compared with real clusters
 

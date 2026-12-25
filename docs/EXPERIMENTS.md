@@ -19,10 +19,59 @@ sound negative result is a valid conclusion.
 | Controls | Identical immutable workloads, paired seeds |
 | Budget | CPU only, minutes |
 | Success | All checks in VALIDATION.md pass. Trace fidelity is measured and reported. |
-| Limits | Identical GPUs; no cost for spanning nodes; synthetic workloads |
-| Status | The first hypothesis is supported for the current model. The second is untested: it needs trace data. |
+| Limits | Identical GPUs; no cost for spanning nodes; predicted runtime estimates |
+| Status | The first hypothesis is supported for the current model. The second is supported only in part: Helios waits are reproduced roughly by skip-ahead FIFO and not by FIFO. See [DATASET.md](DATASET.md#does-the-simulator-reproduce-what-happened). |
 
-### Exploratory observations so far
+### Headroom: how much could a better scheduler gain?
+
+Measured on Helios on 24 December 2026 with `studies/`, exploratory. The rule from the Phase 1 gate, set beforehand: **redesign the
+workloads if the gap is under about 10%.**
+
+**The reference points**, from realistic to impossible:
+
+| Reference | What it knows |
+|---|---|
+| `fifo_skip` | Nothing about runtimes. The best simple baseline on Helios |
+| Tuned policy | Estimates. Two settings: how to rank jobs, and after how many hours a waiting job goes first and gets a reservation. Tuned on development |
+| Hindsight | The same family with the best settings picked for each workload *afterwards*. Optimistic: some of it is luck |
+| Oracle | The same with **true runtimes**. Some schedule really reaches this, so there is at least this much room |
+| Lower bound | No schedule can do better, even with pausing and splitting of jobs. Probably out of reach |
+
+**Results on validation**, all within the 125% limit except the bound. Mean JCT against `fifo_skip`:
+
+| Workloads | Tuned | Hindsight | Oracle | Lower bound |
+|---|---:|---:|---:|---:|
+| As recorded (27) | 0.0% | -0.6% | **-2.8%** | -11.5% |
+| Arrivals scaled to 90% load (22) | 0.0% | -6.6% | **-17.2%** | -40.5% |
+| Arrivals scaled to 100% load (22) | +10.3% | -14.1% | **-46.1%** | -71.9% |
+
+On development, the oracle gains 21.7% at 90% load and 36.8% at 100%.
+
+- **As recorded, the gate fails.** Most jobs hardly wait: in half of the validation workloads less than a tenth of the mean JCT is waiting, and
+  running time cannot be scheduled away. Tuning found nothing better than skip-ahead FIFO, and even an oracle gains under 3%. An agent would have
+  almost nothing to find.
+- **At 90% load there is room.** The job sizes, runtimes, order and bursts stay real; only the gaps between arrivals are scaled. This is close to the recorded
+  median load of 84%, but every workload is equally busy. **The workloads are then semi-synthetic, and must be called that.**
+- **At 100% load there is more, but the queue grows all month**, and results depend on the length of the workload. It is a stress test.
+- **Much of the oracle's gain comes from knowing runtimes**, which no agent will have. Simple estimate-based tuning gained nothing within the limit. A
+  realistic guess for an excellent agent at 90% load is a few percent, up to about the hindsight figure. That is small, and the experiment
+  must be sensitive enough to see it.
+- At 100% load the selection rule picked a policy (`short`, 12 hours) that was worse than `fifo_skip` on validation. `fifo_skip` had missed
+  the 90% share by one workload, 49 of 55. The rule was not changed afterwards.
+- Workloads of over 5,000 jobs were left out of the two scaled conditions to save time.
+
+To repeat all of it, after preparing the data as in [DATASET.md](DATASET.md#helios-in-orgsim), about 15 minutes on a laptop:
+
+```
+uv run python studies/helios_baselines.py development runs/helios-development.json --policies fifo fifo_skip ...
+uv run python studies/helios_summary.py runs/helios-development.json
+uv run python studies/helios_p99.py runs/helios-development.json
+uv run python studies/helios_headroom.py development runs/tune.json [--load 0.9 --max-jobs 5000]
+uv run python studies/helios_headroom.py validation runs/report.json --exact [--load 0.9 --max-jobs 5000]
+uv run python studies/helios_choose.py runs/tune.json runs/report.json
+```
+
+### Exploratory observations on synthetic workloads
 
 These illustrate one synthetic generator and are not findings about real clusters. Intervals are 95% bootstrap
 intervals over 20 seeds. All runs drained.
@@ -72,6 +121,8 @@ The Phase 1 gate exists because of this.
 reference: a tuned parametric policy, and an offline optimizer that sees the whole workload. Placement is
 done; add a limit on extreme waits first, since it makes the task harder and more realistic. If the gap is under
 about 10%, redesign the workloads. The threshold is a judgement, to be fixed before measuring.
+
+**Result: failed on Helios as recorded, passed at 90% load.** See [Headroom](#headroom-how-much-could-a-better-scheduler-gain).
 
 | | |
 |---|---|

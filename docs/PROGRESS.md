@@ -4,8 +4,16 @@ Last updated: 2026-12-24. Update this file in every change that alters project s
 
 ## State
 
-**Phase 0, Milestones 0.1, 0.1.1, 0.2 and the replay viewer are complete.** The scheduling objective is implemented
-but provisional. Later phases have not started. There is no agent code, no trace data, and no research result.
+**Phase 0 is complete except for two decisions by the maintainer** (below). Baselines, Helios ingestion, the fidelity check, the test of
+the objective and the headroom measurement are done. Later phases have not started. There is no agent code. All results are exploratory.
+
+### Main findings (Helios, 24 December 2026)
+
+1. **Skip-ahead FIFO is the policy to beat**, not EASY: 5.7% lower mean JCT on development, 10.6% on validation, and within the
+   wait limit on every workload.
+2. **As recorded, Helios leaves almost nothing to improve**: under 3% even for an oracle. At 90% load the oracle gains 17%.
+3. **The 125% limit is reasonable, but not on every single workload**, because P99 moves by more than 25% through noise alone in about 6% of cases.
+4. **The simulator reproduces recorded waits only roughly.** The real scheduler was not strict FIFO.
 
 ### Working
 
@@ -18,6 +26,8 @@ but provisional. Later phases have not started. There is no agent code, no trace
 - Seeded synthetic workloads and JSON workload files
 - `orgsim run`, `compare` and `verify`; saved runs with provenance
 - Provisional objective: mean JCT with a P99 wait limit relative to EASY, reported at four limits
+- Helios converter and frozen split: 69 development, 27 validation and 130 held-out workloads
+- Study scripts for fidelity, baselines, P99 noise and headroom; lower bound on mean JCT
 - Replay viewer: two runs side by side, playback, charts, job inspector, four recorded examples, and any saved run
 - Python and viewer tests, strict type checking, linting, and a CI workflow for Linux and Windows on Python
   3.11 and 3.14, plus the viewer
@@ -39,26 +49,23 @@ wide; other browsers are untested. CI passed on Linux and Windows with Python 3.
 
 ### Not implemented
 
-GPU types, GPU sharing, speed loss across nodes, preemption, users and fair share, trace ingestion, sandboxing, the
+GPU types, GPU sharing, speed loss across nodes, preemption, users and fair share, CPU limits, sandboxing, the
 agent runtime, and remote execution.
 
 ## Decisions needed from the maintainer
 
-1. **Next milestone.** More baselines, or trace ingestion (0.4)?
-2. **Helios download**, 36 MB, needed for 0.4.
-3. **Objective, later.** Whether to add a second constraint on the widest jobs, and on what share of workloads the
-   limit must hold. Better decided with Helios data. See [OBJECTIVE.md](OBJECTIVE.md).
+1. **Scale Helios arrivals to 90% load?** Recommended. Without it an agent has almost nothing to find. The workloads are then semi-synthetic.
+2. **Final objective:** within 125% of EASY's P99 wait on at least 90% of the workloads? Recommended. Optionally a limit for the widest jobs too.
+3. **Start Phase 1?** It needs a sandbox (1.0) and a model runtime (1.1) first.
 
 The research question, the choice of traces and the order of phases were approved on 24 December 2026 (D17 to D19).
 
 ## Known issues
 
-- **No current policy beats EASY on mean JCT and reliably stays within the provisional limit.** `sjf_skip` does so on 6
-  of 20 one-node workloads, and in half of those some job still waits over twice EASY's maximum.
-- The 125% limit has not been checked against real data, and the conclusion changes with the threshold.
+- Mean JCT and P99 on a single workload are noisy: shifting arrivals by under a minute changes EASY's mean wait by up to half.
+- Helios has no runtime estimates, CPU limits, cancelled queued jobs or node failures. See [DATASET.md](DATASET.md#helios-in-orgsim).
+- Conservative backfilling is slow on long queues. It was left out on workloads of over 10,000 jobs.
 - The viewer's limits are listed in [VISUALIZATION.md](VISUALIZATION.md#the-replay-viewer).
-- True runtimes improve `sjf_skip` by only about 1.5% on the example workload. This does **not** show that it is near
-  optimal. Headroom has not been measured.
 - Fragmentation results come from one synthetic generator with every multi-GPU job colocated. `best_fit` was not
   reliably better than `first_fit`.
 - A saved run that passes `verify` is consistent, not authenticated.
@@ -69,6 +76,4 @@ The research question, the choice of traces and the order of phases were approve
 
 ## Next task
 
-Recommended: **More baselines** ([ROADMAP.md](ROADMAP.md)): skip-ahead FIFO, conservative backfilling, and EASY with
-shortest-first backfill. They need no data and matter more now: under the provisional objective EASY is hard to beat,
-so agents must be compared with stronger policies of its kind. Then 0.4, once the Helios download is approved.
+After the decisions above: 1.0, the sandbox, with a suite of cheating policies. Then 1.1 with a mock model.
