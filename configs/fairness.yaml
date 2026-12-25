@@ -1,0 +1,15 @@
+# Seed 1 of nodes.yaml, reduced to the two runs that show the tradeoff between mean JCT and long waits.
+# The first seed is used, not a chosen one. nodes.yaml has the result over 20 seeds.
+name: fairness
+nodes: [8, 8]
+policies: [easy_backfill, sjf_skip]
+synthetic:
+  jobs: 500
+  mean_interarrival: 171
+  runtime_median: 600
+  runtime_sigma: 1.2
+  runtime_max: 86400
+  gpu_weights: { 1: 0.60, 2: 0.20, 4: 0.15, 8: 0.05 }
+  estimate_factor: [1.0, 3.0]
+  colocated_fraction: 1.0
+seeds: [1]

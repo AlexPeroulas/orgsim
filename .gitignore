@@ -37,5 +37,6 @@ data/
 .DS_Store
 Thumbs.db
 
-# Future frontend
+# Viewer
 node_modules/
+.taste-skill/

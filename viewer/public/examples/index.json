@@ -1,0 +1,80 @@
+{
+  "examples": [
+    {
+      "id": "fragmentation",
+      "title": "Fragmentation",
+      "label": "illustration",
+      "summary": "Job 4 needs 3 GPUs on one node. First fit leaves 3 free but split across two nodes, so it waits. Best fit packed job 3 onto node 1, so job 4 starts.",
+      "caveat": "Constructed to show the effect. Not evidence that best fit is better in general.",
+      "view": {
+        "a": [
+          "fifo",
+          "first_fit"
+        ],
+        "b": [
+          "fifo",
+          "best_fit"
+        ],
+        "time": 6,
+        "job": 4
+      }
+    },
+    {
+      "id": "handworked",
+      "title": "Backfilling",
+      "label": "illustration",
+      "summary": "Job 1 needs all 4 GPUs and blocks the queue. FIFO leaves a GPU idle behind it. EASY lets job 2 use that GPU, because its estimate says it will finish before job 1 can start.",
+      "caveat": "Five jobs constructed to be checked by hand. Not evidence about real workloads.",
+      "view": {
+        "a": [
+          "fifo",
+          "first_fit"
+        ],
+        "b": [
+          "easy_backfill",
+          "first_fit"
+        ],
+        "time": 2,
+        "job": 2
+      }
+    },
+    {
+      "id": "cluster",
+      "title": "32-GPU cluster",
+      "label": "single_run",
+      "summary": "160 synthetic jobs on four 8-GPU nodes. Choose any two of three policies and three placement rules, and watch where they part.",
+      "caveat": "One synthetic workload (seed 1). Another seed may give a different order.",
+      "view": {
+        "a": [
+          "fifo",
+          "best_fit"
+        ],
+        "b": [
+          "easy_backfill",
+          "best_fit"
+        ],
+        "time": 7800,
+        "job": null
+      }
+    },
+    {
+      "id": "fairness",
+      "title": "Fairness tradeoff",
+      "label": "single_run",
+      "summary": "SJF Skip finishes the average job sooner by letting small jobs pass. The 8-GPU jobs pay for it. Follow job 81, which waits longest of all under SJF Skip.",
+      "caveat": "One synthetic workload (seed 1). The result over 20 seeds is in docs/OBJECTIVE.md.",
+      "view": {
+        "a": [
+          "easy_backfill",
+          "first_fit"
+        ],
+        "b": [
+          "sjf_skip",
+          "first_fit"
+        ],
+        "time": 40000,
+        "job": 81
+      }
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "jobs": [
+    {
+      "job_id": 0,
+      "submit_time": 0,
+      "gpus": 1,
+      "runtime": 20,
+      "estimate": 30
+    },
+    {
+      "job_id": 1,
+      "submit_time": 0,
+      "gpus": 3,
+      "runtime": 4,
+      "estimate": 6,
+      "colocated": true
+    },
+    {
+      "job_id": 2,
+      "submit_time": 1,
+      "gpus": 2,
+      "runtime": 20,
+      "estimate": 30,
+      "colocated": true
+    },
+    {
+      "job_id": 3,
+      "submit_time": 5,
+      "gpus": 2,
+      "runtime": 20,
+      "estimate": 30,
+      "colocated": true
+    },
+    {
+      "job_id": 4,
+      "submit_time": 6,
+      "gpus": 3,
+      "runtime": 4,
+      "estimate": 6,
+      "colocated": true
+    }
+  ]
+}

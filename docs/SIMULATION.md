@@ -169,6 +169,7 @@ Computed by `evaluation.py` from the event log alone.
 | Bounded slowdown | max(1, JCT / max(runtime, 10 s)) |
 | Makespan | last completion - first submission |
 | GPU allocation | allocated GPU-seconds / (*G* x (end of run - first submission)) |
+| Wait by GPUs, wait by runtime | jobs, mean, P99 and maximum wait for each GPU request, and for true runtimes under 5 min, 5-30 min, 30 min-2 h, and 2 h or more. Null unless drained. Runtime groups use true runtimes, so they are hindsight |
 | Throughput | completed jobs per hour over the same period |
 | Fragmentation share | share of the same period in which some waiting colocated job had enough free GPUs in total, but on no single node |
 | P95, P99 | nearest rank: the smallest value with at least that share at or below it |
@@ -190,6 +191,8 @@ Computed by `evaluation.py` from the event log alone.
 - **Unfinished jobs.** Unless the run drained, every job-time average is null. Averaging
   completed jobs only would reward a policy for abandoning hard ones. `mean_jct_lower_bound` averages over
   the jobs that arrived, counting each unfinished one at its age when the run ended.
+
+The provisional objective built on these metrics is in [OBJECTIVE.md](OBJECTIVE.md).
 
 ## Check it by hand
 
@@ -222,7 +225,7 @@ JCTs are 10, 14, 4, 15 and 16, so the mean is 59 / 5 = 11.8. Start times for eve
 | `sjf_oracle` | 0 | 15 | 2 | 12 | 10 | 10.6 |
 | `sjf_skip_oracle` | 0 | 12 | 2 | 6 | 10 | 8.8 |
 
-Print any of these schedules with
+Watch it in the viewer ("Backfilling"), or print any of these schedules with
 `uv run orgsim run --config configs/handworked.yaml --policy easy_backfill`.
 
 ### Placement by hand
@@ -254,7 +257,8 @@ Job 0 ends at 20, leaving 2 + 2: 4 free GPUs, and still no node with 3. Job 4 st
 | `best_fit` | node 1 | node 1 | 6 | 13.6 | 0 |
 | `worst_fit` | node 0 | node 1 | 21 | 16.6 | 15 / 25 |
 
-Print one with `uv run orgsim run --config configs/fragmentation.yaml --placement best_fit`. The example was
+Watch it in the viewer ("Fragmentation"), or print one with
+`uv run orgsim run --config configs/fragmentation.yaml --placement best_fit`. The example was
 built to show the effect. It is not evidence that `best_fit` is better in general; see
 [EXPERIMENTS.md](EXPERIMENTS.md#exploratory-observations-so-far) for a case where it is not.
 

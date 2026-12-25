@@ -15,7 +15,7 @@ sound negative result is a valid conclusion.
 | Question | Can we evaluate scheduling policies reliably? |
 | Hypotheses | The engine matches hand-worked, theoretical and independently computed schedules. Replaying a FIFO trace reproduces observed delays closely enough to be useful. |
 | Independent variables | Policy, placement rule, node layout, workload, estimate error |
-| Dependent variables | JCT, wait, slowdown, allocation, fragmentation share |
+| Dependent variables | JCT, wait (mean, P99, maximum, by size and by runtime), slowdown, throughput, allocation, fragmentation share, and the provisional [objective](OBJECTIVE.md) |
 | Controls | Identical immutable workloads, paired seeds |
 | Budget | CPU only, minutes |
 | Success | All checks in VALIDATION.md pass. Trace fidelity is measured and reported. |

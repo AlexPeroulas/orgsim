@@ -1,7 +1,30 @@
 # Visualization
 
-Status: design only. No frontend exists. The data it needs is available, and the replay viewer below is the
-next milestone.
+Status: the replay viewer for Phase 0 is built and runs locally. It is not published. Views for later phases
+are plans.
+
+## Run it
+
+Needs Node 22.12 or newer.
+
+```
+cd viewer
+npm ci
+npm run dev
+```
+
+Open the address it prints. `npm run build` writes a static site to `viewer/dist`; view it with `npm run preview`.
+
+To view your own run, save one with `orgsim compare --config FILE --out DIR`, choose **Open a saved run** and
+pick `DIR`. The files are read in the browser and are not sent anywhere.
+
+| Key | Action |
+|---|---|
+| Space | Play or pause |
+| Left, Right | One event back or forward |
+| Home, End | Start or end |
+| F | Next fragmentation |
+| Escape | Deselect the job |
 
 ## Principle
 
@@ -72,22 +95,47 @@ that selects fields. Raw run directories are never published directly.
 
 "Preceded" is deliberate for Phase 3: a timeline shows order, not cause.
 
-## Technology
+## The replay viewer
 
-Provisional: TypeScript, React, Vite, and D3 for scales and layout. Start with SVG. Move the GPU
-chart to canvas only if a real log is too slow. Video can be recorded from the same viewer driven
-by a fixed clock. These choices are not binding until the first view is built.
+**What it shows.** Each node with its GPUs, colored by job; the waiting jobs and what the free GPUs say about each;
+two runs of one workload under a shared clock; occupancy of every GPU over the whole run; charts of allocation, queue,
+completions and fragmentation; and one selected job followed through both runs.
 
-## First version: cluster replay (next milestone, not started)
+**What it does not do.** It has no scheduling logic. The state at a moment is a function of how many recorded events
+have happened, so seeking, stepping and playing cannot disagree. "Why it is not running" compares a job with the free
+GPUs. If the job would fit, the viewer says only that the policy held it, because the log does not record a reason.
 
-- Load one saved run directory from disk and pick a workload.
-- Show each node with its GPUs, colored by job, and the queue of waiting jobs.
-- Play, pause and drag through time. Select a job to see its size, wait and estimate.
-- Show two runs of the same workload side by side with a shared clock.
-- Mark moments when a waiting colocated job has enough free GPUs in total but on no single node.
-- Label the view "Single run" or "Illustration", as above, and always show the policy, the placement rule and
-  any `ORACLE` label.
+**How it stays honest**
 
-It must contain no scheduling logic. It is correct when it matches both hand-worked examples in
-[SIMULATION.md](SIMULATION.md): the policy table, and job 4 waiting from 6 to 21 under `first_fit` but not
-under `best_fit`.
+- Both sides always replay the same workload of the same saved run, so incompatible runs cannot be compared.
+- "So far" holds statistics up to the clock and is labelled partial. "Whole run" holds the evaluator's recorded
+  metrics. If either run did not drain, job-time averages and changes are withheld, with the reason.
+- The inspector separates what the scheduler knew from hindsight (true runtime, future start and finish).
+- Oracles, illustrations and single runs are labelled. Placement cannot be changed where only one rule was recorded.
+- An unknown schema version, a missing file or an impossible log gives an error, not a picture.
+
+**Examples.** `viewer/build_examples.py` records four runs with the real simulator. A test fails when they no longer
+match it.
+
+| Example | Config | Label |
+|---|---|---|
+| Fragmentation | `fragmentation.yaml` | Illustration |
+| Backfilling | `handworked.yaml` | Illustration |
+| 32-GPU cluster | `cluster.yaml` | Single run |
+| Fairness tradeoff | `fairness.yaml` | Single run |
+
+**Color.** Orange means capacity lost to node boundaries and nothing else. Run A is white and run B is blue. The eight
+job colors were checked for color-blind separation on the dark background. They repeat every eight jobs, so each GPU
+also shows its job number.
+
+**Technology.** TypeScript, React and Vite, drawn with HTML and SVG. D3 was planned and proved unnecessary. Fonts are
+bundled, so nothing is fetched from elsewhere.
+
+**Limits**
+
+- A chosen folder is read into memory. A run with 512 GPUs and 4,000 jobs plays at about 30 to 35 frames per second on the
+  development laptop; move the GPUs to canvas if larger runs are needed.
+- Clusters whose GPUs would be drawn smaller than 12 pixels scroll instead of fitting.
+- The longest 60 waiting jobs are listed, with a count of the rest.
+- It is designed for desktop. Narrow windows stack the panels, and phones have not been designed for.
+- It shows single runs. Aggregates over many workloads are in the output of `orgsim compare`.

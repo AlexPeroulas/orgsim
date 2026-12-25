@@ -1,0 +1,16 @@
+{"time": 0, "kind": "submitted", "job_id": 0, "gpu_ids": []}
+{"time": 0, "kind": "started", "job_id": 0, "gpu_ids": [0, 1, 2]}
+{"time": 1, "kind": "submitted", "job_id": 1, "gpu_ids": []}
+{"time": 2, "kind": "submitted", "job_id": 2, "gpu_ids": []}
+{"time": 2, "kind": "started", "job_id": 2, "gpu_ids": [3]}
+{"time": 3, "kind": "submitted", "job_id": 3, "gpu_ids": []}
+{"time": 4, "kind": "submitted", "job_id": 4, "gpu_ids": []}
+{"time": 6, "kind": "completed", "job_id": 2, "gpu_ids": [3]}
+{"time": 10, "kind": "completed", "job_id": 0, "gpu_ids": [0, 1, 2]}
+{"time": 10, "kind": "started", "job_id": 1, "gpu_ids": [0, 1, 2, 3]}
+{"time": 15, "kind": "completed", "job_id": 1, "gpu_ids": [0, 1, 2, 3]}
+{"time": 15, "kind": "started", "job_id": 3, "gpu_ids": [0]}
+{"time": 18, "kind": "completed", "job_id": 3, "gpu_ids": [0]}
+{"time": 18, "kind": "started", "job_id": 4, "gpu_ids": [0, 1, 2, 3]}
+{"time": 20, "kind": "completed", "job_id": 4, "gpu_ids": [0, 1, 2, 3]}
+{"time": 20, "kind": "drained", "job_id": null, "gpu_ids": []}

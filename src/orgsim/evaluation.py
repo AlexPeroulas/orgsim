@@ -8,13 +8,18 @@ cannot silently produce a good score.
 import math
 import statistics
 from collections import Counter
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass
+from typing import TypeVar
 
 from orgsim.engine import Event
 from orgsim.workload import Workload, cluster_nodes
 
+_Number = TypeVar("_Number", int, float)
+
 BOUNDED_SLOWDOWN_THRESHOLD = 10  # seconds
+# Groups of jobs by true runtime: (label, upper bound in seconds, exclusive).
+RUNTIME_GROUPS = (("<5m", 300), ("5-30m", 1800), ("30m-2h", 7200), (">=2h", math.inf))
 
 
 class AuditError(ValueError):
@@ -153,6 +158,17 @@ def audit(
 
 
 @dataclass(frozen=True, slots=True)
+class WaitGroup:
+    """Waiting time of one group of jobs. With under 100 jobs, P99 is the maximum."""
+
+    group: str
+    jobs: int
+    mean_wait: float
+    p99_wait: int
+    max_wait: int
+
+
+@dataclass(frozen=True, slots=True)
 class Metrics:
     """Times are in seconds. JCT is completion minus submission; wait is start minus submission.
 
@@ -172,16 +188,20 @@ class Metrics:
     p99_jct: int | None
     mean_wait: float | None
     p95_wait: int | None
+    p99_wait: int | None
     max_wait: int | None
     mean_bounded_slowdown: float | None
+    p99_bounded_slowdown: float | None
     makespan: int | None
     mean_jct_lower_bound: float | None
     gpu_allocation: float | None  # allocated / available GPU-seconds; NOT hardware utilization
     throughput_per_hour: float | None
     fragmentation_share: float | None  # share of the run; see fragmented_time
+    wait_by_gpus: tuple[WaitGroup, ...] | None  # grouped by GPUs requested
+    wait_by_runtime: tuple[WaitGroup, ...] | None  # grouped by true runtime
 
 
-def nearest_rank(values: Sequence[int], percent: int) -> int:
+def nearest_rank(values: Sequence[_Number], percent: int) -> _Number:
     """Nearest-rank percentile: the smallest value with at least percent% at or below it."""
     return sorted(values)[math.ceil(percent * len(values) / 100) - 1]
 
@@ -214,6 +234,20 @@ def fragmented_time(schedule: Schedule) -> int:
             free[node_of[gpu]] += released
     blocked = any(max(free) < gpus <= sum(free) for gpus in +waiting)
     return total + (schedule.end_time - clock) * blocked
+
+
+def _wait_groups(
+    records: Sequence[JobRecord], label: Callable[[JobRecord], str], order: Sequence[str]
+) -> tuple[WaitGroup, ...]:
+    waits: dict[str, list[int]] = {name: [] for name in order}
+    for r in records:
+        assert r.start_time is not None
+        waits[label(r)].append(r.start_time - r.submit_time)
+    return tuple(
+        WaitGroup(name, len(w), statistics.fmean(w), nearest_rank(w, 99), max(w))
+        for name, w in waits.items()
+        if w
+    )
 
 
 def compute_metrics(schedule: Schedule) -> Metrics:
@@ -249,11 +283,25 @@ def compute_metrics(schedule: Schedule) -> Metrics:
         p99_jct=nearest_rank(jcts, 99) if jcts else None,
         mean_wait=statistics.fmean(waits) if waits else None,
         p95_wait=nearest_rank(waits, 95) if waits else None,
+        p99_wait=nearest_rank(waits, 99) if waits else None,
         max_wait=max(waits) if waits else None,
         mean_bounded_slowdown=statistics.fmean(slowdowns) if slowdowns else None,
+        p99_bounded_slowdown=nearest_rank(slowdowns, 99) if slowdowns else None,
         makespan=max(stop for _, _, stop in finished) - first if complete else None,
         mean_jct_lower_bound=statistics.fmean(ages) if ages else None,
         gpu_allocation=allocated / (sum(schedule.nodes) * span) if span else None,
         throughput_per_hour=3600 * len(finished) / span if span else None,
         fragmentation_share=fragmented_time(schedule) / span if span else None,
+        wait_by_gpus=_wait_groups(
+            records, lambda r: str(r.gpus), [str(g) for g in sorted({r.gpus for r in records})]
+        )
+        if complete
+        else None,
+        wait_by_runtime=_wait_groups(
+            records,
+            lambda r: next(name for name, bound in RUNTIME_GROUPS if r.runtime < bound),
+            [name for name, _ in RUNTIME_GROUPS],
+        )
+        if complete
+        else None,
     )

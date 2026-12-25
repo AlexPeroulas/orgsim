@@ -1,0 +1,1501 @@
+{"time": 112, "kind": "submitted", "job_id": 0, "gpu_ids": []}
+{"time": 112, "kind": "started", "job_id": 0, "gpu_ids": [0]}
+{"time": 116, "kind": "submitted", "job_id": 1, "gpu_ids": []}
+{"time": 116, "kind": "started", "job_id": 1, "gpu_ids": [1, 2]}
+{"time": 270, "kind": "submitted", "job_id": 2, "gpu_ids": []}
+{"time": 270, "kind": "started", "job_id": 2, "gpu_ids": [3]}
+{"time": 299, "kind": "submitted", "job_id": 3, "gpu_ids": []}
+{"time": 299, "kind": "started", "job_id": 3, "gpu_ids": [4]}
+{"time": 428, "kind": "completed", "job_id": 1, "gpu_ids": [1, 2]}
+{"time": 451, "kind": "submitted", "job_id": 4, "gpu_ids": []}
+{"time": 451, "kind": "started", "job_id": 4, "gpu_ids": [1]}
+{"time": 640, "kind": "submitted", "job_id": 5, "gpu_ids": []}
+{"time": 640, "kind": "started", "job_id": 5, "gpu_ids": [2, 5]}
+{"time": 717, "kind": "submitted", "job_id": 6, "gpu_ids": []}
+{"time": 717, "kind": "started", "job_id": 6, "gpu_ids": [6]}
+{"time": 820, "kind": "submitted", "job_id": 7, "gpu_ids": []}
+{"time": 820, "kind": "started", "job_id": 7, "gpu_ids": [7]}
+{"time": 1130, "kind": "completed", "job_id": 4, "gpu_ids": [1]}
+{"time": 1239, "kind": "submitted", "job_id": 8, "gpu_ids": []}
+{"time": 1239, "kind": "started", "job_id": 8, "gpu_ids": [8, 9]}
+{"time": 1349, "kind": "completed", "job_id": 3, "gpu_ids": [4]}
+{"time": 1413, "kind": "completed", "job_id": 8, "gpu_ids": [8, 9]}
+{"time": 1527, "kind": "completed", "job_id": 7, "gpu_ids": [7]}
+{"time": 1682, "kind": "completed", "job_id": 6, "gpu_ids": [6]}
+{"time": 1696, "kind": "submitted", "job_id": 9, "gpu_ids": []}
+{"time": 1696, "kind": "started", "job_id": 9, "gpu_ids": [1, 4]}
+{"time": 1787, "kind": "submitted", "job_id": 10, "gpu_ids": []}
+{"time": 1787, "kind": "started", "job_id": 10, "gpu_ids": [6]}
+{"time": 1883, "kind": "completed", "job_id": 9, "gpu_ids": [1, 4]}
+{"time": 1951, "kind": "completed", "job_id": 2, "gpu_ids": [3]}
+{"time": 1990, "kind": "submitted", "job_id": 11, "gpu_ids": []}
+{"time": 1990, "kind": "started", "job_id": 11, "gpu_ids": [1, 3, 4, 7]}
+{"time": 2078, "kind": "submitted", "job_id": 12, "gpu_ids": []}
+{"time": 2078, "kind": "started", "job_id": 12, "gpu_ids": [8, 9, 10, 11]}
+{"time": 2117, "kind": "submitted", "job_id": 13, "gpu_ids": []}
+{"time": 2117, "kind": "started", "job_id": 13, "gpu_ids": [12]}
+{"time": 2306, "kind": "completed", "job_id": 11, "gpu_ids": [1, 3, 4, 7]}
+{"time": 2361, "kind": "submitted", "job_id": 14, "gpu_ids": []}
+{"time": 2361, "kind": "started", "job_id": 14, "gpu_ids": [1]}
+{"time": 2386, "kind": "submitted", "job_id": 15, "gpu_ids": []}
+{"time": 2386, "kind": "started", "job_id": 15, "gpu_ids": [3]}
+{"time": 2482, "kind": "completed", "job_id": 12, "gpu_ids": [8, 9, 10, 11]}
+{"time": 2521, "kind": "completed", "job_id": 10, "gpu_ids": [6]}
+{"time": 2574, "kind": "completed", "job_id": 15, "gpu_ids": [3]}
+{"time": 2909, "kind": "completed", "job_id": 13, "gpu_ids": [12]}
+{"time": 3063, "kind": "completed", "job_id": 14, "gpu_ids": [1]}
+{"time": 3121, "kind": "submitted", "job_id": 16, "gpu_ids": []}
+{"time": 3121, "kind": "started", "job_id": 16, "gpu_ids": [1]}
+{"time": 3180, "kind": "submitted", "job_id": 17, "gpu_ids": []}
+{"time": 3180, "kind": "started", "job_id": 17, "gpu_ids": [3]}
+{"time": 3302, "kind": "submitted", "job_id": 18, "gpu_ids": []}
+{"time": 3302, "kind": "started", "job_id": 18, "gpu_ids": [4]}
+{"time": 3383, "kind": "submitted", "job_id": 19, "gpu_ids": []}
+{"time": 3383, "kind": "started", "job_id": 19, "gpu_ids": [6, 7]}
+{"time": 3444, "kind": "submitted", "job_id": 20, "gpu_ids": []}
+{"time": 3444, "kind": "started", "job_id": 20, "gpu_ids": [8]}
+{"time": 3521, "kind": "completed", "job_id": 20, "gpu_ids": [8]}
+{"time": 3577, "kind": "submitted", "job_id": 21, "gpu_ids": []}
+{"time": 3577, "kind": "started", "job_id": 21, "gpu_ids": [8]}
+{"time": 3586, "kind": "submitted", "job_id": 22, "gpu_ids": []}
+{"time": 3586, "kind": "started", "job_id": 22, "gpu_ids": [9, 10]}
+{"time": 3612, "kind": "completed", "job_id": 17, "gpu_ids": [3]}
+{"time": 3721, "kind": "completed", "job_id": 22, "gpu_ids": [9, 10]}
+{"time": 3811, "kind": "completed", "job_id": 19, "gpu_ids": [6, 7]}
+{"time": 3932, "kind": "submitted", "job_id": 23, "gpu_ids": []}
+{"time": 3932, "kind": "started", "job_id": 23, "gpu_ids": [3]}
+{"time": 3944, "kind": "completed", "job_id": 0, "gpu_ids": [0]}
+{"time": 3975, "kind": "submitted", "job_id": 24, "gpu_ids": []}
+{"time": 3975, "kind": "started", "job_id": 24, "gpu_ids": [0]}
+{"time": 4099, "kind": "submitted", "job_id": 25, "gpu_ids": []}
+{"time": 4099, "kind": "started", "job_id": 25, "gpu_ids": [9, 10, 11, 12]}
+{"time": 4167, "kind": "completed", "job_id": 18, "gpu_ids": [4]}
+{"time": 4203, "kind": "submitted", "job_id": 26, "gpu_ids": []}
+{"time": 4203, "kind": "started", "job_id": 26, "gpu_ids": [4]}
+{"time": 4266, "kind": "completed", "job_id": 25, "gpu_ids": [9, 10, 11, 12]}
+{"time": 4302, "kind": "submitted", "job_id": 27, "gpu_ids": []}
+{"time": 4302, "kind": "started", "job_id": 27, "gpu_ids": [6]}
+{"time": 4323, "kind": "submitted", "job_id": 28, "gpu_ids": []}
+{"time": 4323, "kind": "started", "job_id": 28, "gpu_ids": [9, 10]}
+{"time": 4360, "kind": "completed", "job_id": 5, "gpu_ids": [2, 5]}
+{"time": 4362, "kind": "submitted", "job_id": 29, "gpu_ids": []}
+{"time": 4362, "kind": "started", "job_id": 29, "gpu_ids": [2]}
+{"time": 4417, "kind": "submitted", "job_id": 30, "gpu_ids": []}
+{"time": 4417, "kind": "started", "job_id": 30, "gpu_ids": [5]}
+{"time": 4422, "kind": "submitted", "job_id": 31, "gpu_ids": []}
+{"time": 4422, "kind": "started", "job_id": 31, "gpu_ids": [11, 12]}
+{"time": 4505, "kind": "completed", "job_id": 30, "gpu_ids": [5]}
+{"time": 4600, "kind": "completed", "job_id": 24, "gpu_ids": [0]}
+{"time": 4637, "kind": "completed", "job_id": 23, "gpu_ids": [3]}
+{"time": 4738, "kind": "submitted", "job_id": 32, "gpu_ids": []}
+{"time": 4738, "kind": "started", "job_id": 32, "gpu_ids": [0]}
+{"time": 4801, "kind": "completed", "job_id": 21, "gpu_ids": [8]}
+{"time": 4838, "kind": "completed", "job_id": 32, "gpu_ids": [0]}
+{"time": 4876, "kind": "submitted", "job_id": 33, "gpu_ids": []}
+{"time": 4901, "kind": "submitted", "job_id": 34, "gpu_ids": []}
+{"time": 4901, "kind": "started", "job_id": 34, "gpu_ids": [0]}
+{"time": 4929, "kind": "completed", "job_id": 29, "gpu_ids": [2]}
+{"time": 4983, "kind": "completed", "job_id": 28, "gpu_ids": [9, 10]}
+{"time": 4992, "kind": "submitted", "job_id": 35, "gpu_ids": []}
+{"time": 4992, "kind": "started", "job_id": 35, "gpu_ids": [2, 3, 5, 7]}
+{"time": 5032, "kind": "submitted", "job_id": 36, "gpu_ids": []}
+{"time": 5055, "kind": "completed", "job_id": 16, "gpu_ids": [1]}
+{"time": 5083, "kind": "completed", "job_id": 26, "gpu_ids": [4]}
+{"time": 5083, "kind": "started", "job_id": 36, "gpu_ids": [1, 4]}
+{"time": 5093, "kind": "submitted", "job_id": 37, "gpu_ids": []}
+{"time": 5093, "kind": "started", "job_id": 37, "gpu_ids": [8]}
+{"time": 5248, "kind": "completed", "job_id": 37, "gpu_ids": [8]}
+{"time": 5436, "kind": "completed", "job_id": 31, "gpu_ids": [11, 12]}
+{"time": 5436, "kind": "started", "job_id": 33, "gpu_ids": [8, 9, 10, 11, 12, 13, 14, 15]}
+{"time": 5459, "kind": "submitted", "job_id": 38, "gpu_ids": []}
+{"time": 5531, "kind": "completed", "job_id": 33, "gpu_ids": [8, 9, 10, 11, 12, 13, 14, 15]}
+{"time": 5531, "kind": "started", "job_id": 38, "gpu_ids": [8, 9, 10, 11]}
+{"time": 5877, "kind": "submitted", "job_id": 39, "gpu_ids": []}
+{"time": 5877, "kind": "started", "job_id": 39, "gpu_ids": [12]}
+{"time": 6005, "kind": "completed", "job_id": 38, "gpu_ids": [8, 9, 10, 11]}
+{"time": 6303, "kind": "completed", "job_id": 36, "gpu_ids": [1, 4]}
+{"time": 6329, "kind": "completed", "job_id": 34, "gpu_ids": [0]}
+{"time": 6370, "kind": "submitted", "job_id": 40, "gpu_ids": []}
+{"time": 6370, "kind": "started", "job_id": 40, "gpu_ids": [0]}
+{"time": 6398, "kind": "submitted", "job_id": 41, "gpu_ids": []}
+{"time": 6398, "kind": "started", "job_id": 41, "gpu_ids": [8, 9, 10, 11]}
+{"time": 6463, "kind": "submitted", "job_id": 42, "gpu_ids": []}
+{"time": 6463, "kind": "started", "job_id": 42, "gpu_ids": [1]}
+{"time": 6748, "kind": "submitted", "job_id": 43, "gpu_ids": []}
+{"time": 6748, "kind": "started", "job_id": 43, "gpu_ids": [13, 14]}
+{"time": 6790, "kind": "completed", "job_id": 42, "gpu_ids": [1]}
+{"time": 6813, "kind": "submitted", "job_id": 44, "gpu_ids": []}
+{"time": 6813, "kind": "started", "job_id": 44, "gpu_ids": [1]}
+{"time": 6863, "kind": "submitted", "job_id": 45, "gpu_ids": []}
+{"time": 6863, "kind": "started", "job_id": 45, "gpu_ids": [4]}
+{"time": 6896, "kind": "submitted", "job_id": 46, "gpu_ids": []}
+{"time": 6896, "kind": "started", "job_id": 46, "gpu_ids": [15]}
+{"time": 6923, "kind": "completed", "job_id": 44, "gpu_ids": [1]}
+{"time": 6959, "kind": "submitted", "job_id": 47, "gpu_ids": []}
+{"time": 6959, "kind": "started", "job_id": 47, "gpu_ids": [1]}
+{"time": 7196, "kind": "completed", "job_id": 45, "gpu_ids": [4]}
+{"time": 7303, "kind": "submitted", "job_id": 48, "gpu_ids": []}
+{"time": 7316, "kind": "completed", "job_id": 46, "gpu_ids": [15]}
+{"time": 7407, "kind": "submitted", "job_id": 49, "gpu_ids": []}
+{"time": 7419, "kind": "submitted", "job_id": 50, "gpu_ids": []}
+{"time": 7419, "kind": "started", "job_id": 50, "gpu_ids": [4]}
+{"time": 7479, "kind": "submitted", "job_id": 51, "gpu_ids": []}
+{"time": 7479, "kind": "started", "job_id": 51, "gpu_ids": [15]}
+{"time": 7516, "kind": "completed", "job_id": 51, "gpu_ids": [15]}
+{"time": 7519, "kind": "submitted", "job_id": 52, "gpu_ids": []}
+{"time": 7519, "kind": "started", "job_id": 52, "gpu_ids": [15]}
+{"time": 7794, "kind": "completed", "job_id": 50, "gpu_ids": [4]}
+{"time": 7802, "kind": "submitted", "job_id": 53, "gpu_ids": []}
+{"time": 7830, "kind": "submitted", "job_id": 54, "gpu_ids": []}
+{"time": 7830, "kind": "started", "job_id": 54, "gpu_ids": [4]}
+{"time": 7880, "kind": "completed", "job_id": 54, "gpu_ids": [4]}
+{"time": 8009, "kind": "submitted", "job_id": 55, "gpu_ids": []}
+{"time": 8009, "kind": "started", "job_id": 55, "gpu_ids": [4]}
+{"time": 8297, "kind": "completed", "job_id": 41, "gpu_ids": [8, 9, 10, 11]}
+{"time": 8297, "kind": "started", "job_id": 48, "gpu_ids": [8, 9]}
+{"time": 8297, "kind": "started", "job_id": 49, "gpu_ids": [10, 11]}
+{"time": 8347, "kind": "completed", "job_id": 27, "gpu_ids": [6]}
+{"time": 8375, "kind": "submitted", "job_id": 56, "gpu_ids": []}
+{"time": 8375, "kind": "started", "job_id": 56, "gpu_ids": [6]}
+{"time": 8561, "kind": "completed", "job_id": 49, "gpu_ids": [10, 11]}
+{"time": 8561, "kind": "started", "job_id": 53, "gpu_ids": [10, 11]}
+{"time": 8914, "kind": "submitted", "job_id": 57, "gpu_ids": []}
+{"time": 8965, "kind": "submitted", "job_id": 58, "gpu_ids": []}
+{"time": 8970, "kind": "submitted", "job_id": 59, "gpu_ids": []}
+{"time": 8973, "kind": "completed", "job_id": 53, "gpu_ids": [10, 11]}
+{"time": 8973, "kind": "started", "job_id": 58, "gpu_ids": [10]}
+{"time": 8973, "kind": "started", "job_id": 59, "gpu_ids": [11]}
+{"time": 9070, "kind": "submitted", "job_id": 60, "gpu_ids": []}
+{"time": 9100, "kind": "completed", "job_id": 58, "gpu_ids": [10]}
+{"time": 9100, "kind": "started", "job_id": 60, "gpu_ids": [10]}
+{"time": 9121, "kind": "completed", "job_id": 59, "gpu_ids": [11]}
+{"time": 9154, "kind": "submitted", "job_id": 61, "gpu_ids": []}
+{"time": 9200, "kind": "submitted", "job_id": 62, "gpu_ids": []}
+{"time": 9260, "kind": "completed", "job_id": 52, "gpu_ids": [15]}
+{"time": 9260, "kind": "started", "job_id": 61, "gpu_ids": [11]}
+{"time": 9328, "kind": "completed", "job_id": 56, "gpu_ids": [6]}
+{"time": 9330, "kind": "completed", "job_id": 39, "gpu_ids": [12]}
+{"time": 9347, "kind": "submitted", "job_id": 63, "gpu_ids": []}
+{"time": 9388, "kind": "completed", "job_id": 60, "gpu_ids": [10]}
+{"time": 9389, "kind": "submitted", "job_id": 64, "gpu_ids": []}
+{"time": 9401, "kind": "submitted", "job_id": 65, "gpu_ids": []}
+{"time": 9436, "kind": "submitted", "job_id": 66, "gpu_ids": []}
+{"time": 9505, "kind": "completed", "job_id": 55, "gpu_ids": [4]}
+{"time": 9505, "kind": "started", "job_id": 64, "gpu_ids": [4, 6]}
+{"time": 9651, "kind": "submitted", "job_id": 67, "gpu_ids": []}
+{"time": 9731, "kind": "submitted", "job_id": 68, "gpu_ids": []}
+{"time": 9775, "kind": "completed", "job_id": 48, "gpu_ids": [8, 9]}
+{"time": 9775, "kind": "started", "job_id": 57, "gpu_ids": [8, 9, 10, 12]}
+{"time": 10190, "kind": "completed", "job_id": 57, "gpu_ids": [8, 9, 10, 12]}
+{"time": 10190, "kind": "started", "job_id": 62, "gpu_ids": [8, 9, 10, 12]}
+{"time": 10309, "kind": "completed", "job_id": 64, "gpu_ids": [4, 6]}
+{"time": 10363, "kind": "completed", "job_id": 62, "gpu_ids": [8, 9, 10, 12]}
+{"time": 10363, "kind": "started", "job_id": 65, "gpu_ids": [8, 9, 10, 12]}
+{"time": 10383, "kind": "completed", "job_id": 61, "gpu_ids": [11]}
+{"time": 10406, "kind": "submitted", "job_id": 69, "gpu_ids": []}
+{"time": 10406, "kind": "started", "job_id": 69, "gpu_ids": [4]}
+{"time": 10525, "kind": "submitted", "job_id": 70, "gpu_ids": []}
+{"time": 10525, "kind": "started", "job_id": 70, "gpu_ids": [11, 15]}
+{"time": 10568, "kind": "completed", "job_id": 43, "gpu_ids": [13, 14]}
+{"time": 10663, "kind": "submitted", "job_id": 71, "gpu_ids": []}
+{"time": 10663, "kind": "started", "job_id": 71, "gpu_ids": [6]}
+{"time": 11095, "kind": "submitted", "job_id": 72, "gpu_ids": []}
+{"time": 11301, "kind": "completed", "job_id": 47, "gpu_ids": [1]}
+{"time": 11301, "kind": "started", "job_id": 72, "gpu_ids": [1]}
+{"time": 11377, "kind": "submitted", "job_id": 73, "gpu_ids": []}
+{"time": 11418, "kind": "submitted", "job_id": 74, "gpu_ids": []}
+{"time": 11418, "kind": "started", "job_id": 74, "gpu_ids": [13]}
+{"time": 11513, "kind": "completed", "job_id": 65, "gpu_ids": [8, 9, 10, 12]}
+{"time": 11513, "kind": "started", "job_id": 67, "gpu_ids": [8, 9, 10, 12]}
+{"time": 11528, "kind": "completed", "job_id": 70, "gpu_ids": [11, 15]}
+{"time": 11552, "kind": "submitted", "job_id": 75, "gpu_ids": []}
+{"time": 11703, "kind": "submitted", "job_id": 76, "gpu_ids": []}
+{"time": 11708, "kind": "submitted", "job_id": 77, "gpu_ids": []}
+{"time": 11781, "kind": "completed", "job_id": 74, "gpu_ids": [13]}
+{"time": 11800, "kind": "completed", "job_id": 67, "gpu_ids": [8, 9, 10, 12]}
+{"time": 11800, "kind": "started", "job_id": 63, "gpu_ids": [8, 9, 10, 11, 12, 13, 14, 15]}
+{"time": 11929, "kind": "submitted", "job_id": 78, "gpu_ids": []}
+{"time": 11938, "kind": "submitted", "job_id": 79, "gpu_ids": []}
+{"time": 12022, "kind": "submitted", "job_id": 80, "gpu_ids": []}
+{"time": 12047, "kind": "submitted", "job_id": 81, "gpu_ids": []}
+{"time": 12211, "kind": "submitted", "job_id": 82, "gpu_ids": []}
+{"time": 12361, "kind": "submitted", "job_id": 83, "gpu_ids": []}
+{"time": 12365, "kind": "completed", "job_id": 72, "gpu_ids": [1]}
+{"time": 12365, "kind": "started", "job_id": 79, "gpu_ids": [1]}
+{"time": 12458, "kind": "completed", "job_id": 63, "gpu_ids": [8, 9, 10, 11, 12, 13, 14, 15]}
+{"time": 12458, "kind": "started", "job_id": 66, "gpu_ids": [8, 9, 10, 11]}
+{"time": 12458, "kind": "started", "job_id": 68, "gpu_ids": [12, 13, 14, 15]}
+{"time": 12677, "kind": "completed", "job_id": 79, "gpu_ids": [1]}
+{"time": 12677, "kind": "started", "job_id": 83, "gpu_ids": [1]}
+{"time": 12739, "kind": "submitted", "job_id": 84, "gpu_ids": []}
+{"time": 12911, "kind": "submitted", "job_id": 85, "gpu_ids": []}
+{"time": 12963, "kind": "completed", "job_id": 83, "gpu_ids": [1]}
+{"time": 12963, "kind": "started", "job_id": 85, "gpu_ids": [1]}
+{"time": 13007, "kind": "completed", "job_id": 68, "gpu_ids": [12, 13, 14, 15]}
+{"time": 13007, "kind": "started", "job_id": 73, "gpu_ids": [12, 13, 14, 15]}
+{"time": 13123, "kind": "completed", "job_id": 85, "gpu_ids": [1]}
+{"time": 13128, "kind": "completed", "job_id": 69, "gpu_ids": [4]}
+{"time": 13128, "kind": "started", "job_id": 75, "gpu_ids": [1, 4]}
+{"time": 13315, "kind": "submitted", "job_id": 86, "gpu_ids": []}
+{"time": 13348, "kind": "completed", "job_id": 73, "gpu_ids": [12, 13, 14, 15]}
+{"time": 13348, "kind": "started", "job_id": 78, "gpu_ids": [12, 13]}
+{"time": 13446, "kind": "completed", "job_id": 78, "gpu_ids": [12, 13]}
+{"time": 13666, "kind": "submitted", "job_id": 87, "gpu_ids": []}
+{"time": 13999, "kind": "completed", "job_id": 66, "gpu_ids": [8, 9, 10, 11]}
+{"time": 13999, "kind": "started", "job_id": 76, "gpu_ids": [8, 9, 10, 11, 12, 13, 14, 15]}
+{"time": 14062, "kind": "submitted", "job_id": 88, "gpu_ids": []}
+{"time": 14106, "kind": "submitted", "job_id": 89, "gpu_ids": []}
+{"time": 14265, "kind": "completed", "job_id": 71, "gpu_ids": [6]}
+{"time": 14265, "kind": "started", "job_id": 86, "gpu_ids": [6]}
+{"time": 14443, "kind": "completed", "job_id": 76, "gpu_ids": [8, 9, 10, 11, 12, 13, 14, 15]}
+{"time": 14443, "kind": "started", "job_id": 77, "gpu_ids": [8, 9, 10, 11]}
+{"time": 14443, "kind": "started", "job_id": 80, "gpu_ids": [12, 13]}
+{"time": 14443, "kind": "started", "job_id": 88, "gpu_ids": [14]}
+{"time": 14443, "kind": "started", "job_id": 89, "gpu_ids": [15]}
+{"time": 14474, "kind": "completed", "job_id": 89, "gpu_ids": [15]}
+{"time": 14557, "kind": "submitted", "job_id": 90, "gpu_ids": []}
+{"time": 14557, "kind": "started", "job_id": 90, "gpu_ids": [15]}
+{"time": 14805, "kind": "submitted", "job_id": 91, "gpu_ids": []}
+{"time": 14835, "kind": "completed", "job_id": 35, "gpu_ids": [2, 3, 5, 7]}
+{"time": 14835, "kind": "started", "job_id": 82, "gpu_ids": [2, 3]}
+{"time": 14835, "kind": "started", "job_id": 91, "gpu_ids": [5, 7]}
+{"time": 15001, "kind": "completed", "job_id": 90, "gpu_ids": [15]}
+{"time": 15038, "kind": "submitted", "job_id": 92, "gpu_ids": []}
+{"time": 15076, "kind": "submitted", "job_id": 93, "gpu_ids": []}
+{"time": 15076, "kind": "started", "job_id": 93, "gpu_ids": [15]}
+{"time": 15167, "kind": "submitted", "job_id": 94, "gpu_ids": []}
+{"time": 15221, "kind": "completed", "job_id": 93, "gpu_ids": [15]}
+{"time": 15221, "kind": "started", "job_id": 94, "gpu_ids": [15]}
+{"time": 15227, "kind": "completed", "job_id": 88, "gpu_ids": [14]}
+{"time": 15483, "kind": "completed", "job_id": 80, "gpu_ids": [12, 13]}
+{"time": 15575, "kind": "completed", "job_id": 77, "gpu_ids": [8, 9, 10, 11]}
+{"time": 15575, "kind": "started", "job_id": 92, "gpu_ids": [8, 9, 10, 11]}
+{"time": 15625, "kind": "completed", "job_id": 92, "gpu_ids": [8, 9, 10, 11]}
+{"time": 15656, "kind": "completed", "job_id": 86, "gpu_ids": [6]}
+{"time": 15750, "kind": "completed", "job_id": 94, "gpu_ids": [15]}
+{"time": 15750, "kind": "started", "job_id": 81, "gpu_ids": [8, 9, 10, 11, 12, 13, 14, 15]}
+{"time": 15757, "kind": "submitted", "job_id": 95, "gpu_ids": []}
+{"time": 15757, "kind": "started", "job_id": 95, "gpu_ids": [6]}
+{"time": 16035, "kind": "submitted", "job_id": 96, "gpu_ids": []}
+{"time": 16077, "kind": "submitted", "job_id": 97, "gpu_ids": []}
+{"time": 16280, "kind": "submitted", "job_id": 98, "gpu_ids": []}
+{"time": 16376, "kind": "submitted", "job_id": 99, "gpu_ids": []}
+{"time": 16433, "kind": "completed", "job_id": 95, "gpu_ids": [6]}
+{"time": 16433, "kind": "started", "job_id": 96, "gpu_ids": [6]}
+{"time": 16535, "kind": "completed", "job_id": 96, "gpu_ids": [6]}
+{"time": 16535, "kind": "started", "job_id": 97, "gpu_ids": [6]}
+{"time": 16594, "kind": "submitted", "job_id": 100, "gpu_ids": []}
+{"time": 16772, "kind": "submitted", "job_id": 101, "gpu_ids": []}
+{"time": 16781, "kind": "completed", "job_id": 91, "gpu_ids": [5, 7]}
+{"time": 16781, "kind": "started", "job_id": 98, "gpu_ids": [5]}
+{"time": 16781, "kind": "started", "job_id": 99, "gpu_ids": [7]}
+{"time": 16801, "kind": "submitted", "job_id": 102, "gpu_ids": []}
+{"time": 16960, "kind": "submitted", "job_id": 103, "gpu_ids": []}
+{"time": 17017, "kind": "completed", "job_id": 99, "gpu_ids": [7]}
+{"time": 17017, "kind": "started", "job_id": 100, "gpu_ids": [7]}
+{"time": 17341, "kind": "completed", "job_id": 97, "gpu_ids": [6]}
+{"time": 17341, "kind": "started", "job_id": 103, "gpu_ids": [6]}
+{"time": 17455, "kind": "submitted", "job_id": 104, "gpu_ids": []}
+{"time": 17463, "kind": "submitted", "job_id": 105, "gpu_ids": []}
+{"time": 17475, "kind": "completed", "job_id": 103, "gpu_ids": [6]}
+{"time": 17475, "kind": "started", "job_id": 104, "gpu_ids": [6]}
+{"time": 17574, "kind": "completed", "job_id": 82, "gpu_ids": [2, 3]}
+{"time": 17700, "kind": "completed", "job_id": 100, "gpu_ids": [7]}
+{"time": 17848, "kind": "completed", "job_id": 104, "gpu_ids": [6]}
+{"time": 17848, "kind": "started", "job_id": 87, "gpu_ids": [2, 3, 6, 7]}
+{"time": 18208, "kind": "completed", "job_id": 98, "gpu_ids": [5]}
+{"time": 18220, "kind": "submitted", "job_id": 106, "gpu_ids": []}
+{"time": 18366, "kind": "submitted", "job_id": 107, "gpu_ids": []}
+{"time": 18366, "kind": "started", "job_id": 107, "gpu_ids": [5]}
+{"time": 18504, "kind": "completed", "job_id": 107, "gpu_ids": [5]}
+{"time": 18566, "kind": "submitted", "job_id": 108, "gpu_ids": []}
+{"time": 18620, "kind": "submitted", "job_id": 109, "gpu_ids": []}
+{"time": 18620, "kind": "started", "job_id": 109, "gpu_ids": [5]}
+{"time": 18643, "kind": "completed", "job_id": 109, "gpu_ids": [5]}
+{"time": 18660, "kind": "submitted", "job_id": 110, "gpu_ids": []}
+{"time": 18847, "kind": "submitted", "job_id": 111, "gpu_ids": []}
+{"time": 19037, "kind": "submitted", "job_id": 112, "gpu_ids": []}
+{"time": 19143, "kind": "submitted", "job_id": 113, "gpu_ids": []}
+{"time": 19143, "kind": "started", "job_id": 113, "gpu_ids": [5]}
+{"time": 19183, "kind": "completed", "job_id": 87, "gpu_ids": [2, 3, 6, 7]}
+{"time": 19183, "kind": "started", "job_id": 101, "gpu_ids": [2, 3, 6, 7]}
+{"time": 19342, "kind": "submitted", "job_id": 114, "gpu_ids": []}
+{"time": 19363, "kind": "submitted", "job_id": 115, "gpu_ids": []}
+{"time": 19451, "kind": "completed", "job_id": 75, "gpu_ids": [1, 4]}
+{"time": 19451, "kind": "started", "job_id": 106, "gpu_ids": [1, 4]}
+{"time": 19470, "kind": "submitted", "job_id": 116, "gpu_ids": []}
+{"time": 19525, "kind": "submitted", "job_id": 117, "gpu_ids": []}
+{"time": 19602, "kind": "submitted", "job_id": 118, "gpu_ids": []}
+{"time": 19636, "kind": "submitted", "job_id": 119, "gpu_ids": []}
+{"time": 19659, "kind": "submitted", "job_id": 120, "gpu_ids": []}
+{"time": 19749, "kind": "submitted", "job_id": 121, "gpu_ids": []}
+{"time": 19803, "kind": "submitted", "job_id": 122, "gpu_ids": []}
+{"time": 19804, "kind": "submitted", "job_id": 123, "gpu_ids": []}
+{"time": 19972, "kind": "submitted", "job_id": 124, "gpu_ids": []}
+{"time": 20895, "kind": "submitted", "job_id": 125, "gpu_ids": []}
+{"time": 21129, "kind": "completed", "job_id": 101, "gpu_ids": [2, 3, 6, 7]}
+{"time": 21129, "kind": "started", "job_id": 102, "gpu_ids": [2, 3, 6, 7]}
+{"time": 21209, "kind": "completed", "job_id": 102, "gpu_ids": [2, 3, 6, 7]}
+{"time": 21209, "kind": "started", "job_id": 105, "gpu_ids": [2, 3, 6, 7]}
+{"time": 21301, "kind": "submitted", "job_id": 126, "gpu_ids": []}
+{"time": 21376, "kind": "submitted", "job_id": 127, "gpu_ids": []}
+{"time": 21490, "kind": "submitted", "job_id": 128, "gpu_ids": []}
+{"time": 21667, "kind": "completed", "job_id": 106, "gpu_ids": [1, 4]}
+{"time": 21667, "kind": "started", "job_id": 108, "gpu_ids": [1, 4]}
+{"time": 21726, "kind": "submitted", "job_id": 129, "gpu_ids": []}
+{"time": 21771, "kind": "submitted", "job_id": 130, "gpu_ids": []}
+{"time": 21818, "kind": "completed", "job_id": 108, "gpu_ids": [1, 4]}
+{"time": 21818, "kind": "started", "job_id": 110, "gpu_ids": [1, 4]}
+{"time": 21988, "kind": "submitted", "job_id": 131, "gpu_ids": []}
+{"time": 21995, "kind": "submitted", "job_id": 132, "gpu_ids": []}
+{"time": 22052, "kind": "completed", "job_id": 110, "gpu_ids": [1, 4]}
+{"time": 22052, "kind": "started", "job_id": 111, "gpu_ids": [1, 4]}
+{"time": 22240, "kind": "completed", "job_id": 40, "gpu_ids": [0]}
+{"time": 22240, "kind": "started", "job_id": 114, "gpu_ids": [0]}
+{"time": 22833, "kind": "completed", "job_id": 81, "gpu_ids": [8, 9, 10, 11, 12, 13, 14, 15]}
+{"time": 22833, "kind": "started", "job_id": 84, "gpu_ids": [8, 9, 10, 11, 12, 13, 14, 15]}
+{"time": 22881, "kind": "completed", "job_id": 105, "gpu_ids": [2, 3, 6, 7]}
+{"time": 22881, "kind": "started", "job_id": 115, "gpu_ids": [2, 3]}
+{"time": 22881, "kind": "started", "job_id": 117, "gpu_ids": [6]}
+{"time": 22881, "kind": "started", "job_id": 120, "gpu_ids": [7]}
+{"time": 22899, "kind": "completed", "job_id": 114, "gpu_ids": [0]}
+{"time": 22899, "kind": "started", "job_id": 121, "gpu_ids": [0]}
+{"time": 22944, "kind": "submitted", "job_id": 133, "gpu_ids": []}
+{"time": 22956, "kind": "submitted", "job_id": 134, "gpu_ids": []}
+{"time": 23111, "kind": "completed", "job_id": 117, "gpu_ids": [6]}
+{"time": 23111, "kind": "started", "job_id": 122, "gpu_ids": [6]}
+{"time": 23130, "kind": "submitted", "job_id": 135, "gpu_ids": []}
+{"time": 23151, "kind": "submitted", "job_id": 136, "gpu_ids": []}
+{"time": 23180, "kind": "completed", "job_id": 115, "gpu_ids": [2, 3]}
+{"time": 23180, "kind": "started", "job_id": 118, "gpu_ids": [2, 3]}
+{"time": 23351, "kind": "submitted", "job_id": 137, "gpu_ids": []}
+{"time": 23445, "kind": "submitted", "job_id": 138, "gpu_ids": []}
+{"time": 23670, "kind": "submitted", "job_id": 139, "gpu_ids": []}
+{"time": 23714, "kind": "completed", "job_id": 120, "gpu_ids": [7]}
+{"time": 23714, "kind": "started", "job_id": 124, "gpu_ids": [7]}
+{"time": 23724, "kind": "submitted", "job_id": 140, "gpu_ids": []}
+{"time": 23762, "kind": "completed", "job_id": 111, "gpu_ids": [1, 4]}
+{"time": 23762, "kind": "started", "job_id": 119, "gpu_ids": [1, 4]}
+{"time": 23801, "kind": "completed", "job_id": 84, "gpu_ids": [8, 9, 10, 11, 12, 13, 14, 15]}
+{"time": 23801, "kind": "started", "job_id": 112, "gpu_ids": [8, 9, 10, 11, 12, 13, 14, 15]}
+{"time": 23832, "kind": "completed", "job_id": 124, "gpu_ids": [7]}
+{"time": 23832, "kind": "started", "job_id": 126, "gpu_ids": [7]}
+{"time": 24033, "kind": "submitted", "job_id": 141, "gpu_ids": []}
+{"time": 24121, "kind": "submitted", "job_id": 142, "gpu_ids": []}
+{"time": 24146, "kind": "completed", "job_id": 118, "gpu_ids": [2, 3]}
+{"time": 24146, "kind": "started", "job_id": 123, "gpu_ids": [2, 3]}
+{"time": 24363, "kind": "completed", "job_id": 123, "gpu_ids": [2, 3]}
+{"time": 24363, "kind": "started", "job_id": 127, "gpu_ids": [2]}
+{"time": 24363, "kind": "started", "job_id": 128, "gpu_ids": [3]}
+{"time": 24507, "kind": "completed", "job_id": 126, "gpu_ids": [7]}
+{"time": 24507, "kind": "started", "job_id": 130, "gpu_ids": [7]}
+{"time": 24624, "kind": "completed", "job_id": 127, "gpu_ids": [2]}
+{"time": 24624, "kind": "started", "job_id": 132, "gpu_ids": [2]}
+{"time": 24936, "kind": "completed", "job_id": 112, "gpu_ids": [8, 9, 10, 11, 12, 13, 14, 15]}
+{"time": 24936, "kind": "started", "job_id": 116, "gpu_ids": [8, 9, 10, 11, 12, 13, 14, 15]}
+{"time": 24985, "kind": "completed", "job_id": 130, "gpu_ids": [7]}
+{"time": 24985, "kind": "started", "job_id": 133, "gpu_ids": [7]}
+{"time": 25017, "kind": "completed", "job_id": 132, "gpu_ids": [2]}
+{"time": 25017, "kind": "started", "job_id": 134, "gpu_ids": [2]}
+{"time": 25028, "kind": "submitted", "job_id": 143, "gpu_ids": []}
+{"time": 25066, "kind": "completed", "job_id": 121, "gpu_ids": [0]}
+{"time": 25066, "kind": "started", "job_id": 138, "gpu_ids": [0]}
+{"time": 25157, "kind": "submitted", "job_id": 144, "gpu_ids": []}
+{"time": 25358, "kind": "completed", "job_id": 133, "gpu_ids": [7]}
+{"time": 25358, "kind": "started", "job_id": 139, "gpu_ids": [7]}
+{"time": 25452, "kind": "submitted", "job_id": 145, "gpu_ids": []}
+{"time": 25478, "kind": "completed", "job_id": 122, "gpu_ids": [6]}
+{"time": 25501, "kind": "completed", "job_id": 138, "gpu_ids": [0]}
+{"time": 25503, "kind": "submitted", "job_id": 146, "gpu_ids": []}
+{"time": 25503, "kind": "submitted", "job_id": 147, "gpu_ids": []}
+{"time": 25567, "kind": "submitted", "job_id": 148, "gpu_ids": []}
+{"time": 25591, "kind": "completed", "job_id": 139, "gpu_ids": [7]}
+{"time": 25659, "kind": "submitted", "job_id": 149, "gpu_ids": []}
+{"time": 25681, "kind": "submitted", "job_id": 150, "gpu_ids": []}
+{"time": 25816, "kind": "submitted", "job_id": 151, "gpu_ids": []}
+{"time": 25837, "kind": "completed", "job_id": 134, "gpu_ids": [2]}
+{"time": 25837, "kind": "started", "job_id": 125, "gpu_ids": [0, 2, 6, 7]}
+{"time": 25900, "kind": "submitted", "job_id": 152, "gpu_ids": []}
+{"time": 25904, "kind": "submitted", "job_id": 153, "gpu_ids": []}
+{"time": 25916, "kind": "completed", "job_id": 125, "gpu_ids": [0, 2, 6, 7]}
+{"time": 25916, "kind": "started", "job_id": 129, "gpu_ids": [0, 2, 6, 7]}
+{"time": 25970, "kind": "submitted", "job_id": 154, "gpu_ids": []}
+{"time": 26013, "kind": "completed", "job_id": 129, "gpu_ids": [0, 2, 6, 7]}
+{"time": 26013, "kind": "started", "job_id": 131, "gpu_ids": [0, 2]}
+{"time": 26013, "kind": "started", "job_id": 136, "gpu_ids": [6, 7]}
+{"time": 26046, "kind": "completed", "job_id": 128, "gpu_ids": [3]}
+{"time": 26046, "kind": "started", "job_id": 140, "gpu_ids": [3]}
+{"time": 26140, "kind": "submitted", "job_id": 155, "gpu_ids": []}
+{"time": 26412, "kind": "completed", "job_id": 131, "gpu_ids": [0, 2]}
+{"time": 26412, "kind": "started", "job_id": 151, "gpu_ids": [0, 2]}
+{"time": 26423, "kind": "submitted", "job_id": 156, "gpu_ids": []}
+{"time": 26445, "kind": "completed", "job_id": 136, "gpu_ids": [6, 7]}
+{"time": 26446, "kind": "completed", "job_id": 140, "gpu_ids": [3]}
+{"time": 26446, "kind": "started", "job_id": 141, "gpu_ids": [3]}
+{"time": 26480, "kind": "submitted", "job_id": 157, "gpu_ids": []}
+{"time": 26522, "kind": "submitted", "job_id": 158, "gpu_ids": []}
+{"time": 26526, "kind": "completed", "job_id": 151, "gpu_ids": [0, 2]}
+{"time": 26526, "kind": "started", "job_id": 135, "gpu_ids": [0, 2, 6, 7]}
+{"time": 26668, "kind": "submitted", "job_id": 159, "gpu_ids": []}
+{"time": 26694, "kind": "submitted", "job_id": 160, "gpu_ids": []}
+{"time": 26777, "kind": "submitted", "job_id": 161, "gpu_ids": []}
+{"time": 26784, "kind": "submitted", "job_id": 162, "gpu_ids": []}
+{"time": 26892, "kind": "submitted", "job_id": 163, "gpu_ids": []}
+{"time": 26893, "kind": "completed", "job_id": 135, "gpu_ids": [0, 2, 6, 7]}
+{"time": 26893, "kind": "started", "job_id": 137, "gpu_ids": [0, 2]}
+{"time": 26893, "kind": "started", "job_id": 142, "gpu_ids": [6]}
+{"time": 26893, "kind": "started", "job_id": 143, "gpu_ids": [7]}
+{"time": 27341, "kind": "submitted", "job_id": 164, "gpu_ids": []}
+{"time": 27379, "kind": "submitted", "job_id": 165, "gpu_ids": []}
+{"time": 27528, "kind": "completed", "job_id": 137, "gpu_ids": [0, 2]}
+{"time": 27528, "kind": "started", "job_id": 144, "gpu_ids": [0]}
+{"time": 27528, "kind": "started", "job_id": 146, "gpu_ids": [2]}
+{"time": 28143, "kind": "completed", "job_id": 143, "gpu_ids": [7]}
+{"time": 28143, "kind": "started", "job_id": 147, "gpu_ids": [7]}
+{"time": 28209, "kind": "completed", "job_id": 144, "gpu_ids": [0]}
+{"time": 28209, "kind": "started", "job_id": 148, "gpu_ids": [0]}
+{"time": 28308, "kind": "submitted", "job_id": 166, "gpu_ids": []}
+{"time": 28349, "kind": "submitted", "job_id": 167, "gpu_ids": []}
+{"time": 28357, "kind": "completed", "job_id": 113, "gpu_ids": [5]}
+{"time": 28357, "kind": "started", "job_id": 149, "gpu_ids": [5]}
+{"time": 28376, "kind": "completed", "job_id": 146, "gpu_ids": [2]}
+{"time": 28376, "kind": "started", "job_id": 150, "gpu_ids": [2]}
+{"time": 28562, "kind": "submitted", "job_id": 168, "gpu_ids": []}
+{"time": 28642, "kind": "submitted", "job_id": 169, "gpu_ids": []}
+{"time": 28655, "kind": "submitted", "job_id": 170, "gpu_ids": []}
+{"time": 28930, "kind": "submitted", "job_id": 171, "gpu_ids": []}
+{"time": 28957, "kind": "submitted", "job_id": 172, "gpu_ids": []}
+{"time": 29268, "kind": "completed", "job_id": 147, "gpu_ids": [7]}
+{"time": 29268, "kind": "started", "job_id": 152, "gpu_ids": [7]}
+{"time": 29302, "kind": "submitted", "job_id": 173, "gpu_ids": []}
+{"time": 29334, "kind": "completed", "job_id": 152, "gpu_ids": [7]}
+{"time": 29334, "kind": "started", "job_id": 153, "gpu_ids": [7]}
+{"time": 29343, "kind": "submitted", "job_id": 174, "gpu_ids": []}
+{"time": 29403, "kind": "submitted", "job_id": 175, "gpu_ids": []}
+{"time": 29425, "kind": "submitted", "job_id": 176, "gpu_ids": []}
+{"time": 29471, "kind": "completed", "job_id": 148, "gpu_ids": [0]}
+{"time": 29471, "kind": "started", "job_id": 155, "gpu_ids": [0]}
+{"time": 29494, "kind": "completed", "job_id": 153, "gpu_ids": [7]}
+{"time": 29494, "kind": "started", "job_id": 157, "gpu_ids": [7]}
+{"time": 29499, "kind": "completed", "job_id": 141, "gpu_ids": [3]}
+{"time": 29499, "kind": "started", "job_id": 158, "gpu_ids": [3]}
+{"time": 29612, "kind": "submitted", "job_id": 177, "gpu_ids": []}
+{"time": 29797, "kind": "submitted", "job_id": 178, "gpu_ids": []}
+{"time": 29799, "kind": "completed", "job_id": 150, "gpu_ids": [2]}
+{"time": 29799, "kind": "started", "job_id": 160, "gpu_ids": [2]}
+{"time": 29927, "kind": "submitted", "job_id": 179, "gpu_ids": []}
+{"time": 29967, "kind": "submitted", "job_id": 180, "gpu_ids": []}
+{"time": 30115, "kind": "submitted", "job_id": 181, "gpu_ids": []}
+{"time": 30230, "kind": "completed", "job_id": 160, "gpu_ids": [2]}
+{"time": 30230, "kind": "started", "job_id": 161, "gpu_ids": [2]}
+{"time": 30262, "kind": "submitted", "job_id": 182, "gpu_ids": []}
+{"time": 30351, "kind": "submitted", "job_id": 183, "gpu_ids": []}
+{"time": 30519, "kind": "submitted", "job_id": 184, "gpu_ids": []}
+{"time": 30569, "kind": "completed", "job_id": 157, "gpu_ids": [7]}
+{"time": 30569, "kind": "started", "job_id": 162, "gpu_ids": [7]}
+{"time": 30651, "kind": "completed", "job_id": 158, "gpu_ids": [3]}
+{"time": 30651, "kind": "started", "job_id": 163, "gpu_ids": [3]}
+{"time": 30752, "kind": "completed", "job_id": 155, "gpu_ids": [0]}
+{"time": 30752, "kind": "started", "job_id": 164, "gpu_ids": [0]}
+{"time": 30771, "kind": "submitted", "job_id": 185, "gpu_ids": []}
+{"time": 30775, "kind": "submitted", "job_id": 186, "gpu_ids": []}
+{"time": 30877, "kind": "submitted", "job_id": 187, "gpu_ids": []}
+{"time": 31010, "kind": "completed", "job_id": 161, "gpu_ids": [2]}
+{"time": 31010, "kind": "started", "job_id": 165, "gpu_ids": [2]}
+{"time": 31011, "kind": "completed", "job_id": 163, "gpu_ids": [3]}
+{"time": 31011, "kind": "started", "job_id": 166, "gpu_ids": [3]}
+{"time": 31414, "kind": "completed", "job_id": 119, "gpu_ids": [1, 4]}
+{"time": 31414, "kind": "started", "job_id": 154, "gpu_ids": [1, 4]}
+{"time": 31624, "kind": "completed", "job_id": 154, "gpu_ids": [1, 4]}
+{"time": 31624, "kind": "started", "job_id": 159, "gpu_ids": [1, 4]}
+{"time": 31708, "kind": "submitted", "job_id": 188, "gpu_ids": []}
+{"time": 31761, "kind": "completed", "job_id": 162, "gpu_ids": [7]}
+{"time": 31761, "kind": "started", "job_id": 168, "gpu_ids": [7]}
+{"time": 31884, "kind": "completed", "job_id": 159, "gpu_ids": [1, 4]}
+{"time": 31884, "kind": "started", "job_id": 167, "gpu_ids": [1, 4]}
+{"time": 32068, "kind": "completed", "job_id": 164, "gpu_ids": [0]}
+{"time": 32068, "kind": "started", "job_id": 170, "gpu_ids": [0]}
+{"time": 32073, "kind": "completed", "job_id": 167, "gpu_ids": [1, 4]}
+{"time": 32073, "kind": "started", "job_id": 171, "gpu_ids": [1]}
+{"time": 32073, "kind": "started", "job_id": 174, "gpu_ids": [4]}
+{"time": 32315, "kind": "completed", "job_id": 168, "gpu_ids": [7]}
+{"time": 32315, "kind": "started", "job_id": 175, "gpu_ids": [7]}
+{"time": 32334, "kind": "submitted", "job_id": 189, "gpu_ids": []}
+{"time": 32365, "kind": "completed", "job_id": 174, "gpu_ids": [4]}
+{"time": 32365, "kind": "started", "job_id": 177, "gpu_ids": [4]}
+{"time": 32382, "kind": "submitted", "job_id": 190, "gpu_ids": []}
+{"time": 32651, "kind": "completed", "job_id": 171, "gpu_ids": [1]}
+{"time": 32651, "kind": "started", "job_id": 179, "gpu_ids": [1]}
+{"time": 32704, "kind": "submitted", "job_id": 191, "gpu_ids": []}
+{"time": 32733, "kind": "submitted", "job_id": 192, "gpu_ids": []}
+{"time": 32807, "kind": "submitted", "job_id": 193, "gpu_ids": []}
+{"time": 32809, "kind": "submitted", "job_id": 194, "gpu_ids": []}
+{"time": 32888, "kind": "submitted", "job_id": 195, "gpu_ids": []}
+{"time": 32889, "kind": "submitted", "job_id": 196, "gpu_ids": []}
+{"time": 33030, "kind": "submitted", "job_id": 197, "gpu_ids": []}
+{"time": 33191, "kind": "completed", "job_id": 175, "gpu_ids": [7]}
+{"time": 33191, "kind": "started", "job_id": 180, "gpu_ids": [7]}
+{"time": 33312, "kind": "submitted", "job_id": 198, "gpu_ids": []}
+{"time": 33360, "kind": "completed", "job_id": 179, "gpu_ids": [1]}
+{"time": 33360, "kind": "started", "job_id": 181, "gpu_ids": [1]}
+{"time": 33401, "kind": "submitted", "job_id": 199, "gpu_ids": []}
+{"time": 33490, "kind": "completed", "job_id": 181, "gpu_ids": [1]}
+{"time": 33490, "kind": "started", "job_id": 182, "gpu_ids": [1]}
+{"time": 33907, "kind": "submitted", "job_id": 200, "gpu_ids": []}
+{"time": 34157, "kind": "completed", "job_id": 180, "gpu_ids": [7]}
+{"time": 34157, "kind": "started", "job_id": 183, "gpu_ids": [7]}
+{"time": 34214, "kind": "completed", "job_id": 170, "gpu_ids": [0]}
+{"time": 34214, "kind": "started", "job_id": 185, "gpu_ids": [0]}
+{"time": 34299, "kind": "completed", "job_id": 177, "gpu_ids": [4]}
+{"time": 34299, "kind": "started", "job_id": 186, "gpu_ids": [4]}
+{"time": 34419, "kind": "completed", "job_id": 185, "gpu_ids": [0]}
+{"time": 34419, "kind": "started", "job_id": 187, "gpu_ids": [0]}
+{"time": 34505, "kind": "submitted", "job_id": 201, "gpu_ids": []}
+{"time": 34635, "kind": "submitted", "job_id": 202, "gpu_ids": []}
+{"time": 34786, "kind": "completed", "job_id": 186, "gpu_ids": [4]}
+{"time": 34786, "kind": "started", "job_id": 188, "gpu_ids": [4]}
+{"time": 34929, "kind": "completed", "job_id": 142, "gpu_ids": [6]}
+{"time": 34929, "kind": "started", "job_id": 190, "gpu_ids": [6]}
+{"time": 34971, "kind": "completed", "job_id": 182, "gpu_ids": [1]}
+{"time": 34971, "kind": "started", "job_id": 191, "gpu_ids": [1]}
+{"time": 35074, "kind": "submitted", "job_id": 203, "gpu_ids": []}
+{"time": 35142, "kind": "completed", "job_id": 183, "gpu_ids": [7]}
+{"time": 35142, "kind": "started", "job_id": 192, "gpu_ids": [7]}
+{"time": 35170, "kind": "completed", "job_id": 188, "gpu_ids": [4]}
+{"time": 35170, "kind": "started", "job_id": 193, "gpu_ids": [4]}
+{"time": 35214, "kind": "submitted", "job_id": 204, "gpu_ids": []}
+{"time": 35240, "kind": "completed", "job_id": 191, "gpu_ids": [1]}
+{"time": 35240, "kind": "started", "job_id": 195, "gpu_ids": [1]}
+{"time": 35270, "kind": "completed", "job_id": 165, "gpu_ids": [2]}
+{"time": 35270, "kind": "started", "job_id": 197, "gpu_ids": [2]}
+{"time": 35284, "kind": "submitted", "job_id": 205, "gpu_ids": []}
+{"time": 35289, "kind": "completed", "job_id": 192, "gpu_ids": [7]}
+{"time": 35289, "kind": "started", "job_id": 198, "gpu_ids": [7]}
+{"time": 35337, "kind": "completed", "job_id": 193, "gpu_ids": [4]}
+{"time": 35337, "kind": "started", "job_id": 199, "gpu_ids": [4]}
+{"time": 35407, "kind": "completed", "job_id": 190, "gpu_ids": [6]}
+{"time": 35407, "kind": "started", "job_id": 201, "gpu_ids": [6]}
+{"time": 35519, "kind": "submitted", "job_id": 206, "gpu_ids": []}
+{"time": 35551, "kind": "completed", "job_id": 197, "gpu_ids": [2]}
+{"time": 35551, "kind": "started", "job_id": 205, "gpu_ids": [2]}
+{"time": 35568, "kind": "submitted", "job_id": 207, "gpu_ids": []}
+{"time": 35569, "kind": "completed", "job_id": 149, "gpu_ids": [5]}
+{"time": 35569, "kind": "started", "job_id": 206, "gpu_ids": [5]}
+{"time": 36042, "kind": "submitted", "job_id": 208, "gpu_ids": []}
+{"time": 36211, "kind": "completed", "job_id": 195, "gpu_ids": [1]}
+{"time": 36211, "kind": "started", "job_id": 207, "gpu_ids": [1]}
+{"time": 36212, "kind": "submitted", "job_id": 209, "gpu_ids": []}
+{"time": 36245, "kind": "completed", "job_id": 201, "gpu_ids": [6]}
+{"time": 36245, "kind": "started", "job_id": 208, "gpu_ids": [6]}
+{"time": 36304, "kind": "submitted", "job_id": 210, "gpu_ids": []}
+{"time": 36338, "kind": "completed", "job_id": 198, "gpu_ids": [7]}
+{"time": 36338, "kind": "started", "job_id": 210, "gpu_ids": [7]}
+{"time": 36393, "kind": "submitted", "job_id": 211, "gpu_ids": []}
+{"time": 36441, "kind": "submitted", "job_id": 212, "gpu_ids": []}
+{"time": 36474, "kind": "completed", "job_id": 210, "gpu_ids": [7]}
+{"time": 36474, "kind": "started", "job_id": 211, "gpu_ids": [7]}
+{"time": 36499, "kind": "completed", "job_id": 116, "gpu_ids": [8, 9, 10, 11, 12, 13, 14, 15]}
+{"time": 36499, "kind": "started", "job_id": 145, "gpu_ids": [8, 9, 10, 11, 12, 13, 14, 15]}
+{"time": 36682, "kind": "completed", "job_id": 205, "gpu_ids": [2]}
+{"time": 36691, "kind": "completed", "job_id": 211, "gpu_ids": [7]}
+{"time": 36691, "kind": "started", "job_id": 209, "gpu_ids": [2, 7]}
+{"time": 36853, "kind": "completed", "job_id": 208, "gpu_ids": [6]}
+{"time": 36856, "kind": "submitted", "job_id": 213, "gpu_ids": []}
+{"time": 36875, "kind": "submitted", "job_id": 214, "gpu_ids": []}
+{"time": 36893, "kind": "completed", "job_id": 209, "gpu_ids": [2, 7]}
+{"time": 37248, "kind": "completed", "job_id": 207, "gpu_ids": [1]}
+{"time": 37248, "kind": "started", "job_id": 156, "gpu_ids": [1, 2, 6, 7]}
+{"time": 37258, "kind": "submitted", "job_id": 215, "gpu_ids": []}
+{"time": 37432, "kind": "submitted", "job_id": 216, "gpu_ids": []}
+{"time": 37587, "kind": "submitted", "job_id": 217, "gpu_ids": []}
+{"time": 37791, "kind": "submitted", "job_id": 218, "gpu_ids": []}
+{"time": 37872, "kind": "submitted", "job_id": 219, "gpu_ids": []}
+{"time": 37881, "kind": "completed", "job_id": 187, "gpu_ids": [0]}
+{"time": 37881, "kind": "started", "job_id": 212, "gpu_ids": [0]}
+{"time": 37926, "kind": "submitted", "job_id": 220, "gpu_ids": []}
+{"time": 38048, "kind": "submitted", "job_id": 221, "gpu_ids": []}
+{"time": 38095, "kind": "submitted", "job_id": 222, "gpu_ids": []}
+{"time": 38112, "kind": "submitted", "job_id": 223, "gpu_ids": []}
+{"time": 38400, "kind": "submitted", "job_id": 224, "gpu_ids": []}
+{"time": 38419, "kind": "submitted", "job_id": 225, "gpu_ids": []}
+{"time": 38654, "kind": "submitted", "job_id": 226, "gpu_ids": []}
+{"time": 38706, "kind": "submitted", "job_id": 227, "gpu_ids": []}
+{"time": 38846, "kind": "submitted", "job_id": 228, "gpu_ids": []}
+{"time": 38874, "kind": "submitted", "job_id": 229, "gpu_ids": []}
+{"time": 38902, "kind": "submitted", "job_id": 230, "gpu_ids": []}
+{"time": 38920, "kind": "submitted", "job_id": 231, "gpu_ids": []}
+{"time": 38935, "kind": "submitted", "job_id": 232, "gpu_ids": []}
+{"time": 39187, "kind": "submitted", "job_id": 233, "gpu_ids": []}
+{"time": 39371, "kind": "submitted", "job_id": 234, "gpu_ids": []}
+{"time": 39404, "kind": "completed", "job_id": 166, "gpu_ids": [3]}
+{"time": 39404, "kind": "started", "job_id": 216, "gpu_ids": [3]}
+{"time": 39537, "kind": "submitted", "job_id": 235, "gpu_ids": []}
+{"time": 39829, "kind": "completed", "job_id": 156, "gpu_ids": [1, 2, 6, 7]}
+{"time": 39829, "kind": "started", "job_id": 169, "gpu_ids": [1, 2, 6, 7]}
+{"time": 39932, "kind": "submitted", "job_id": 236, "gpu_ids": []}
+{"time": 39963, "kind": "submitted", "job_id": 237, "gpu_ids": []}
+{"time": 40012, "kind": "submitted", "job_id": 238, "gpu_ids": []}
+{"time": 40063, "kind": "submitted", "job_id": 239, "gpu_ids": []}
+{"time": 40078, "kind": "completed", "job_id": 169, "gpu_ids": [1, 2, 6, 7]}
+{"time": 40078, "kind": "started", "job_id": 172, "gpu_ids": [1, 2, 6, 7]}
+{"time": 40139, "kind": "completed", "job_id": 172, "gpu_ids": [1, 2, 6, 7]}
+{"time": 40139, "kind": "started", "job_id": 173, "gpu_ids": [1, 2]}
+{"time": 40139, "kind": "started", "job_id": 218, "gpu_ids": [6]}
+{"time": 40139, "kind": "started", "job_id": 223, "gpu_ids": [7]}
+{"time": 40164, "kind": "submitted", "job_id": 240, "gpu_ids": []}
+{"time": 40200, "kind": "submitted", "job_id": 241, "gpu_ids": []}
+{"time": 40280, "kind": "completed", "job_id": 223, "gpu_ids": [7]}
+{"time": 40280, "kind": "started", "job_id": 225, "gpu_ids": [7]}
+{"time": 40347, "kind": "submitted", "job_id": 242, "gpu_ids": []}
+{"time": 40370, "kind": "completed", "job_id": 216, "gpu_ids": [3]}
+{"time": 40370, "kind": "started", "job_id": 228, "gpu_ids": [3]}
+{"time": 40439, "kind": "completed", "job_id": 225, "gpu_ids": [7]}
+{"time": 40439, "kind": "started", "job_id": 240, "gpu_ids": [7]}
+{"time": 40478, "kind": "submitted", "job_id": 243, "gpu_ids": []}
+{"time": 40539, "kind": "submitted", "job_id": 244, "gpu_ids": []}
+{"time": 40550, "kind": "submitted", "job_id": 245, "gpu_ids": []}
+{"time": 40624, "kind": "completed", "job_id": 206, "gpu_ids": [5]}
+{"time": 40624, "kind": "started", "job_id": 219, "gpu_ids": [5]}
+{"time": 40637, "kind": "completed", "job_id": 173, "gpu_ids": [1, 2]}
+{"time": 40637, "kind": "started", "job_id": 221, "gpu_ids": [1, 2]}
+{"time": 40877, "kind": "completed", "job_id": 228, "gpu_ids": [3]}
+{"time": 40967, "kind": "completed", "job_id": 221, "gpu_ids": [1, 2]}
+{"time": 41028, "kind": "completed", "job_id": 240, "gpu_ids": [7]}
+{"time": 41028, "kind": "started", "job_id": 176, "gpu_ids": [1, 2, 3, 7]}
+{"time": 41180, "kind": "submitted", "job_id": 246, "gpu_ids": []}
+{"time": 41205, "kind": "submitted", "job_id": 247, "gpu_ids": []}
+{"time": 41248, "kind": "submitted", "job_id": 248, "gpu_ids": []}
+{"time": 41340, "kind": "submitted", "job_id": 249, "gpu_ids": []}
+{"time": 41516, "kind": "completed", "job_id": 199, "gpu_ids": [4]}
+{"time": 41516, "kind": "started", "job_id": 220, "gpu_ids": [4]}
+{"time": 41535, "kind": "submitted", "job_id": 250, "gpu_ids": []}
+{"time": 41716, "kind": "completed", "job_id": 218, "gpu_ids": [6]}
+{"time": 41716, "kind": "submitted", "job_id": 251, "gpu_ids": []}
+{"time": 41716, "kind": "started", "job_id": 222, "gpu_ids": [6]}
+{"time": 41758, "kind": "submitted", "job_id": 252, "gpu_ids": []}
+{"time": 41895, "kind": "completed", "job_id": 219, "gpu_ids": [5]}
+{"time": 41895, "kind": "started", "job_id": 224, "gpu_ids": [5]}
+{"time": 41931, "kind": "submitted", "job_id": 253, "gpu_ids": []}
+{"time": 41932, "kind": "submitted", "job_id": 254, "gpu_ids": []}
+{"time": 42007, "kind": "submitted", "job_id": 255, "gpu_ids": []}
+{"time": 42674, "kind": "completed", "job_id": 176, "gpu_ids": [1, 2, 3, 7]}
+{"time": 42674, "kind": "started", "job_id": 178, "gpu_ids": [1, 2, 3, 7]}
+{"time": 42765, "kind": "submitted", "job_id": 256, "gpu_ids": []}
+{"time": 42822, "kind": "submitted", "job_id": 257, "gpu_ids": []}
+{"time": 42876, "kind": "submitted", "job_id": 258, "gpu_ids": []}
+{"time": 42900, "kind": "completed", "job_id": 145, "gpu_ids": [8, 9, 10, 11, 12, 13, 14, 15]}
+{"time": 42900, "kind": "started", "job_id": 184, "gpu_ids": [8, 9, 10, 11, 12, 13, 14, 15]}
+{"time": 42933, "kind": "completed", "job_id": 220, "gpu_ids": [4]}
+{"time": 42933, "kind": "started", "job_id": 227, "gpu_ids": [4]}
+{"time": 43044, "kind": "completed", "job_id": 224, "gpu_ids": [5]}
+{"time": 43044, "kind": "started", "job_id": 230, "gpu_ids": [5]}
+{"time": 43167, "kind": "submitted", "job_id": 259, "gpu_ids": []}
+{"time": 43317, "kind": "submitted", "job_id": 260, "gpu_ids": []}
+{"time": 43379, "kind": "completed", "job_id": 178, "gpu_ids": [1, 2, 3, 7]}
+{"time": 43379, "kind": "started", "job_id": 189, "gpu_ids": [1, 2]}
+{"time": 43379, "kind": "started", "job_id": 214, "gpu_ids": [3, 7]}
+{"time": 43392, "kind": "submitted", "job_id": 261, "gpu_ids": []}
+{"time": 43532, "kind": "submitted", "job_id": 262, "gpu_ids": []}
+{"time": 43757, "kind": "submitted", "job_id": 263, "gpu_ids": []}
+{"time": 43809, "kind": "completed", "job_id": 227, "gpu_ids": [4]}
+{"time": 43809, "kind": "started", "job_id": 234, "gpu_ids": [4]}
+{"time": 43980, "kind": "submitted", "job_id": 264, "gpu_ids": []}
+{"time": 44091, "kind": "completed", "job_id": 222, "gpu_ids": [6]}
+{"time": 44091, "kind": "started", "job_id": 237, "gpu_ids": [6]}
+{"time": 44119, "kind": "submitted", "job_id": 265, "gpu_ids": []}
+{"time": 44342, "kind": "submitted", "job_id": 266, "gpu_ids": []}
+{"time": 44351, "kind": "completed", "job_id": 214, "gpu_ids": [3, 7]}
+{"time": 44351, "kind": "started", "job_id": 231, "gpu_ids": [3, 7]}
+{"time": 44539, "kind": "submitted", "job_id": 267, "gpu_ids": []}
+{"time": 44578, "kind": "completed", "job_id": 189, "gpu_ids": [1, 2]}
+{"time": 44578, "kind": "started", "job_id": 236, "gpu_ids": [1, 2]}
+{"time": 44768, "kind": "completed", "job_id": 236, "gpu_ids": [1, 2]}
+{"time": 44768, "kind": "started", "job_id": 242, "gpu_ids": [1]}
+{"time": 44768, "kind": "started", "job_id": 243, "gpu_ids": [2]}
+{"time": 44872, "kind": "completed", "job_id": 243, "gpu_ids": [2]}
+{"time": 44872, "kind": "started", "job_id": 244, "gpu_ids": [2]}
+{"time": 44986, "kind": "completed", "job_id": 242, "gpu_ids": [1]}
+{"time": 44986, "kind": "started", "job_id": 245, "gpu_ids": [1]}
+{"time": 44994, "kind": "submitted", "job_id": 268, "gpu_ids": []}
+{"time": 45037, "kind": "submitted", "job_id": 269, "gpu_ids": []}
+{"time": 45048, "kind": "completed", "job_id": 244, "gpu_ids": [2]}
+{"time": 45048, "kind": "started", "job_id": 246, "gpu_ids": [2]}
+{"time": 45185, "kind": "completed", "job_id": 231, "gpu_ids": [3, 7]}
+{"time": 45185, "kind": "started", "job_id": 264, "gpu_ids": [3, 7]}
+{"time": 45200, "kind": "completed", "job_id": 245, "gpu_ids": [1]}
+{"time": 45217, "kind": "submitted", "job_id": 270, "gpu_ids": []}
+{"time": 45235, "kind": "completed", "job_id": 264, "gpu_ids": [3, 7]}
+{"time": 45306, "kind": "submitted", "job_id": 271, "gpu_ids": []}
+{"time": 45352, "kind": "completed", "job_id": 246, "gpu_ids": [2]}
+{"time": 45352, "kind": "started", "job_id": 194, "gpu_ids": [1, 2, 3, 7]}
+{"time": 45533, "kind": "submitted", "job_id": 272, "gpu_ids": []}
+{"time": 45779, "kind": "submitted", "job_id": 273, "gpu_ids": []}
+{"time": 45873, "kind": "submitted", "job_id": 274, "gpu_ids": []}
+{"time": 45888, "kind": "completed", "job_id": 184, "gpu_ids": [8, 9, 10, 11, 12, 13, 14, 15]}
+{"time": 45888, "kind": "started", "job_id": 196, "gpu_ids": [8, 9]}
+{"time": 45888, "kind": "started", "job_id": 200, "gpu_ids": [10, 11, 12, 13]}
+{"time": 45888, "kind": "started", "job_id": 204, "gpu_ids": [14, 15]}
+{"time": 45945, "kind": "submitted", "job_id": 275, "gpu_ids": []}
+{"time": 46123, "kind": "submitted", "job_id": 276, "gpu_ids": []}
+{"time": 46217, "kind": "submitted", "job_id": 277, "gpu_ids": []}
+{"time": 46318, "kind": "completed", "job_id": 212, "gpu_ids": [0]}
+{"time": 46318, "kind": "started", "job_id": 238, "gpu_ids": [0]}
+{"time": 46350, "kind": "completed", "job_id": 200, "gpu_ids": [10, 11, 12, 13]}
+{"time": 46350, "kind": "started", "job_id": 202, "gpu_ids": [10, 11, 12, 13]}
+{"time": 46420, "kind": "submitted", "job_id": 278, "gpu_ids": []}
+{"time": 46462, "kind": "completed", "job_id": 194, "gpu_ids": [1, 2, 3, 7]}
+{"time": 46462, "kind": "started", "job_id": 203, "gpu_ids": [1, 2, 3, 7]}
+{"time": 46466, "kind": "submitted", "job_id": 279, "gpu_ids": []}
+{"time": 46476, "kind": "submitted", "job_id": 280, "gpu_ids": []}
+{"time": 46800, "kind": "submitted", "job_id": 281, "gpu_ids": []}
+{"time": 46804, "kind": "completed", "job_id": 202, "gpu_ids": [10, 11, 12, 13]}
+{"time": 46804, "kind": "started", "job_id": 213, "gpu_ids": [10, 11, 12, 13]}
+{"time": 46829, "kind": "submitted", "job_id": 282, "gpu_ids": []}
+{"time": 46857, "kind": "submitted", "job_id": 283, "gpu_ids": []}
+{"time": 46964, "kind": "submitted", "job_id": 284, "gpu_ids": []}
+{"time": 47021, "kind": "completed", "job_id": 237, "gpu_ids": [6]}
+{"time": 47021, "kind": "started", "job_id": 241, "gpu_ids": [6]}
+{"time": 47285, "kind": "submitted", "job_id": 285, "gpu_ids": []}
+{"time": 47322, "kind": "completed", "job_id": 196, "gpu_ids": [8, 9]}
+{"time": 47322, "kind": "started", "job_id": 215, "gpu_ids": [8, 9]}
+{"time": 47408, "kind": "submitted", "job_id": 286, "gpu_ids": []}
+{"time": 47562, "kind": "submitted", "job_id": 287, "gpu_ids": []}
+{"time": 47628, "kind": "submitted", "job_id": 288, "gpu_ids": []}
+{"time": 47679, "kind": "completed", "job_id": 203, "gpu_ids": [1, 2, 3, 7]}
+{"time": 47679, "kind": "started", "job_id": 217, "gpu_ids": [1, 2]}
+{"time": 47679, "kind": "started", "job_id": 239, "gpu_ids": [3, 7]}
+{"time": 47758, "kind": "completed", "job_id": 213, "gpu_ids": [10, 11, 12, 13]}
+{"time": 47758, "kind": "started", "job_id": 226, "gpu_ids": [10, 11, 12, 13]}
+{"time": 47803, "kind": "submitted", "job_id": 289, "gpu_ids": []}
+{"time": 47840, "kind": "completed", "job_id": 238, "gpu_ids": [0]}
+{"time": 47840, "kind": "started", "job_id": 247, "gpu_ids": [0]}
+{"time": 48087, "kind": "submitted", "job_id": 290, "gpu_ids": []}
+{"time": 48105, "kind": "completed", "job_id": 234, "gpu_ids": [4]}
+{"time": 48105, "kind": "started", "job_id": 248, "gpu_ids": [4]}
+{"time": 48128, "kind": "completed", "job_id": 226, "gpu_ids": [10, 11, 12, 13]}
+{"time": 48128, "kind": "started", "job_id": 229, "gpu_ids": [10, 11, 12, 13]}
+{"time": 48253, "kind": "submitted", "job_id": 291, "gpu_ids": []}
+{"time": 48336, "kind": "completed", "job_id": 247, "gpu_ids": [0]}
+{"time": 48336, "kind": "started", "job_id": 253, "gpu_ids": [0]}
+{"time": 48352, "kind": "completed", "job_id": 241, "gpu_ids": [6]}
+{"time": 48352, "kind": "started", "job_id": 256, "gpu_ids": [6]}
+{"time": 48557, "kind": "completed", "job_id": 253, "gpu_ids": [0]}
+{"time": 48557, "kind": "started", "job_id": 257, "gpu_ids": [0]}
+{"time": 48573, "kind": "submitted", "job_id": 292, "gpu_ids": []}
+{"time": 48603, "kind": "submitted", "job_id": 293, "gpu_ids": []}
+{"time": 48616, "kind": "completed", "job_id": 230, "gpu_ids": [5]}
+{"time": 48616, "kind": "started", "job_id": 258, "gpu_ids": [5]}
+{"time": 48667, "kind": "completed", "job_id": 248, "gpu_ids": [4]}
+{"time": 48667, "kind": "started", "job_id": 261, "gpu_ids": [4]}
+{"time": 48675, "kind": "completed", "job_id": 215, "gpu_ids": [8, 9]}
+{"time": 48675, "kind": "started", "job_id": 251, "gpu_ids": [8]}
+{"time": 48675, "kind": "started", "job_id": 252, "gpu_ids": [9]}
+{"time": 48805, "kind": "completed", "job_id": 256, "gpu_ids": [6]}
+{"time": 48805, "kind": "started", "job_id": 265, "gpu_ids": [6]}
+{"time": 48862, "kind": "completed", "job_id": 204, "gpu_ids": [14, 15]}
+{"time": 48862, "kind": "started", "job_id": 255, "gpu_ids": [14, 15]}
+{"time": 48886, "kind": "completed", "job_id": 258, "gpu_ids": [5]}
+{"time": 48886, "kind": "started", "job_id": 267, "gpu_ids": [5]}
+{"time": 48901, "kind": "submitted", "job_id": 294, "gpu_ids": []}
+{"time": 48931, "kind": "submitted", "job_id": 295, "gpu_ids": []}
+{"time": 49079, "kind": "completed", "job_id": 255, "gpu_ids": [14, 15]}
+{"time": 49079, "kind": "started", "job_id": 262, "gpu_ids": [14, 15]}
+{"time": 49113, "kind": "completed", "job_id": 265, "gpu_ids": [6]}
+{"time": 49113, "kind": "started", "job_id": 273, "gpu_ids": [6]}
+{"time": 49144, "kind": "completed", "job_id": 217, "gpu_ids": [1, 2]}
+{"time": 49144, "kind": "started", "job_id": 263, "gpu_ids": [1, 2]}
+{"time": 49293, "kind": "completed", "job_id": 263, "gpu_ids": [1, 2]}
+{"time": 49293, "kind": "started", "job_id": 268, "gpu_ids": [1, 2]}
+{"time": 49371, "kind": "completed", "job_id": 262, "gpu_ids": [14, 15]}
+{"time": 49371, "kind": "started", "job_id": 270, "gpu_ids": [14]}
+{"time": 49371, "kind": "started", "job_id": 272, "gpu_ids": [15]}
+{"time": 49396, "kind": "completed", "job_id": 261, "gpu_ids": [4]}
+{"time": 49396, "kind": "started", "job_id": 275, "gpu_ids": [4]}
+{"time": 49416, "kind": "completed", "job_id": 273, "gpu_ids": [6]}
+{"time": 49416, "kind": "started", "job_id": 276, "gpu_ids": [6]}
+{"time": 49440, "kind": "completed", "job_id": 229, "gpu_ids": [10, 11, 12, 13]}
+{"time": 49440, "kind": "started", "job_id": 233, "gpu_ids": [10, 11, 12, 13]}
+{"time": 49445, "kind": "completed", "job_id": 275, "gpu_ids": [4]}
+{"time": 49445, "kind": "started", "job_id": 281, "gpu_ids": [4]}
+{"time": 49481, "kind": "completed", "job_id": 239, "gpu_ids": [3, 7]}
+{"time": 49481, "kind": "started", "job_id": 280, "gpu_ids": [3, 7]}
+{"time": 49495, "kind": "submitted", "job_id": 296, "gpu_ids": []}
+{"time": 49497, "kind": "submitted", "job_id": 297, "gpu_ids": []}
+{"time": 49572, "kind": "completed", "job_id": 257, "gpu_ids": [0]}
+{"time": 49704, "kind": "completed", "job_id": 280, "gpu_ids": [3, 7]}
+{"time": 49704, "kind": "started", "job_id": 292, "gpu_ids": [0, 3]}
+{"time": 49780, "kind": "completed", "job_id": 292, "gpu_ids": [0, 3]}
+{"time": 49808, "kind": "completed", "job_id": 276, "gpu_ids": [6]}
+{"time": 49808, "kind": "started", "job_id": 266, "gpu_ids": [0, 3, 6, 7]}
+{"time": 49820, "kind": "completed", "job_id": 268, "gpu_ids": [1, 2]}
+{"time": 49850, "kind": "completed", "job_id": 281, "gpu_ids": [4]}
+{"time": 49873, "kind": "completed", "job_id": 267, "gpu_ids": [5]}
+{"time": 49873, "kind": "started", "job_id": 284, "gpu_ids": [1, 2, 4, 5]}
+{"time": 49932, "kind": "completed", "job_id": 284, "gpu_ids": [1, 2, 4, 5]}
+{"time": 49945, "kind": "submitted", "job_id": 298, "gpu_ids": []}
+{"time": 50011, "kind": "completed", "job_id": 266, "gpu_ids": [0, 3, 6, 7]}
+{"time": 50011, "kind": "started", "job_id": 232, "gpu_ids": [0, 1, 2, 3, 4, 5, 6, 7]}
+{"time": 50247, "kind": "completed", "job_id": 272, "gpu_ids": [15]}
+{"time": 50247, "kind": "started", "job_id": 279, "gpu_ids": [15]}
+{"time": 50531, "kind": "completed", "job_id": 251, "gpu_ids": [8]}
+{"time": 50531, "kind": "started", "job_id": 283, "gpu_ids": [8]}
+{"time": 50556, "kind": "submitted", "job_id": 299, "gpu_ids": []}
+{"time": 50718, "kind": "completed", "job_id": 232, "gpu_ids": [0, 1, 2, 3, 4, 5, 6, 7]}
+{"time": 50718, "kind": "started", "job_id": 235, "gpu_ids": [0, 1, 2, 3]}
+{"time": 50718, "kind": "started", "job_id": 249, "gpu_ids": [4, 5, 6, 7]}
+{"time": 50805, "kind": "completed", "job_id": 233, "gpu_ids": [10, 11, 12, 13]}
+{"time": 50805, "kind": "started", "job_id": 250, "gpu_ids": [10, 11, 12, 13]}
+{"time": 50930, "kind": "completed", "job_id": 283, "gpu_ids": [8]}
+{"time": 50930, "kind": "started", "job_id": 285, "gpu_ids": [8]}
+{"time": 50980, "kind": "completed", "job_id": 279, "gpu_ids": [15]}
+{"time": 50980, "kind": "started", "job_id": 286, "gpu_ids": [15]}
+{"time": 51100, "kind": "submitted", "job_id": 300, "gpu_ids": []}
+{"time": 51132, "kind": "submitted", "job_id": 301, "gpu_ids": []}
+{"time": 51166, "kind": "completed", "job_id": 252, "gpu_ids": [9]}
+{"time": 51166, "kind": "started", "job_id": 287, "gpu_ids": [9]}
+{"time": 51240, "kind": "submitted", "job_id": 302, "gpu_ids": []}
+{"time": 51250, "kind": "completed", "job_id": 235, "gpu_ids": [0, 1, 2, 3]}
+{"time": 51250, "kind": "started", "job_id": 254, "gpu_ids": [0, 1, 2, 3]}
+{"time": 51369, "kind": "completed", "job_id": 286, "gpu_ids": [15]}
+{"time": 51369, "kind": "started", "job_id": 288, "gpu_ids": [15]}
+{"time": 51393, "kind": "submitted", "job_id": 303, "gpu_ids": []}
+{"time": 51547, "kind": "completed", "job_id": 249, "gpu_ids": [4, 5, 6, 7]}
+{"time": 51547, "kind": "started", "job_id": 271, "gpu_ids": [4, 5, 6, 7]}
+{"time": 51600, "kind": "completed", "job_id": 250, "gpu_ids": [10, 11, 12, 13]}
+{"time": 51600, "kind": "started", "job_id": 269, "gpu_ids": [10, 11, 12, 13]}
+{"time": 51738, "kind": "submitted", "job_id": 304, "gpu_ids": []}
+{"time": 51840, "kind": "submitted", "job_id": 305, "gpu_ids": []}
+{"time": 51864, "kind": "completed", "job_id": 287, "gpu_ids": [9]}
+{"time": 51864, "kind": "started", "job_id": 289, "gpu_ids": [9]}
+{"time": 51898, "kind": "completed", "job_id": 288, "gpu_ids": [15]}
+{"time": 51898, "kind": "started", "job_id": 290, "gpu_ids": [15]}
+{"time": 51920, "kind": "submitted", "job_id": 306, "gpu_ids": []}
+{"time": 51929, "kind": "completed", "job_id": 271, "gpu_ids": [4, 5, 6, 7]}
+{"time": 51929, "kind": "started", "job_id": 300, "gpu_ids": [4]}
+{"time": 51957, "kind": "submitted", "job_id": 307, "gpu_ids": []}
+{"time": 51966, "kind": "submitted", "job_id": 308, "gpu_ids": []}
+{"time": 51966, "kind": "started", "job_id": 308, "gpu_ids": [5]}
+{"time": 52012, "kind": "completed", "job_id": 300, "gpu_ids": [4]}
+{"time": 52089, "kind": "completed", "job_id": 285, "gpu_ids": [8]}
+{"time": 52190, "kind": "submitted", "job_id": 309, "gpu_ids": []}
+{"time": 52193, "kind": "completed", "job_id": 254, "gpu_ids": [0, 1, 2, 3]}
+{"time": 52229, "kind": "completed", "job_id": 308, "gpu_ids": [5]}
+{"time": 52229, "kind": "started", "job_id": 259, "gpu_ids": [0, 1, 2, 3, 4, 5, 6, 7]}
+{"time": 52229, "kind": "started", "job_id": 293, "gpu_ids": [8]}
+{"time": 52407, "kind": "completed", "job_id": 290, "gpu_ids": [15]}
+{"time": 52407, "kind": "started", "job_id": 298, "gpu_ids": [15]}
+{"time": 52624, "kind": "submitted", "job_id": 310, "gpu_ids": []}
+{"time": 52907, "kind": "submitted", "job_id": 311, "gpu_ids": []}
+{"time": 52971, "kind": "submitted", "job_id": 312, "gpu_ids": []}
+{"time": 53094, "kind": "submitted", "job_id": 313, "gpu_ids": []}
+{"time": 53146, "kind": "completed", "job_id": 298, "gpu_ids": [15]}
+{"time": 53146, "kind": "started", "job_id": 301, "gpu_ids": [15]}
+{"time": 53168, "kind": "submitted", "job_id": 314, "gpu_ids": []}
+{"time": 53286, "kind": "submitted", "job_id": 315, "gpu_ids": []}
+{"time": 53405, "kind": "completed", "job_id": 293, "gpu_ids": [8]}
+{"time": 53405, "kind": "started", "job_id": 302, "gpu_ids": [8]}
+{"time": 53576, "kind": "submitted", "job_id": 316, "gpu_ids": []}
+{"time": 53666, "kind": "submitted", "job_id": 317, "gpu_ids": []}
+{"time": 53757, "kind": "completed", "job_id": 289, "gpu_ids": [9]}
+{"time": 53757, "kind": "started", "job_id": 304, "gpu_ids": [9]}
+{"time": 53861, "kind": "submitted", "job_id": 318, "gpu_ids": []}
+{"time": 53988, "kind": "submitted", "job_id": 319, "gpu_ids": []}
+{"time": 54136, "kind": "submitted", "job_id": 320, "gpu_ids": []}
+{"time": 54440, "kind": "completed", "job_id": 269, "gpu_ids": [10, 11, 12, 13]}
+{"time": 54440, "kind": "started", "job_id": 274, "gpu_ids": [10, 11, 12, 13]}
+{"time": 54842, "kind": "completed", "job_id": 274, "gpu_ids": [10, 11, 12, 13]}
+{"time": 54842, "kind": "started", "job_id": 277, "gpu_ids": [10, 11]}
+{"time": 54842, "kind": "started", "job_id": 282, "gpu_ids": [12, 13]}
+{"time": 54897, "kind": "completed", "job_id": 259, "gpu_ids": [0, 1, 2, 3, 4, 5, 6, 7]}
+{"time": 54897, "kind": "started", "job_id": 260, "gpu_ids": [0, 1, 2, 3, 4, 5, 6, 7]}
+{"time": 54906, "kind": "submitted", "job_id": 321, "gpu_ids": []}
+{"time": 54994, "kind": "completed", "job_id": 260, "gpu_ids": [0, 1, 2, 3, 4, 5, 6, 7]}
+{"time": 54994, "kind": "started", "job_id": 278, "gpu_ids": [0, 1, 2, 3]}
+{"time": 54994, "kind": "started", "job_id": 291, "gpu_ids": [4, 5]}
+{"time": 54994, "kind": "started", "job_id": 305, "gpu_ids": [6]}
+{"time": 55160, "kind": "completed", "job_id": 278, "gpu_ids": [0, 1, 2, 3]}
+{"time": 55211, "kind": "submitted", "job_id": 322, "gpu_ids": []}
+{"time": 55236, "kind": "completed", "job_id": 282, "gpu_ids": [12, 13]}
+{"time": 55263, "kind": "completed", "job_id": 305, "gpu_ids": [6]}
+{"time": 55446, "kind": "completed", "job_id": 291, "gpu_ids": [4, 5]}
+{"time": 55446, "kind": "started", "job_id": 294, "gpu_ids": [0, 1, 2, 3, 4, 5, 6, 7]}
+{"time": 55446, "kind": "started", "job_id": 297, "gpu_ids": [12, 13]}
+{"time": 55650, "kind": "submitted", "job_id": 323, "gpu_ids": []}
+{"time": 55831, "kind": "submitted", "job_id": 324, "gpu_ids": []}
+{"time": 55874, "kind": "submitted", "job_id": 325, "gpu_ids": []}
+{"time": 55886, "kind": "submitted", "job_id": 326, "gpu_ids": []}
+{"time": 55932, "kind": "completed", "job_id": 297, "gpu_ids": [12, 13]}
+{"time": 55932, "kind": "started", "job_id": 299, "gpu_ids": [12, 13]}
+{"time": 55937, "kind": "completed", "job_id": 294, "gpu_ids": [0, 1, 2, 3, 4, 5, 6, 7]}
+{"time": 55937, "kind": "started", "job_id": 295, "gpu_ids": [0, 1, 2, 3, 4, 5, 6, 7]}
+{"time": 56024, "kind": "completed", "job_id": 301, "gpu_ids": [15]}
+{"time": 56024, "kind": "started", "job_id": 314, "gpu_ids": [15]}
+{"time": 56040, "kind": "submitted", "job_id": 327, "gpu_ids": []}
+{"time": 56094, "kind": "completed", "job_id": 277, "gpu_ids": [10, 11]}
+{"time": 56094, "kind": "started", "job_id": 306, "gpu_ids": [10, 11]}
+{"time": 56133, "kind": "submitted", "job_id": 328, "gpu_ids": []}
+{"time": 56321, "kind": "submitted", "job_id": 329, "gpu_ids": []}
+{"time": 56347, "kind": "completed", "job_id": 314, "gpu_ids": [15]}
+{"time": 56347, "kind": "started", "job_id": 317, "gpu_ids": [15]}
+{"time": 56411, "kind": "submitted", "job_id": 330, "gpu_ids": []}
+{"time": 56543, "kind": "completed", "job_id": 295, "gpu_ids": [0, 1, 2, 3, 4, 5, 6, 7]}
+{"time": 56543, "kind": "started", "job_id": 296, "gpu_ids": [0, 1, 2, 3]}
+{"time": 56543, "kind": "started", "job_id": 303, "gpu_ids": [4, 5, 6, 7]}
+{"time": 56652, "kind": "completed", "job_id": 270, "gpu_ids": [14]}
+{"time": 56806, "kind": "submitted", "job_id": 331, "gpu_ids": []}
+{"time": 56901, "kind": "completed", "job_id": 303, "gpu_ids": [4, 5, 6, 7]}
+{"time": 56901, "kind": "started", "job_id": 307, "gpu_ids": [4, 5]}
+{"time": 56901, "kind": "started", "job_id": 310, "gpu_ids": [6, 7]}
+{"time": 56901, "kind": "started", "job_id": 319, "gpu_ids": [14]}
+{"time": 57071, "kind": "completed", "job_id": 317, "gpu_ids": [15]}
+{"time": 57071, "kind": "started", "job_id": 320, "gpu_ids": [15]}
+{"time": 57121, "kind": "completed", "job_id": 296, "gpu_ids": [0, 1, 2, 3]}
+{"time": 57121, "kind": "started", "job_id": 309, "gpu_ids": [0, 1, 2, 3]}
+{"time": 57230, "kind": "submitted", "job_id": 332, "gpu_ids": []}
+{"time": 57244, "kind": "submitted", "job_id": 333, "gpu_ids": []}
+{"time": 57408, "kind": "completed", "job_id": 310, "gpu_ids": [6, 7]}
+{"time": 57408, "kind": "started", "job_id": 321, "gpu_ids": [6]}
+{"time": 57408, "kind": "started", "job_id": 326, "gpu_ids": [7]}
+{"time": 57523, "kind": "completed", "job_id": 320, "gpu_ids": [15]}
+{"time": 57523, "kind": "started", "job_id": 332, "gpu_ids": [15]}
+{"time": 57619, "kind": "submitted", "job_id": 334, "gpu_ids": []}
+{"time": 57638, "kind": "completed", "job_id": 326, "gpu_ids": [7]}
+{"time": 57638, "kind": "started", "job_id": 333, "gpu_ids": [7]}
+{"time": 57672, "kind": "completed", "job_id": 306, "gpu_ids": [10, 11]}
+{"time": 57672, "kind": "started", "job_id": 325, "gpu_ids": [10, 11]}
+{"time": 57738, "kind": "completed", "job_id": 325, "gpu_ids": [10, 11]}
+{"time": 57738, "kind": "started", "job_id": 328, "gpu_ids": [10, 11]}
+{"time": 57874, "kind": "submitted", "job_id": 335, "gpu_ids": []}
+{"time": 58054, "kind": "submitted", "job_id": 336, "gpu_ids": []}
+{"time": 58087, "kind": "submitted", "job_id": 337, "gpu_ids": []}
+{"time": 58156, "kind": "completed", "job_id": 328, "gpu_ids": [10, 11]}
+{"time": 58156, "kind": "started", "job_id": 334, "gpu_ids": [10]}
+{"time": 58156, "kind": "started", "job_id": 335, "gpu_ids": [11]}
+{"time": 58199, "kind": "completed", "job_id": 333, "gpu_ids": [7]}
+{"time": 58199, "kind": "started", "job_id": 337, "gpu_ids": [7]}
+{"time": 58205, "kind": "completed", "job_id": 332, "gpu_ids": [15]}
+{"time": 58219, "kind": "completed", "job_id": 321, "gpu_ids": [6]}
+{"time": 58264, "kind": "completed", "job_id": 307, "gpu_ids": [4, 5]}
+{"time": 58331, "kind": "completed", "job_id": 335, "gpu_ids": [11]}
+{"time": 58548, "kind": "completed", "job_id": 309, "gpu_ids": [0, 1, 2, 3]}
+{"time": 58548, "kind": "started", "job_id": 311, "gpu_ids": [0, 1, 2, 3]}
+{"time": 58683, "kind": "submitted", "job_id": 338, "gpu_ids": []}
+{"time": 58683, "kind": "started", "job_id": 338, "gpu_ids": [4]}
+{"time": 58727, "kind": "completed", "job_id": 338, "gpu_ids": [4]}
+{"time": 58759, "kind": "submitted", "job_id": 339, "gpu_ids": []}
+{"time": 58906, "kind": "completed", "job_id": 311, "gpu_ids": [0, 1, 2, 3]}
+{"time": 58906, "kind": "started", "job_id": 312, "gpu_ids": [0, 1, 2, 3]}
+{"time": 59008, "kind": "completed", "job_id": 319, "gpu_ids": [14]}
+{"time": 59033, "kind": "submitted", "job_id": 340, "gpu_ids": []}
+{"time": 59055, "kind": "completed", "job_id": 299, "gpu_ids": [12, 13]}
+{"time": 59055, "kind": "started", "job_id": 313, "gpu_ids": [11, 12, 13, 14]}
+{"time": 59055, "kind": "started", "job_id": 322, "gpu_ids": [4, 5]}
+{"time": 59074, "kind": "completed", "job_id": 337, "gpu_ids": [7]}
+{"time": 59074, "kind": "started", "job_id": 327, "gpu_ids": [6, 7]}
+{"time": 59140, "kind": "completed", "job_id": 304, "gpu_ids": [9]}
+{"time": 59140, "kind": "started", "job_id": 329, "gpu_ids": [9, 15]}
+{"time": 59618, "kind": "submitted", "job_id": 341, "gpu_ids": []}
+{"time": 59692, "kind": "completed", "job_id": 313, "gpu_ids": [11, 12, 13, 14]}
+{"time": 59692, "kind": "started", "job_id": 318, "gpu_ids": [11, 12, 13, 14]}
+{"time": 59987, "kind": "submitted", "job_id": 342, "gpu_ids": []}
+{"time": 60165, "kind": "submitted", "job_id": 343, "gpu_ids": []}
+{"time": 60376, "kind": "submitted", "job_id": 344, "gpu_ids": []}
+{"time": 60458, "kind": "submitted", "job_id": 345, "gpu_ids": []}
+{"time": 60461, "kind": "submitted", "job_id": 346, "gpu_ids": []}
+{"time": 60677, "kind": "submitted", "job_id": 347, "gpu_ids": []}
+{"time": 60799, "kind": "submitted", "job_id": 348, "gpu_ids": []}
+{"time": 60840, "kind": "submitted", "job_id": 349, "gpu_ids": []}
+{"time": 60966, "kind": "completed", "job_id": 327, "gpu_ids": [6, 7]}
+{"time": 60966, "kind": "started", "job_id": 340, "gpu_ids": [6, 7]}
+{"time": 60970, "kind": "submitted", "job_id": 350, "gpu_ids": []}
+{"time": 61090, "kind": "submitted", "job_id": 351, "gpu_ids": []}
+{"time": 61185, "kind": "completed", "job_id": 318, "gpu_ids": [11, 12, 13, 14]}
+{"time": 61185, "kind": "started", "job_id": 323, "gpu_ids": [11, 12, 13, 14]}
+{"time": 61264, "kind": "completed", "job_id": 340, "gpu_ids": [6, 7]}
+{"time": 61264, "kind": "started", "job_id": 341, "gpu_ids": [6]}
+{"time": 61264, "kind": "started", "job_id": 342, "gpu_ids": [7]}
+{"time": 61343, "kind": "submitted", "job_id": 352, "gpu_ids": []}
+{"time": 61388, "kind": "submitted", "job_id": 353, "gpu_ids": []}
+{"time": 61442, "kind": "completed", "job_id": 302, "gpu_ids": [8]}
+{"time": 61442, "kind": "started", "job_id": 343, "gpu_ids": [8]}
+{"time": 61496, "kind": "completed", "job_id": 342, "gpu_ids": [7]}
+{"time": 61496, "kind": "started", "job_id": 344, "gpu_ids": [7]}
+{"time": 61523, "kind": "submitted", "job_id": 354, "gpu_ids": []}
+{"time": 61524, "kind": "submitted", "job_id": 355, "gpu_ids": []}
+{"time": 61581, "kind": "completed", "job_id": 344, "gpu_ids": [7]}
+{"time": 61581, "kind": "started", "job_id": 345, "gpu_ids": [7]}
+{"time": 61609, "kind": "submitted", "job_id": 356, "gpu_ids": []}
+{"time": 61865, "kind": "submitted", "job_id": 357, "gpu_ids": []}
+{"time": 61960, "kind": "completed", "job_id": 341, "gpu_ids": [6]}
+{"time": 61960, "kind": "started", "job_id": 346, "gpu_ids": [6]}
+{"time": 62107, "kind": "submitted", "job_id": 358, "gpu_ids": []}
+{"time": 62154, "kind": "completed", "job_id": 329, "gpu_ids": [9, 15]}
+{"time": 62154, "kind": "started", "job_id": 347, "gpu_ids": [9]}
+{"time": 62154, "kind": "started", "job_id": 348, "gpu_ids": [15]}
+{"time": 62177, "kind": "submitted", "job_id": 359, "gpu_ids": []}
+{"time": 62198, "kind": "completed", "job_id": 323, "gpu_ids": [11, 12, 13, 14]}
+{"time": 62198, "kind": "started", "job_id": 324, "gpu_ids": [11, 12, 13, 14]}
+{"time": 62243, "kind": "completed", "job_id": 345, "gpu_ids": [7]}
+{"time": 62243, "kind": "started", "job_id": 351, "gpu_ids": [7]}
+{"time": 62267, "kind": "completed", "job_id": 322, "gpu_ids": [4, 5]}
+{"time": 62267, "kind": "started", "job_id": 349, "gpu_ids": [4, 5]}
+{"time": 62473, "kind": "submitted", "job_id": 360, "gpu_ids": []}
+{"time": 62474, "kind": "completed", "job_id": 348, "gpu_ids": [15]}
+{"time": 62474, "kind": "started", "job_id": 352, "gpu_ids": [15]}
+{"time": 62486, "kind": "submitted", "job_id": 361, "gpu_ids": []}
+{"time": 62530, "kind": "submitted", "job_id": 362, "gpu_ids": []}
+{"time": 62535, "kind": "completed", "job_id": 343, "gpu_ids": [8]}
+{"time": 62535, "kind": "started", "job_id": 353, "gpu_ids": [8]}
+{"time": 62597, "kind": "completed", "job_id": 324, "gpu_ids": [11, 12, 13, 14]}
+{"time": 62597, "kind": "started", "job_id": 331, "gpu_ids": [11, 12, 13, 14]}
+{"time": 62651, "kind": "completed", "job_id": 347, "gpu_ids": [9]}
+{"time": 62651, "kind": "started", "job_id": 354, "gpu_ids": [9]}
+{"time": 62725, "kind": "completed", "job_id": 331, "gpu_ids": [11, 12, 13, 14]}
+{"time": 62725, "kind": "started", "job_id": 339, "gpu_ids": [11, 12, 13, 14]}
+{"time": 62776, "kind": "completed", "job_id": 352, "gpu_ids": [15]}
+{"time": 62776, "kind": "started", "job_id": 355, "gpu_ids": [15]}
+{"time": 62815, "kind": "submitted", "job_id": 363, "gpu_ids": []}
+{"time": 62940, "kind": "submitted", "job_id": 364, "gpu_ids": []}
+{"time": 63022, "kind": "submitted", "job_id": 365, "gpu_ids": []}
+{"time": 63199, "kind": "submitted", "job_id": 366, "gpu_ids": []}
+{"time": 63264, "kind": "completed", "job_id": 339, "gpu_ids": [11, 12, 13, 14]}
+{"time": 63264, "kind": "started", "job_id": 356, "gpu_ids": [11]}
+{"time": 63264, "kind": "started", "job_id": 357, "gpu_ids": [12, 13]}
+{"time": 63264, "kind": "started", "job_id": 358, "gpu_ids": [14]}
+{"time": 63535, "kind": "submitted", "job_id": 367, "gpu_ids": []}
+{"time": 63568, "kind": "completed", "job_id": 358, "gpu_ids": [14]}
+{"time": 63568, "kind": "submitted", "job_id": 368, "gpu_ids": []}
+{"time": 63568, "kind": "started", "job_id": 360, "gpu_ids": [14]}
+{"time": 63588, "kind": "completed", "job_id": 346, "gpu_ids": [6]}
+{"time": 63588, "kind": "started", "job_id": 362, "gpu_ids": [6]}
+{"time": 63688, "kind": "completed", "job_id": 360, "gpu_ids": [14]}
+{"time": 63688, "kind": "started", "job_id": 363, "gpu_ids": [14]}
+{"time": 63754, "kind": "submitted", "job_id": 369, "gpu_ids": []}
+{"time": 63773, "kind": "completed", "job_id": 355, "gpu_ids": [15]}
+{"time": 63773, "kind": "started", "job_id": 364, "gpu_ids": [15]}
+{"time": 63776, "kind": "submitted", "job_id": 370, "gpu_ids": []}
+{"time": 63781, "kind": "completed", "job_id": 353, "gpu_ids": [8]}
+{"time": 63781, "kind": "started", "job_id": 365, "gpu_ids": [8]}
+{"time": 63880, "kind": "completed", "job_id": 351, "gpu_ids": [7]}
+{"time": 63880, "kind": "started", "job_id": 366, "gpu_ids": [7]}
+{"time": 63891, "kind": "completed", "job_id": 354, "gpu_ids": [9]}
+{"time": 63891, "kind": "started", "job_id": 367, "gpu_ids": [9]}
+{"time": 63904, "kind": "completed", "job_id": 364, "gpu_ids": [15]}
+{"time": 63904, "kind": "started", "job_id": 369, "gpu_ids": [15]}
+{"time": 64021, "kind": "completed", "job_id": 369, "gpu_ids": [15]}
+{"time": 64021, "kind": "started", "job_id": 370, "gpu_ids": [15]}
+{"time": 64215, "kind": "submitted", "job_id": 371, "gpu_ids": []}
+{"time": 64221, "kind": "submitted", "job_id": 372, "gpu_ids": []}
+{"time": 64347, "kind": "submitted", "job_id": 373, "gpu_ids": []}
+{"time": 64348, "kind": "submitted", "job_id": 374, "gpu_ids": []}
+{"time": 64392, "kind": "completed", "job_id": 363, "gpu_ids": [14]}
+{"time": 64392, "kind": "started", "job_id": 371, "gpu_ids": [14]}
+{"time": 64497, "kind": "submitted", "job_id": 375, "gpu_ids": []}
+{"time": 64503, "kind": "submitted", "job_id": 376, "gpu_ids": []}
+{"time": 64543, "kind": "submitted", "job_id": 377, "gpu_ids": []}
+{"time": 64575, "kind": "submitted", "job_id": 378, "gpu_ids": []}
+{"time": 64675, "kind": "submitted", "job_id": 379, "gpu_ids": []}
+{"time": 64785, "kind": "completed", "job_id": 357, "gpu_ids": [12, 13]}
+{"time": 64785, "kind": "started", "job_id": 368, "gpu_ids": [12, 13]}
+{"time": 64863, "kind": "submitted", "job_id": 380, "gpu_ids": []}
+{"time": 64966, "kind": "completed", "job_id": 349, "gpu_ids": [4, 5]}
+{"time": 64966, "kind": "started", "job_id": 372, "gpu_ids": [4]}
+{"time": 64966, "kind": "started", "job_id": 377, "gpu_ids": [5]}
+{"time": 64976, "kind": "submitted", "job_id": 381, "gpu_ids": []}
+{"time": 64980, "kind": "submitted", "job_id": 382, "gpu_ids": []}
+{"time": 64985, "kind": "completed", "job_id": 370, "gpu_ids": [15]}
+{"time": 64985, "kind": "started", "job_id": 374, "gpu_ids": [15]}
+{"time": 64994, "kind": "completed", "job_id": 366, "gpu_ids": [7]}
+{"time": 64994, "kind": "started", "job_id": 378, "gpu_ids": [7]}
+{"time": 65014, "kind": "completed", "job_id": 312, "gpu_ids": [0, 1, 2, 3]}
+{"time": 65014, "kind": "started", "job_id": 359, "gpu_ids": [0, 1, 2, 3]}
+{"time": 65059, "kind": "submitted", "job_id": 383, "gpu_ids": []}
+{"time": 65185, "kind": "completed", "job_id": 365, "gpu_ids": [8]}
+{"time": 65185, "kind": "started", "job_id": 381, "gpu_ids": [8]}
+{"time": 65347, "kind": "completed", "job_id": 372, "gpu_ids": [4]}
+{"time": 65347, "kind": "started", "job_id": 382, "gpu_ids": [4]}
+{"time": 65376, "kind": "submitted", "job_id": 384, "gpu_ids": []}
+{"time": 65427, "kind": "completed", "job_id": 381, "gpu_ids": [8]}
+{"time": 65465, "kind": "completed", "job_id": 378, "gpu_ids": [7]}
+{"time": 65685, "kind": "submitted", "job_id": 385, "gpu_ids": []}
+{"time": 65685, "kind": "started", "job_id": 385, "gpu_ids": [7]}
+{"time": 65695, "kind": "completed", "job_id": 382, "gpu_ids": [4]}
+{"time": 65787, "kind": "completed", "job_id": 368, "gpu_ids": [12, 13]}
+{"time": 65787, "kind": "started", "job_id": 375, "gpu_ids": [8, 12]}
+{"time": 65850, "kind": "submitted", "job_id": 386, "gpu_ids": []}
+{"time": 65850, "kind": "started", "job_id": 386, "gpu_ids": [4]}
+{"time": 65880, "kind": "completed", "job_id": 385, "gpu_ids": [7]}
+{"time": 65911, "kind": "submitted", "job_id": 387, "gpu_ids": []}
+{"time": 65991, "kind": "completed", "job_id": 359, "gpu_ids": [0, 1, 2, 3]}
+{"time": 65991, "kind": "started", "job_id": 361, "gpu_ids": [0, 1, 2, 3]}
+{"time": 66043, "kind": "submitted", "job_id": 388, "gpu_ids": []}
+{"time": 66128, "kind": "submitted", "job_id": 389, "gpu_ids": []}
+{"time": 66156, "kind": "submitted", "job_id": 390, "gpu_ids": []}
+{"time": 66156, "kind": "started", "job_id": 390, "gpu_ids": [7]}
+{"time": 66182, "kind": "submitted", "job_id": 391, "gpu_ids": []}
+{"time": 66182, "kind": "started", "job_id": 389, "gpu_ids": [13]}
+{"time": 66271, "kind": "completed", "job_id": 367, "gpu_ids": [9]}
+{"time": 66271, "kind": "started", "job_id": 391, "gpu_ids": [9]}
+{"time": 66301, "kind": "completed", "job_id": 362, "gpu_ids": [6]}
+{"time": 66329, "kind": "completed", "job_id": 390, "gpu_ids": [7]}
+{"time": 66329, "kind": "started", "job_id": 376, "gpu_ids": [6, 7]}
+{"time": 66476, "kind": "submitted", "job_id": 392, "gpu_ids": []}
+{"time": 66627, "kind": "completed", "job_id": 371, "gpu_ids": [14]}
+{"time": 66627, "kind": "started", "job_id": 392, "gpu_ids": [14]}
+{"time": 66760, "kind": "completed", "job_id": 392, "gpu_ids": [14]}
+{"time": 66821, "kind": "completed", "job_id": 361, "gpu_ids": [0, 1, 2, 3]}
+{"time": 66821, "kind": "started", "job_id": 373, "gpu_ids": [0, 1, 2, 3]}
+{"time": 66843, "kind": "submitted", "job_id": 393, "gpu_ids": []}
+{"time": 66862, "kind": "completed", "job_id": 375, "gpu_ids": [8, 12]}
+{"time": 66862, "kind": "started", "job_id": 380, "gpu_ids": [8, 12]}
+{"time": 66877, "kind": "submitted", "job_id": 394, "gpu_ids": []}
+{"time": 66877, "kind": "started", "job_id": 394, "gpu_ids": [14]}
+{"time": 66915, "kind": "submitted", "job_id": 395, "gpu_ids": []}
+{"time": 66969, "kind": "completed", "job_id": 376, "gpu_ids": [6, 7]}
+{"time": 66969, "kind": "started", "job_id": 383, "gpu_ids": [6, 7]}
+{"time": 66990, "kind": "submitted", "job_id": 396, "gpu_ids": []}
+{"time": 67024, "kind": "completed", "job_id": 383, "gpu_ids": [6, 7]}
+{"time": 67024, "kind": "started", "job_id": 396, "gpu_ids": [6]}
+{"time": 67144, "kind": "completed", "job_id": 396, "gpu_ids": [6]}
+{"time": 67203, "kind": "completed", "job_id": 334, "gpu_ids": [10]}
+{"time": 67215, "kind": "completed", "job_id": 373, "gpu_ids": [0, 1, 2, 3]}
+{"time": 67215, "kind": "started", "job_id": 393, "gpu_ids": [0, 1, 2, 3]}
+{"time": 67250, "kind": "submitted", "job_id": 397, "gpu_ids": []}
+{"time": 67255, "kind": "completed", "job_id": 377, "gpu_ids": [5]}
+{"time": 67394, "kind": "completed", "job_id": 380, "gpu_ids": [8, 12]}
+{"time": 67407, "kind": "completed", "job_id": 393, "gpu_ids": [0, 1, 2, 3]}
+{"time": 67509, "kind": "submitted", "job_id": 398, "gpu_ids": []}
+{"time": 67569, "kind": "submitted", "job_id": 399, "gpu_ids": []}
+{"time": 67581, "kind": "completed", "job_id": 386, "gpu_ids": [4]}
+{"time": 67581, "kind": "started", "job_id": 315, "gpu_ids": [0, 1, 2, 3, 4, 5, 6, 7]}
+{"time": 67581, "kind": "started", "job_id": 387, "gpu_ids": [8, 10]}
+{"time": 67581, "kind": "started", "job_id": 395, "gpu_ids": [12]}
+{"time": 67616, "kind": "completed", "job_id": 391, "gpu_ids": [9]}
+{"time": 67616, "kind": "started", "job_id": 397, "gpu_ids": [9]}
+{"time": 67634, "kind": "submitted", "job_id": 400, "gpu_ids": []}
+{"time": 67672, "kind": "submitted", "job_id": 401, "gpu_ids": []}
+{"time": 67771, "kind": "completed", "job_id": 389, "gpu_ids": [13]}
+{"time": 67771, "kind": "started", "job_id": 398, "gpu_ids": [13]}
+{"time": 67773, "kind": "submitted", "job_id": 402, "gpu_ids": []}
+{"time": 67927, "kind": "submitted", "job_id": 403, "gpu_ids": []}
+{"time": 68174, "kind": "submitted", "job_id": 404, "gpu_ids": []}
+{"time": 68347, "kind": "submitted", "job_id": 405, "gpu_ids": []}
+{"time": 68673, "kind": "submitted", "job_id": 406, "gpu_ids": []}
+{"time": 68764, "kind": "completed", "job_id": 387, "gpu_ids": [8, 10]}
+{"time": 68764, "kind": "started", "job_id": 388, "gpu_ids": [8, 10]}
+{"time": 68974, "kind": "submitted", "job_id": 407, "gpu_ids": []}
+{"time": 69115, "kind": "submitted", "job_id": 408, "gpu_ids": []}
+{"time": 69224, "kind": "submitted", "job_id": 409, "gpu_ids": []}
+{"time": 69303, "kind": "submitted", "job_id": 410, "gpu_ids": []}
+{"time": 69599, "kind": "submitted", "job_id": 411, "gpu_ids": []}
+{"time": 69765, "kind": "submitted", "job_id": 412, "gpu_ids": []}
+{"time": 69780, "kind": "submitted", "job_id": 413, "gpu_ids": []}
+{"time": 69783, "kind": "submitted", "job_id": 414, "gpu_ids": []}
+{"time": 70203, "kind": "submitted", "job_id": 415, "gpu_ids": []}
+{"time": 70211, "kind": "submitted", "job_id": 416, "gpu_ids": []}
+{"time": 70336, "kind": "submitted", "job_id": 417, "gpu_ids": []}
+{"time": 70394, "kind": "completed", "job_id": 315, "gpu_ids": [0, 1, 2, 3, 4, 5, 6, 7]}
+{"time": 70394, "kind": "started", "job_id": 316, "gpu_ids": [0, 1, 2, 3, 4, 5, 6, 7]}
+{"time": 70459, "kind": "submitted", "job_id": 418, "gpu_ids": []}
+{"time": 70498, "kind": "completed", "job_id": 316, "gpu_ids": [0, 1, 2, 3, 4, 5, 6, 7]}
+{"time": 70498, "kind": "started", "job_id": 330, "gpu_ids": [0, 1, 2, 3, 4, 5, 6, 7]}
+{"time": 70695, "kind": "completed", "job_id": 395, "gpu_ids": [12]}
+{"time": 70695, "kind": "started", "job_id": 399, "gpu_ids": [12]}
+{"time": 70698, "kind": "submitted", "job_id": 419, "gpu_ids": []}
+{"time": 70730, "kind": "completed", "job_id": 330, "gpu_ids": [0, 1, 2, 3, 4, 5, 6, 7]}
+{"time": 70730, "kind": "started", "job_id": 336, "gpu_ids": [0, 1, 2, 3, 4, 5, 6, 7]}
+{"time": 70888, "kind": "submitted", "job_id": 420, "gpu_ids": []}
+{"time": 70938, "kind": "completed", "job_id": 388, "gpu_ids": [8, 10]}
+{"time": 70938, "kind": "started", "job_id": 400, "gpu_ids": [8]}
+{"time": 70938, "kind": "started", "job_id": 401, "gpu_ids": [10]}
+{"time": 70957, "kind": "submitted", "job_id": 421, "gpu_ids": []}
+{"time": 71009, "kind": "submitted", "job_id": 422, "gpu_ids": []}
+{"time": 71073, "kind": "completed", "job_id": 394, "gpu_ids": [14]}
+{"time": 71073, "kind": "started", "job_id": 403, "gpu_ids": [14]}
+{"time": 71312, "kind": "submitted", "job_id": 423, "gpu_ids": []}
+{"time": 71382, "kind": "submitted", "job_id": 424, "gpu_ids": []}
+{"time": 71617, "kind": "submitted", "job_id": 425, "gpu_ids": []}
+{"time": 71853, "kind": "submitted", "job_id": 426, "gpu_ids": []}
+{"time": 71863, "kind": "completed", "job_id": 401, "gpu_ids": [10]}
+{"time": 71863, "kind": "started", "job_id": 404, "gpu_ids": [10]}
+{"time": 71990, "kind": "submitted", "job_id": 427, "gpu_ids": []}
+{"time": 72100, "kind": "submitted", "job_id": 428, "gpu_ids": []}
+{"time": 72210, "kind": "submitted", "job_id": 429, "gpu_ids": []}
+{"time": 72235, "kind": "submitted", "job_id": 430, "gpu_ids": []}
+{"time": 72263, "kind": "submitted", "job_id": 431, "gpu_ids": []}
+{"time": 72420, "kind": "submitted", "job_id": 432, "gpu_ids": []}
+{"time": 72620, "kind": "completed", "job_id": 399, "gpu_ids": [12]}
+{"time": 72620, "kind": "started", "job_id": 405, "gpu_ids": [12]}
+{"time": 72794, "kind": "submitted", "job_id": 433, "gpu_ids": []}
+{"time": 73218, "kind": "completed", "job_id": 336, "gpu_ids": [0, 1, 2, 3, 4, 5, 6, 7]}
+{"time": 73218, "kind": "started", "job_id": 350, "gpu_ids": [0, 1, 2, 3, 4, 5, 6, 7]}
+{"time": 73332, "kind": "completed", "job_id": 403, "gpu_ids": [14]}
+{"time": 73332, "kind": "started", "job_id": 406, "gpu_ids": [14]}
+{"time": 73335, "kind": "submitted", "job_id": 434, "gpu_ids": []}
+{"time": 73471, "kind": "submitted", "job_id": 435, "gpu_ids": []}
+{"time": 73513, "kind": "submitted", "job_id": 436, "gpu_ids": []}
+{"time": 73568, "kind": "submitted", "job_id": 437, "gpu_ids": []}
+{"time": 73729, "kind": "completed", "job_id": 406, "gpu_ids": [14]}
+{"time": 73729, "kind": "started", "job_id": 408, "gpu_ids": [14]}
+{"time": 73765, "kind": "completed", "job_id": 408, "gpu_ids": [14]}
+{"time": 73765, "kind": "started", "job_id": 409, "gpu_ids": [14]}
+{"time": 73869, "kind": "submitted", "job_id": 438, "gpu_ids": []}
+{"time": 73877, "kind": "completed", "job_id": 409, "gpu_ids": [14]}
+{"time": 73877, "kind": "started", "job_id": 411, "gpu_ids": [14]}
+{"time": 73943, "kind": "submitted", "job_id": 439, "gpu_ids": []}
+{"time": 74149, "kind": "completed", "job_id": 350, "gpu_ids": [0, 1, 2, 3, 4, 5, 6, 7]}
+{"time": 74149, "kind": "started", "job_id": 379, "gpu_ids": [0, 1, 2, 3, 4, 5, 6, 7]}
+{"time": 74202, "kind": "completed", "job_id": 374, "gpu_ids": [15]}
+{"time": 74202, "kind": "started", "job_id": 412, "gpu_ids": [15]}
+{"time": 74212, "kind": "submitted", "job_id": 440, "gpu_ids": []}
+{"time": 74245, "kind": "completed", "job_id": 412, "gpu_ids": [15]}
+{"time": 74245, "kind": "started", "job_id": 413, "gpu_ids": [15]}
+{"time": 74332, "kind": "submitted", "job_id": 441, "gpu_ids": []}
+{"time": 74350, "kind": "completed", "job_id": 411, "gpu_ids": [14]}
+{"time": 74350, "kind": "started", "job_id": 416, "gpu_ids": [14]}
+{"time": 74489, "kind": "completed", "job_id": 379, "gpu_ids": [0, 1, 2, 3, 4, 5, 6, 7]}
+{"time": 74489, "kind": "started", "job_id": 384, "gpu_ids": [0, 1, 2, 3, 4, 5, 6, 7]}
+{"time": 74893, "kind": "submitted", "job_id": 442, "gpu_ids": []}
+{"time": 75080, "kind": "submitted", "job_id": 443, "gpu_ids": []}
+{"time": 75363, "kind": "completed", "job_id": 384, "gpu_ids": [0, 1, 2, 3, 4, 5, 6, 7]}
+{"time": 75363, "kind": "started", "job_id": 402, "gpu_ids": [0, 1, 2, 3]}
+{"time": 75363, "kind": "started", "job_id": 407, "gpu_ids": [4, 5]}
+{"time": 75363, "kind": "started", "job_id": 414, "gpu_ids": [6, 7]}
+{"time": 75420, "kind": "completed", "job_id": 400, "gpu_ids": [8]}
+{"time": 75420, "kind": "started", "job_id": 417, "gpu_ids": [8]}
+{"time": 75423, "kind": "submitted", "job_id": 444, "gpu_ids": []}
+{"time": 75515, "kind": "completed", "job_id": 404, "gpu_ids": [10]}
+{"time": 75515, "kind": "started", "job_id": 419, "gpu_ids": [10]}
+{"time": 75617, "kind": "completed", "job_id": 416, "gpu_ids": [14]}
+{"time": 75617, "kind": "started", "job_id": 420, "gpu_ids": [14]}
+{"time": 75658, "kind": "completed", "job_id": 419, "gpu_ids": [10]}
+{"time": 75658, "kind": "started", "job_id": 422, "gpu_ids": [10]}
+{"time": 75668, "kind": "submitted", "job_id": 445, "gpu_ids": []}
+{"time": 75685, "kind": "completed", "job_id": 417, "gpu_ids": [8]}
+{"time": 75685, "kind": "started", "job_id": 423, "gpu_ids": [8]}
+{"time": 75740, "kind": "submitted", "job_id": 446, "gpu_ids": []}
+{"time": 75746, "kind": "submitted", "job_id": 447, "gpu_ids": []}
+{"time": 75890, "kind": "completed", "job_id": 423, "gpu_ids": [8]}
+{"time": 75890, "kind": "started", "job_id": 424, "gpu_ids": [8]}
+{"time": 76108, "kind": "completed", "job_id": 398, "gpu_ids": [13]}
+{"time": 76108, "kind": "started", "job_id": 425, "gpu_ids": [13]}
+{"time": 76111, "kind": "completed", "job_id": 414, "gpu_ids": [6, 7]}
+{"time": 76111, "kind": "started", "job_id": 426, "gpu_ids": [6]}
+{"time": 76111, "kind": "started", "job_id": 427, "gpu_ids": [7]}
+{"time": 76149, "kind": "completed", "job_id": 425, "gpu_ids": [13]}
+{"time": 76149, "kind": "started", "job_id": 429, "gpu_ids": [13]}
+{"time": 76177, "kind": "completed", "job_id": 407, "gpu_ids": [4, 5]}
+{"time": 76177, "kind": "started", "job_id": 430, "gpu_ids": [4]}
+{"time": 76177, "kind": "started", "job_id": 433, "gpu_ids": [5]}
+{"time": 76199, "kind": "completed", "job_id": 402, "gpu_ids": [0, 1, 2, 3]}
+{"time": 76199, "kind": "started", "job_id": 410, "gpu_ids": [0, 1, 2, 3]}
+{"time": 76253, "kind": "completed", "job_id": 424, "gpu_ids": [8]}
+{"time": 76253, "kind": "started", "job_id": 431, "gpu_ids": [8]}
+{"time": 76256, "kind": "completed", "job_id": 429, "gpu_ids": [13]}
+{"time": 76256, "kind": "started", "job_id": 432, "gpu_ids": [13]}
+{"time": 76361, "kind": "completed", "job_id": 433, "gpu_ids": [5]}
+{"time": 76361, "kind": "started", "job_id": 435, "gpu_ids": [5]}
+{"time": 76404, "kind": "completed", "job_id": 356, "gpu_ids": [11]}
+{"time": 76404, "kind": "started", "job_id": 436, "gpu_ids": [11]}
+{"time": 76420, "kind": "completed", "job_id": 430, "gpu_ids": [4]}
+{"time": 76420, "kind": "started", "job_id": 439, "gpu_ids": [4]}
+{"time": 76465, "kind": "completed", "job_id": 426, "gpu_ids": [6]}
+{"time": 76465, "kind": "started", "job_id": 447, "gpu_ids": [6]}
+{"time": 76504, "kind": "completed", "job_id": 427, "gpu_ids": [7]}
+{"time": 76523, "kind": "completed", "job_id": 447, "gpu_ids": [6]}
+{"time": 76532, "kind": "completed", "job_id": 439, "gpu_ids": [4]}
+{"time": 76577, "kind": "completed", "job_id": 435, "gpu_ids": [5]}
+{"time": 76586, "kind": "completed", "job_id": 410, "gpu_ids": [0, 1, 2, 3]}
+{"time": 76586, "kind": "started", "job_id": 415, "gpu_ids": [0, 1, 2, 3, 4, 5, 6, 7]}
+{"time": 76747, "kind": "submitted", "job_id": 448, "gpu_ids": []}
+{"time": 76753, "kind": "submitted", "job_id": 449, "gpu_ids": []}
+{"time": 76773, "kind": "completed", "job_id": 422, "gpu_ids": [10]}
+{"time": 76773, "kind": "started", "job_id": 437, "gpu_ids": [10]}
+{"time": 76786, "kind": "completed", "job_id": 413, "gpu_ids": [15]}
+{"time": 76786, "kind": "started", "job_id": 441, "gpu_ids": [15]}
+{"time": 76813, "kind": "completed", "job_id": 397, "gpu_ids": [9]}
+{"time": 76813, "kind": "started", "job_id": 442, "gpu_ids": [9]}
+{"time": 76958, "kind": "submitted", "job_id": 450, "gpu_ids": []}
+{"time": 77001, "kind": "completed", "job_id": 431, "gpu_ids": [8]}
+{"time": 77109, "kind": "completed", "job_id": 420, "gpu_ids": [14]}
+{"time": 77216, "kind": "submitted", "job_id": 451, "gpu_ids": []}
+{"time": 77217, "kind": "completed", "job_id": 442, "gpu_ids": [9]}
+{"time": 77428, "kind": "completed", "job_id": 437, "gpu_ids": [10]}
+{"time": 77428, "kind": "started", "job_id": 418, "gpu_ids": [8, 9, 10, 14]}
+{"time": 77537, "kind": "submitted", "job_id": 452, "gpu_ids": []}
+{"time": 77541, "kind": "completed", "job_id": 441, "gpu_ids": [15]}
+{"time": 77541, "kind": "started", "job_id": 438, "gpu_ids": [15]}
+{"time": 77691, "kind": "completed", "job_id": 415, "gpu_ids": [0, 1, 2, 3, 4, 5, 6, 7]}
+{"time": 77691, "kind": "started", "job_id": 421, "gpu_ids": [0, 1, 2, 3]}
+{"time": 77691, "kind": "started", "job_id": 445, "gpu_ids": [4, 5]}
+{"time": 77691, "kind": "started", "job_id": 448, "gpu_ids": [6, 7]}
+{"time": 77952, "kind": "submitted", "job_id": 453, "gpu_ids": []}
+{"time": 77974, "kind": "completed", "job_id": 418, "gpu_ids": [8, 9, 10, 14]}
+{"time": 77974, "kind": "completed", "job_id": 436, "gpu_ids": [11]}
+{"time": 77974, "kind": "started", "job_id": 434, "gpu_ids": [8, 9]}
+{"time": 77974, "kind": "started", "job_id": 443, "gpu_ids": [10, 11]}
+{"time": 77974, "kind": "started", "job_id": 444, "gpu_ids": [14]}
+{"time": 77983, "kind": "completed", "job_id": 432, "gpu_ids": [13]}
+{"time": 77983, "kind": "started", "job_id": 446, "gpu_ids": [13]}
+{"time": 78355, "kind": "submitted", "job_id": 454, "gpu_ids": []}
+{"time": 78383, "kind": "completed", "job_id": 421, "gpu_ids": [0, 1, 2, 3]}
+{"time": 78474, "kind": "completed", "job_id": 448, "gpu_ids": [6, 7]}
+{"time": 78491, "kind": "completed", "job_id": 434, "gpu_ids": [8, 9]}
+{"time": 78504, "kind": "completed", "job_id": 445, "gpu_ids": [4, 5]}
+{"time": 78504, "kind": "started", "job_id": 428, "gpu_ids": [0, 1, 2, 3, 4, 5, 6, 7]}
+{"time": 78504, "kind": "started", "job_id": 449, "gpu_ids": [8]}
+{"time": 78504, "kind": "started", "job_id": 450, "gpu_ids": [9]}
+{"time": 78552, "kind": "submitted", "job_id": 455, "gpu_ids": []}
+{"time": 78795, "kind": "submitted", "job_id": 456, "gpu_ids": []}
+{"time": 78844, "kind": "completed", "job_id": 444, "gpu_ids": [14]}
+{"time": 78844, "kind": "started", "job_id": 452, "gpu_ids": [14]}
+{"time": 78945, "kind": "submitted", "job_id": 457, "gpu_ids": []}
+{"time": 79263, "kind": "submitted", "job_id": 458, "gpu_ids": []}
+{"time": 79264, "kind": "completed", "job_id": 428, "gpu_ids": [0, 1, 2, 3, 4, 5, 6, 7]}
+{"time": 79264, "kind": "started", "job_id": 440, "gpu_ids": [0, 1, 2, 3, 4, 5, 6, 7]}
+{"time": 79301, "kind": "completed", "job_id": 443, "gpu_ids": [10, 11]}
+{"time": 79301, "kind": "started", "job_id": 451, "gpu_ids": [10, 11]}
+{"time": 79466, "kind": "completed", "job_id": 446, "gpu_ids": [13]}
+{"time": 79466, "kind": "started", "job_id": 453, "gpu_ids": [13]}
+{"time": 79511, "kind": "completed", "job_id": 451, "gpu_ids": [10, 11]}
+{"time": 79511, "kind": "started", "job_id": 454, "gpu_ids": [10]}
+{"time": 79511, "kind": "started", "job_id": 455, "gpu_ids": [11]}
+{"time": 79574, "kind": "completed", "job_id": 440, "gpu_ids": [0, 1, 2, 3, 4, 5, 6, 7]}
+{"time": 79574, "kind": "started", "job_id": 456, "gpu_ids": [0]}
+{"time": 79574, "kind": "started", "job_id": 457, "gpu_ids": [1]}
+{"time": 79574, "kind": "started", "job_id": 458, "gpu_ids": [2, 3]}
+{"time": 79850, "kind": "completed", "job_id": 453, "gpu_ids": [13]}
+{"time": 79896, "kind": "completed", "job_id": 450, "gpu_ids": [9]}
+{"time": 79901, "kind": "submitted", "job_id": 459, "gpu_ids": []}
+{"time": 79901, "kind": "started", "job_id": 459, "gpu_ids": [4]}
+{"time": 79903, "kind": "submitted", "job_id": 460, "gpu_ids": []}
+{"time": 79903, "kind": "started", "job_id": 460, "gpu_ids": [5]}
+{"time": 79979, "kind": "completed", "job_id": 454, "gpu_ids": [10]}
+{"time": 79982, "kind": "submitted", "job_id": 461, "gpu_ids": []}
+{"time": 79982, "kind": "started", "job_id": 461, "gpu_ids": [6]}
+{"time": 80003, "kind": "completed", "job_id": 458, "gpu_ids": [2, 3]}
+{"time": 80138, "kind": "completed", "job_id": 457, "gpu_ids": [1]}
+{"time": 80200, "kind": "completed", "job_id": 460, "gpu_ids": [5]}
+{"time": 80208, "kind": "submitted", "job_id": 462, "gpu_ids": []}
+{"time": 80208, "kind": "started", "job_id": 462, "gpu_ids": [1, 2, 3, 5]}
+{"time": 80263, "kind": "completed", "job_id": 452, "gpu_ids": [14]}
+{"time": 80308, "kind": "completed", "job_id": 456, "gpu_ids": [0]}
+{"time": 80403, "kind": "submitted", "job_id": 463, "gpu_ids": []}
+{"time": 80403, "kind": "started", "job_id": 463, "gpu_ids": [0]}
+{"time": 80434, "kind": "submitted", "job_id": 464, "gpu_ids": []}
+{"time": 80434, "kind": "started", "job_id": 464, "gpu_ids": [9, 10]}
+{"time": 80541, "kind": "submitted", "job_id": 465, "gpu_ids": []}
+{"time": 80541, "kind": "started", "job_id": 465, "gpu_ids": [7]}
+{"time": 80577, "kind": "completed", "job_id": 464, "gpu_ids": [9, 10]}
+{"time": 80588, "kind": "completed", "job_id": 462, "gpu_ids": [1, 2, 3, 5]}
+{"time": 80731, "kind": "completed", "job_id": 461, "gpu_ids": [6]}
+{"time": 80788, "kind": "submitted", "job_id": 466, "gpu_ids": []}
+{"time": 80788, "kind": "started", "job_id": 466, "gpu_ids": [1]}
+{"time": 80799, "kind": "submitted", "job_id": 467, "gpu_ids": []}
+{"time": 80799, "kind": "started", "job_id": 467, "gpu_ids": [2, 3]}
+{"time": 80822, "kind": "submitted", "job_id": 468, "gpu_ids": []}
+{"time": 80822, "kind": "started", "job_id": 468, "gpu_ids": [5]}
+{"time": 80904, "kind": "submitted", "job_id": 469, "gpu_ids": []}
+{"time": 80904, "kind": "started", "job_id": 469, "gpu_ids": [6]}
+{"time": 80963, "kind": "completed", "job_id": 455, "gpu_ids": [11]}
+{"time": 81265, "kind": "submitted", "job_id": 470, "gpu_ids": []}
+{"time": 81265, "kind": "started", "job_id": 470, "gpu_ids": [9, 10, 11, 13]}
+{"time": 81330, "kind": "submitted", "job_id": 471, "gpu_ids": []}
+{"time": 81347, "kind": "completed", "job_id": 469, "gpu_ids": [6]}
+{"time": 81500, "kind": "completed", "job_id": 463, "gpu_ids": [0]}
+{"time": 81500, "kind": "started", "job_id": 471, "gpu_ids": [0, 6]}
+{"time": 81571, "kind": "completed", "job_id": 465, "gpu_ids": [7]}
+{"time": 81571, "kind": "completed", "job_id": 467, "gpu_ids": [2, 3]}
+{"time": 81612, "kind": "submitted", "job_id": 472, "gpu_ids": []}
+{"time": 81612, "kind": "started", "job_id": 472, "gpu_ids": [2]}
+{"time": 81651, "kind": "submitted", "job_id": 473, "gpu_ids": []}
+{"time": 81651, "kind": "started", "job_id": 473, "gpu_ids": [3]}
+{"time": 81706, "kind": "submitted", "job_id": 474, "gpu_ids": []}
+{"time": 81706, "kind": "started", "job_id": 474, "gpu_ids": [7]}
+{"time": 81825, "kind": "submitted", "job_id": 475, "gpu_ids": []}
+{"time": 81825, "kind": "started", "job_id": 475, "gpu_ids": [14]}
+{"time": 81868, "kind": "completed", "job_id": 473, "gpu_ids": [3]}
+{"time": 81886, "kind": "completed", "job_id": 438, "gpu_ids": [15]}
+{"time": 82002, "kind": "completed", "job_id": 475, "gpu_ids": [14]}
+{"time": 82016, "kind": "submitted", "job_id": 476, "gpu_ids": []}
+{"time": 82016, "kind": "started", "job_id": 476, "gpu_ids": [14, 15]}
+{"time": 82019, "kind": "completed", "job_id": 472, "gpu_ids": [2]}
+{"time": 82071, "kind": "completed", "job_id": 449, "gpu_ids": [8]}
+{"time": 82088, "kind": "completed", "job_id": 476, "gpu_ids": [14, 15]}
+{"time": 82184, "kind": "completed", "job_id": 471, "gpu_ids": [0, 6]}
+{"time": 82196, "kind": "submitted", "job_id": 477, "gpu_ids": []}
+{"time": 82196, "kind": "started", "job_id": 477, "gpu_ids": [0, 2, 3, 6]}
+{"time": 82372, "kind": "completed", "job_id": 459, "gpu_ids": [4]}
+{"time": 82440, "kind": "submitted", "job_id": 478, "gpu_ids": []}
+{"time": 82440, "kind": "started", "job_id": 478, "gpu_ids": [8, 14]}
+{"time": 82693, "kind": "completed", "job_id": 477, "gpu_ids": [0, 2, 3, 6]}
+{"time": 82922, "kind": "completed", "job_id": 474, "gpu_ids": [7]}
+{"time": 83068, "kind": "submitted", "job_id": 479, "gpu_ids": []}
+{"time": 83068, "kind": "started", "job_id": 479, "gpu_ids": [0]}
+{"time": 83147, "kind": "submitted", "job_id": 480, "gpu_ids": []}
+{"time": 83147, "kind": "started", "job_id": 480, "gpu_ids": [2]}
+{"time": 83153, "kind": "submitted", "job_id": 481, "gpu_ids": []}
+{"time": 83153, "kind": "started", "job_id": 481, "gpu_ids": [3]}
+{"time": 83190, "kind": "submitted", "job_id": 482, "gpu_ids": []}
+{"time": 83190, "kind": "started", "job_id": 482, "gpu_ids": [4]}
+{"time": 83312, "kind": "completed", "job_id": 478, "gpu_ids": [8, 14]}
+{"time": 83320, "kind": "completed", "job_id": 466, "gpu_ids": [1]}
+{"time": 83344, "kind": "completed", "job_id": 482, "gpu_ids": [4]}
+{"time": 83520, "kind": "completed", "job_id": 479, "gpu_ids": [0]}
+{"time": 83624, "kind": "submitted", "job_id": 483, "gpu_ids": []}
+{"time": 83624, "kind": "started", "job_id": 483, "gpu_ids": [0, 1]}
+{"time": 83625, "kind": "completed", "job_id": 481, "gpu_ids": [3]}
+{"time": 83677, "kind": "submitted", "job_id": 484, "gpu_ids": []}
+{"time": 83677, "kind": "started", "job_id": 484, "gpu_ids": [3]}
+{"time": 83697, "kind": "submitted", "job_id": 485, "gpu_ids": []}
+{"time": 83697, "kind": "started", "job_id": 485, "gpu_ids": [4]}
+{"time": 83747, "kind": "completed", "job_id": 484, "gpu_ids": [3]}
+{"time": 83774, "kind": "completed", "job_id": 468, "gpu_ids": [5]}
+{"time": 83811, "kind": "completed", "job_id": 483, "gpu_ids": [0, 1]}
+{"time": 83994, "kind": "completed", "job_id": 470, "gpu_ids": [9, 10, 11, 13]}
+{"time": 84031, "kind": "submitted", "job_id": 486, "gpu_ids": []}
+{"time": 84031, "kind": "started", "job_id": 486, "gpu_ids": [0]}
+{"time": 84136, "kind": "completed", "job_id": 480, "gpu_ids": [2]}
+{"time": 84221, "kind": "submitted", "job_id": 487, "gpu_ids": []}
+{"time": 84221, "kind": "started", "job_id": 487, "gpu_ids": [1, 2]}
+{"time": 84398, "kind": "completed", "job_id": 486, "gpu_ids": [0]}
+{"time": 84480, "kind": "submitted", "job_id": 488, "gpu_ids": []}
+{"time": 84480, "kind": "started", "job_id": 488, "gpu_ids": [0, 3]}
+{"time": 84600, "kind": "submitted", "job_id": 489, "gpu_ids": []}
+{"time": 84600, "kind": "started", "job_id": 489, "gpu_ids": [5]}
+{"time": 84718, "kind": "completed", "job_id": 488, "gpu_ids": [0, 3]}
+{"time": 84759, "kind": "submitted", "job_id": 490, "gpu_ids": []}
+{"time": 84759, "kind": "started", "job_id": 490, "gpu_ids": [0]}
+{"time": 84922, "kind": "submitted", "job_id": 491, "gpu_ids": []}
+{"time": 84922, "kind": "started", "job_id": 491, "gpu_ids": [3]}
+{"time": 84969, "kind": "submitted", "job_id": 492, "gpu_ids": []}
+{"time": 84969, "kind": "started", "job_id": 492, "gpu_ids": [6, 7]}
+{"time": 85072, "kind": "completed", "job_id": 490, "gpu_ids": [0]}
+{"time": 85132, "kind": "completed", "job_id": 492, "gpu_ids": [6, 7]}
+{"time": 85333, "kind": "submitted", "job_id": 493, "gpu_ids": []}
+{"time": 85333, "kind": "started", "job_id": 493, "gpu_ids": [0]}
+{"time": 85341, "kind": "completed", "job_id": 487, "gpu_ids": [1, 2]}
+{"time": 85481, "kind": "completed", "job_id": 485, "gpu_ids": [4]}
+{"time": 85485, "kind": "completed", "job_id": 491, "gpu_ids": [3]}
+{"time": 85699, "kind": "submitted", "job_id": 494, "gpu_ids": []}
+{"time": 85699, "kind": "started", "job_id": 494, "gpu_ids": [1]}
+{"time": 85765, "kind": "completed", "job_id": 494, "gpu_ids": [1]}
+{"time": 85812, "kind": "submitted", "job_id": 495, "gpu_ids": []}
+{"time": 85812, "kind": "started", "job_id": 495, "gpu_ids": [1, 2, 3, 4]}
+{"time": 86211, "kind": "submitted", "job_id": 496, "gpu_ids": []}
+{"time": 86211, "kind": "started", "job_id": 496, "gpu_ids": [6]}
+{"time": 86212, "kind": "submitted", "job_id": 497, "gpu_ids": []}
+{"time": 86212, "kind": "started", "job_id": 497, "gpu_ids": [8, 9]}
+{"time": 86254, "kind": "completed", "job_id": 405, "gpu_ids": [12]}
+{"time": 86360, "kind": "completed", "job_id": 495, "gpu_ids": [1, 2, 3, 4]}
+{"time": 86740, "kind": "submitted", "job_id": 498, "gpu_ids": []}
+{"time": 86740, "kind": "started", "job_id": 498, "gpu_ids": [1]}
+{"time": 86872, "kind": "submitted", "job_id": 499, "gpu_ids": []}
+{"time": 86872, "kind": "started", "job_id": 499, "gpu_ids": [2, 3]}
+{"time": 87025, "kind": "completed", "job_id": 498, "gpu_ids": [1]}
+{"time": 87197, "kind": "completed", "job_id": 499, "gpu_ids": [2, 3]}
+{"time": 87255, "kind": "completed", "job_id": 489, "gpu_ids": [5]}
+{"time": 87276, "kind": "completed", "job_id": 496, "gpu_ids": [6]}
+{"time": 87463, "kind": "completed", "job_id": 497, "gpu_ids": [8, 9]}
+{"time": 89498, "kind": "completed", "job_id": 493, "gpu_ids": [0]}
+{"time": 89498, "kind": "drained", "job_id": null, "gpu_ids": []}

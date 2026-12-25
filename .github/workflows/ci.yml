@@ -29,3 +29,18 @@ jobs:
       - run: uv run pytest
       - run: uv run orgsim compare --config configs/handworked.yaml --out runs/ci
       - run: uv run orgsim verify runs/ci
+
+  viewer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: viewer
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm test
+      - run: npm run build

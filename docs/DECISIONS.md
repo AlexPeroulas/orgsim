@@ -68,7 +68,7 @@ The brief names Alibaba v2020. The research favours Helios as primary and Alibab
 because many Alibaba tasks reportedly lack end times and Helios's real scheduler can be simulated and checked.
 See [DATASET.md](DATASET.md). Nothing in the code depends on the answer yet.
 
-### D16. OPEN: what objective agents will optimize
+### D16. What objective agents will optimize (closed provisionally by D26)
 Mean JCT alone rewards starving wide jobs: `sjf_skip` wins on it with about 2.6 times FIFO's worst wait.
 Recommendation: minimize mean JCT subject to a limit on P99 bounded slowdown or maximum wait. A weighted composite
 score was rejected because its weights are arbitrary.
@@ -85,7 +85,7 @@ Approved 2026-12-24. Closes D15. Neither trace may be downloaded without separat
 Approved 2026-12-24. A hierarchy of agents that cannot do the task or share information usefully tests nothing.
 Phase 4 therefore has an entry condition in [EXPERIMENTS.md](EXPERIMENTS.md).
 
-### D20. The name stays "OrgSim" for now
+### D20. The name stays "OrgSim" for now (extended by D30)
 "Inference Inc." is being considered. Renaming gets more expensive once results, links or packages exist.
 
 ### D21. `verify` checks consistency, runs are paired by name, and only drained runs are compared
@@ -113,3 +113,25 @@ Version 2 added the comparison section to `results.json`. Version 3 added the cl
 run and one folder per policy for event logs. `verify` rejects older versions instead of guessing. No older results were
 published, so there is no converter. Bootstrap resamples are now shared by all conditions, which changed the last
 digit of some intervals.
+
+### D26. Provisional objective: mean JCT, with P99 wait within 125% of EASY's
+Decided 2026-12-24. The comparison uses the same workload and placement rule. The threshold is a starting point, not an
+established value, so results are always reported at 100, 125, 150 and 200%. A 60 s floor handles baselines of zero or
+a few seconds. Maximum and extreme waits are reported beside it, because P99 cannot see fewer than 1% of the jobs. It
+must be tested on Helios before any agent is optimized against it. See [OBJECTIVE.md](OBJECTIVE.md).
+
+### D27. Schema version 4
+Adds P99 wait, P99 bounded slowdown, wait by GPUs and by true runtime, and the `objective` section to `results.json`.
+Event logs and workloads are unchanged. Older runs must be recorded again.
+
+### D28. The viewer replays files and shares no code with Python
+Python could have precomputed frames, which would be simpler to draw but would put unverified numbers between the log
+and the screen. Instead the viewer rebuilds state from events, and its tests compare the result with the evaluator's
+metrics. React, Vite and plain SVG are enough. D3, a state library and a component kit were left out.
+
+### D29. The viewer's examples are committed run artifacts
+An exception to "never commit run artifacts": the viewer must work at first launch, without Python. They are small
+(under 1 MB), contain only synthetic data, leave out `manifest.json`, and are checked byte for byte by a test.
+
+### D30. "Inference Inc." is the visual brand of the website
+Decided 2026-12-24. OrgSim remains the name of the project, package, repository and command.

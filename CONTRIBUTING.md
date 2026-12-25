@@ -22,6 +22,8 @@ uv run mypy
 uv run pytest
 ```
 
+If you changed `viewer/`, also run `npm ci`, `npm test` and `npm run build` there (Node 22.12+).
+
 - Follow the scientific and engineering rules in [AGENTS.md](AGENTS.md). They apply to people too.
 - For a new policy: state what information it uses, and add a hand-worked test. If it is
   equivalent to an existing baseline under current assumptions, do not add it.

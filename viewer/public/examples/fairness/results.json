@@ -1,0 +1,275 @@
+{
+  "schema_version": 4,
+  "cluster": {
+    "nodes": [
+      8,
+      8
+    ]
+  },
+  "workloads": {
+    "seed-1": {
+      "sha256": "f5436bc67d863219614f8336a01a0fea65480c83ff7a8c1f5ecc1cbfbda5f591",
+      "jobs": 500,
+      "estimates_are_exact": false
+    }
+  },
+  "runs": [
+    {
+      "workload": "seed-1",
+      "policy": "easy_backfill",
+      "placement": "first_fit",
+      "oracle": false,
+      "metrics": {
+        "outcome": "drained",
+        "jobs_completed": 500,
+        "jobs_unfinished": 0,
+        "jobs_not_submitted": 0,
+        "mean_jct": 4159.612,
+        "median_jct": 3433.5,
+        "p95_jct": 11713,
+        "p99_jct": 15870,
+        "mean_wait": 2870.346,
+        "p95_wait": 10092,
+        "p99_wait": 12676,
+        "max_wait": 16818,
+        "mean_bounded_slowdown": 8.750826603760002,
+        "p99_bounded_slowdown": 104.18604651162791,
+        "makespan": 89386,
+        "mean_jct_lower_bound": 4159.612,
+        "gpu_allocation": 0.8826270333161793,
+        "throughput_per_hour": 20.137381692882553,
+        "fragmentation_share": 0.029020204506298525,
+        "wait_by_gpus": [
+          {
+            "group": "1",
+            "jobs": 312,
+            "mean_wait": 1862.3974358974358,
+            "p99_wait": 6821,
+            "max_wait": 6959
+          },
+          {
+            "group": "2",
+            "jobs": 96,
+            "mean_wait": 2980.5208333333335,
+            "p99_wait": 12999,
+            "max_wait": 12999
+          },
+          {
+            "group": "4",
+            "jobs": 68,
+            "mean_wait": 5344.0,
+            "p99_wait": 12877,
+            "max_wait": 12877
+          },
+          {
+            "group": "8",
+            "jobs": 24,
+            "mean_wait": 8524.291666666666,
+            "p99_wait": 16818,
+            "max_wait": 16818
+          }
+        ],
+        "wait_by_runtime": [
+          {
+            "group": "<5m",
+            "jobs": 128,
+            "mean_wait": 2413.234375,
+            "p99_wait": 14087,
+            "max_wait": 16818
+          },
+          {
+            "group": "5-30m",
+            "jobs": 285,
+            "mean_wait": 3052.3298245614037,
+            "p99_wait": 12543,
+            "max_wait": 12999
+          },
+          {
+            "group": "30m-2h",
+            "jobs": 70,
+            "mean_wait": 3187.3,
+            "p99_wait": 14295,
+            "max_wait": 14295
+          },
+          {
+            "group": ">=2h",
+            "jobs": 17,
+            "mean_wait": 1956.1176470588234,
+            "p99_wait": 5466,
+            "max_wait": 5466
+          }
+        ]
+      }
+    },
+    {
+      "workload": "seed-1",
+      "policy": "sjf_skip",
+      "placement": "first_fit",
+      "oracle": false,
+      "metrics": {
+        "outcome": "drained",
+        "jobs_completed": 500,
+        "jobs_unfinished": 0,
+        "jobs_not_submitted": 0,
+        "mean_jct": 2359.474,
+        "median_jct": 817.0,
+        "p95_jct": 8037,
+        "p99_jct": 27908,
+        "mean_wait": 1070.208,
+        "p95_wait": 1739,
+        "p99_wait": 26773,
+        "max_wait": 77451,
+        "mean_bounded_slowdown": 2.099175959978062,
+        "p99_bounded_slowdown": 24.43595041322314,
+        "makespan": 106244,
+        "mean_jct_lower_bound": 2359.474,
+        "gpu_allocation": 0.7425784044275442,
+        "throughput_per_hour": 16.94213320281616,
+        "fragmentation_share": 0.12909905500545912,
+        "wait_by_gpus": [
+          {
+            "group": "1",
+            "jobs": 312,
+            "mean_wait": 35.42628205128205,
+            "p99_wait": 818,
+            "max_wait": 915
+          },
+          {
+            "group": "2",
+            "jobs": 96,
+            "mean_wait": 105.34375,
+            "p99_wait": 1179,
+            "max_wait": 1179
+          },
+          {
+            "group": "4",
+            "jobs": 68,
+            "mean_wait": 498.11764705882354,
+            "p99_wait": 3873,
+            "max_wait": 3873
+          },
+          {
+            "group": "8",
+            "jobs": 24,
+            "mean_wait": 20002.75,
+            "p99_wait": 77451,
+            "max_wait": 77451
+          }
+        ],
+        "wait_by_runtime": [
+          {
+            "group": "<5m",
+            "jobs": 128,
+            "mean_wait": 167.71875,
+            "p99_wait": 3258,
+            "max_wait": 5989
+          },
+          {
+            "group": "5-30m",
+            "jobs": 285,
+            "mean_wait": 712.4912280701755,
+            "p99_wait": 22686,
+            "max_wait": 26773
+          },
+          {
+            "group": "30m-2h",
+            "jobs": 70,
+            "mean_wait": 3353.9,
+            "p99_wait": 77451,
+            "max_wait": 77451
+          },
+          {
+            "group": ">=2h",
+            "jobs": 17,
+            "mean_wait": 4459.0,
+            "p99_wait": 75323,
+            "max_wait": 75323
+          }
+        ]
+      }
+    }
+  ],
+  "comparison": {
+    "mean_jct_comparable": true,
+    "reason": "an interval needs at least 2 workloads",
+    "paired_mean_jct_change": []
+  },
+  "objective": {
+    "status": "provisional",
+    "minimize": "mean_jct",
+    "baseline_policy": "easy_backfill",
+    "limit_percent": 125,
+    "floor_seconds": 60,
+    "reason": null,
+    "sensitivity": [
+      {
+        "policy": "easy_backfill",
+        "placement": "first_fit",
+        "workloads": 1,
+        "met": {
+          "100": 1,
+          "125": 1,
+          "150": 1,
+          "200": 1
+        },
+        "median_wait_ratio": 1.0,
+        "floor_decided": 0,
+        "jobs_over_limit": 1,
+        "met_with_extreme_wait": 0
+      },
+      {
+        "policy": "sjf_skip",
+        "placement": "first_fit",
+        "workloads": 1,
+        "met": {
+          "100": 0,
+          "125": 0,
+          "150": 0,
+          "200": 0
+        },
+        "median_wait_ratio": 2.112101609340486,
+        "floor_decided": 0,
+        "jobs_over_limit": 11,
+        "met_with_extreme_wait": 0
+      }
+    ],
+    "checks": [
+      {
+        "workload": "seed-1",
+        "policy": "easy_backfill",
+        "placement": "first_fit",
+        "p99_wait": 12676,
+        "baseline_p99_wait": 12676,
+        "wait_ratio": 1.0,
+        "met": {
+          "100": true,
+          "125": true,
+          "150": true,
+          "200": true
+        },
+        "floor_decided": false,
+        "jobs_over_limit": 1,
+        "max_wait": 16818,
+        "baseline_max_wait": 16818
+      },
+      {
+        "workload": "seed-1",
+        "policy": "sjf_skip",
+        "placement": "first_fit",
+        "p99_wait": 26773,
+        "baseline_p99_wait": 12676,
+        "wait_ratio": 2.112101609340486,
+        "met": {
+          "100": false,
+          "125": false,
+          "150": false,
+          "200": false
+        },
+        "floor_decided": false,
+        "jobs_over_limit": 11,
+        "max_wait": 77451,
+        "baseline_max_wait": 16818
+      }
+    ]
+  }
+}

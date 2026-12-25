@@ -8,8 +8,8 @@ restructure their own organization outperform fixed organizations and single age
 The first environment is GPU cluster scheduling. In later phases, agents will write scheduling policies, and an
 independent simulator will score them.
 
-**Status: Phase 0.** The simulator, with GPU nodes and placement, the baseline policies and the evaluator work. **There are no AI agents yet, and
-there are no research results.** See [docs/PROGRESS.md](docs/PROGRESS.md).
+**Status: Phase 0.** The simulator, the baseline policies, the evaluator and an interactive replay viewer work.
+**There are no AI agents yet, and there are no research results.** See [docs/PROGRESS.md](docs/PROGRESS.md).
 
 ## Quick start
 
@@ -24,18 +24,19 @@ uv run orgsim compare --config configs/handworked.yaml
 
 ```
 handworked: 1 workload(s), 5 jobs, 4 GPUs, drained
-policy                    unfinished  not arrived  mean JCT  p95 JCT  mean wait  max wait  slowdown  GPU alloc
-fifo                               0            0      14.6     17.0      9.800      15.0     1.460      0.774
-easy_backfill                      0            0      11.8     16.0      7.000      14.0     1.300      0.812
-sjf_estimate                       0            0      14.0     19.0      9.200      15.0     1.440      0.774
-sjf_skip                           0            0     8.800     16.0      4.000      11.0     1.120      0.956
-sjf_oracle [ORACLE]                0            0      10.6     19.0      5.800      14.0     1.220      0.812
-sjf_skip_oracle [ORACLE]           0            0     8.800     16.0      4.000      11.0     1.120      0.956
+policy                    unfinished  not arrived  mean JCT  mean wait  p99 wait  max wait  slowdown  p99 slowd.   jobs/h  GPU alloc
+fifo                               0            0      14.6      9.800      15.0      15.0     1.460       1.700    857.1      0.774
+easy_backfill                      0            0      11.8      7.000      14.0      14.0     1.300       1.600    900.0      0.812
+sjf_estimate                       0            0      14.0      9.200      15.0      15.0     1.440       1.900    857.1      0.774
+sjf_skip                           0            0     8.800      4.000      11.0      11.0     1.120       1.600  1,058.8      0.956
+sjf_oracle [ORACLE]                0            0      10.6      5.800      14.0      14.0     1.220       1.900    900.0      0.812
+sjf_skip_oracle [ORACLE]           0            0     8.800      4.000      11.0      11.0     1.120       1.600  1,058.8      0.956
 ```
 
-JCT is job completion time: completion minus submission. These five jobs can be
-[checked by hand](docs/SIMULATION.md#check-it-by-hand). So can `configs/fragmentation.yaml`, in which a job waits 15
-seconds although enough GPUs are free, because they are on different nodes.
+The command also prints waits by job size and a provisional fairness check, left out here. JCT is job completion
+time: completion minus submission. These five jobs can be [checked by hand](docs/SIMULATION.md#check-it-by-hand).
+So can `configs/fragmentation.yaml`, in which a job waits 15 seconds although enough GPUs are free, because they are
+on different nodes.
 
 | Config | Shows |
 |---|---|
@@ -43,6 +44,21 @@ seconds although enough GPUs are free, because they are on different nodes.
 | `fragmentation.yaml` | How placement alone changes a schedule, on five jobs |
 | `example.yaml` | All policies on 20 synthetic workloads, 16 GPUs on one node |
 | `nodes.yaml` | The same workloads on two nodes, with three placement rules |
+| `cluster.yaml` | 160 jobs on four nodes, one workload, for the viewer |
+| `fairness.yaml` | EASY against `sjf_skip` on one workload, for the viewer |
+
+## Viewer
+
+Replays recorded runs: every GPU by node, the queue, and two policies or placement rules side by side. Needs Node 22.12+.
+
+```
+cd viewer
+npm ci
+npm run dev
+```
+
+It opens with four recorded examples and reads any run saved with `--out`. It contains no scheduling logic. See
+[docs/VISUALIZATION.md](docs/VISUALIZATION.md).
 
 ## Commands
 
@@ -72,8 +88,8 @@ for jobs that span nodes. It does not predict the behaviour of a real cluster. T
 
 | | |
 |---|---|
-| Research | [Objective](docs/RESEARCH.md) · [Literature review](docs/LITERATURE_REVIEW.md) · [Experiments](docs/EXPERIMENTS.md) · [Datasets](docs/DATASET.md) |
-| Method | [Simulation model](docs/SIMULATION.md) · [Validation](docs/VALIDATION.md) · [Collaboration](docs/COLLABORATION.md) |
+| Research | [Question](docs/RESEARCH.md) · [Literature review](docs/LITERATURE_REVIEW.md) · [Experiments](docs/EXPERIMENTS.md) · [Datasets](docs/DATASET.md) |
+| Method | [Simulation model](docs/SIMULATION.md) · [Scheduling objective](docs/OBJECTIVE.md) · [Validation](docs/VALIDATION.md) · [Collaboration](docs/COLLABORATION.md) |
 | Engineering | [Architecture](docs/ARCHITECTURE.md) · [Agent protocol](docs/AGENT_PROTOCOL.md) · [Remote execution](docs/REMOTE_EXECUTION.md) · [Visualization](docs/VISUALIZATION.md) |
 | Project | [Progress](docs/PROGRESS.md) · [Roadmap](docs/ROADMAP.md) · [Decisions](docs/DECISIONS.md) |
 

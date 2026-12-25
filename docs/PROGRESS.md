@@ -4,8 +4,8 @@ Last updated: 2026-12-24. Update this file in every change that alters project s
 
 ## State
 
-**Phase 0, Milestones 0.1, 0.1.1 and 0.2 are complete.** Later milestones and phases have not started. There is no
-agent code, no viewer, no trace data, and no research result.
+**Phase 0, Milestones 0.1, 0.1.1, 0.2 and the replay viewer are complete.** The scheduling objective is implemented
+but provisional. Later phases have not started. There is no agent code, no trace data, and no research result.
 
 ### Working
 
@@ -16,12 +16,16 @@ agent code, no viewer, no trace data, and no research result.
 - Fragmentation metric: share of time a job is blocked by node boundaries alone
 - Seeded synthetic workloads and JSON workload files
 - `orgsim run`, `compare` and `verify`; saved runs with provenance
-- 225 tests, strict type checking, linting, and a CI workflow for Linux and Windows on Python 3.11 and 3.14
+- Provisional objective: mean JCT with a P99 wait limit relative to EASY, reported at four limits
+- Replay viewer: two runs side by side, playback, charts, job inspector, four recorded examples, and any saved run
+- 240 Python and 71 viewer tests, strict type checking, linting, and a CI workflow for Linux and Windows on Python
+  3.11 and 3.14, plus the viewer
 
 ### Verified how
 
 All tests, lint and type checks pass on Windows 11 with Python 3.14. Both documented installation methods were
-tested from a clean copy. **The CI workflow has not run yet**, because nothing has been pushed. Linux and Python
+tested from a clean copy at Milestone 0.2. The viewer was operated and inspected in Chrome at 1280 to 1920 pixels
+wide; other browsers are untested. **The CI workflow has not run yet**, because nothing has been pushed. Linux and Python
 3.11 are therefore untested.
 
 ### Fixed in 0.1.1 after an outside review
@@ -36,21 +40,23 @@ tested from a clean copy. **The CI workflow has not run yet**, because nothing h
 ### Not implemented
 
 GPU types, GPU sharing, speed loss across nodes, preemption, users and fair share, trace ingestion, sandboxing, the
-agent runtime, remote execution, and the viewer.
+agent runtime, and remote execution.
 
 ## Decisions needed from the maintainer
 
-1. **Objective.** What limit on extreme waits should accompany mean JCT? (D16 in [DECISIONS.md](DECISIONS.md))
-2. **Viewer.** Approve the scope in [VISUALIZATION.md](VISUALIZATION.md) and the start of work.
-3. **Name.** Keep "OrgSim" or rename, for example to "Inference Inc."? (D20) "OrgSim" is already used by at least two
-   related repositories.
-4. **Helios download**, when Milestone 0.4 starts.
+1. **Next milestone.** More baselines, or trace ingestion (0.4)?
+2. **Helios download**, 36 MB, needed for 0.4.
+3. **Objective, later.** Whether to add a second constraint on the widest jobs, and on what share of workloads the
+   limit must hold. Better decided with Helios data. See [OBJECTIVE.md](OBJECTIVE.md).
 
 The research question, the choice of traces and the order of phases were approved on 24 December 2026 (D17 to D19).
 
 ## Known issues
 
-- Mean JCT alone favours `sjf_skip`, which delays wide jobs severely. This needs decision 1.
+- **No current policy beats EASY on mean JCT and reliably stays within the provisional limit.** `sjf_skip` does so on 6
+  of 20 one-node workloads, and in half of those some job still waits over twice EASY's maximum.
+- The 125% limit has not been checked against real data, and the conclusion changes with the threshold.
+- The viewer's limits are listed in [VISUALIZATION.md](VISUALIZATION.md#the-replay-viewer).
 - True runtimes improve `sjf_skip` by only about 1.5% on the example workload. This does **not** show that it is near
   optimal. Headroom has not been measured.
 - Fragmentation results come from one synthetic generator with every multi-GPU job colocated. `best_fit` was not
@@ -63,8 +69,6 @@ The research question, the choice of traces and the order of phases were approve
 
 ## Next task
 
-**Replay viewer** ([VISUALIZATION.md](VISUALIZATION.md), [ROADMAP.md](ROADMAP.md)), once approved. The saved files
-already contain everything it needs, and a test proves that by rebuilding the cluster from them. Start with
-`configs/fragmentation.yaml`, whose schedules are worked out by hand.
-
-Milestone 0.3 needs decision 1. Milestone 0.4 needs decision 4.
+Recommended: **More baselines** ([ROADMAP.md](ROADMAP.md)): skip-ahead FIFO, conservative backfilling, and EASY with
+shortest-first backfill. They need no data and matter more now: under the provisional objective EASY is hard to beat,
+so agents must be compared with stronger policies of its kind. Then 0.4, once the Helios download is approved.

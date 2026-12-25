@@ -59,6 +59,9 @@ machine that runs the experiment. That becomes important when agents produce the
 | EASY never breaks a reservation when no estimate is too low | Backfilling errors | `test_properties.py` |
 | Changing everything unobservable at time *t* leaves decisions up to *t* unchanged | Leaks of future information | `test_properties.py` |
 | Mean wait against Erlang C (M/M/4) and Pollaczek-Khinchine (M/G/1) | Systematic bias, wrong generator | `test_theory.py` |
+| Hand-worked objective cases: zero and tiny baseline waits, rare extreme waits, unfinished runs, pairing by placement | A limit that passes when it should not | `test_objective.py` |
+| The viewer's replay against the hand-worked tables, a brute-force event-by-event rebuild, and the evaluator's own metrics | A viewer that shows something that did not happen | `viewer/src/replay.test.ts` |
+| The viewer's bundled examples re-recorded and compared byte for byte | Stale examples | `test_viewer_examples.py` |
 | Byte-identical artifacts from repeated runs; pinned generator output | Nondeterminism | `test_experiment.py` |
 
 The queueing tests set their tolerance from the measured standard error over eight seeds. An earlier
@@ -69,7 +72,8 @@ the engine agreed exactly with an independent recurrence and with theory within 
 During development, 16 deliberate bugs were injected into the policies, engine and evaluator. The first
 pass missed two and a later one was caught only by chance. Tests were added and all 16 are now caught.
 This was a manual exercise, not part of CI. It was repeated for Milestones 0.1.1 and 0.2 with 27 new bugs in
-placement, reservations, the audit, the metrics, pairing and `verify`. All were caught.
+placement, reservations, the audit, the metrics, pairing and `verify`. All were caught. For the viewer, 22 bugs were
+injected into the replay logic. Three survived, tests were added, and those three are now caught.
 
 ### What this does not show
 

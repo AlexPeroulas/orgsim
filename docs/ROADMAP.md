@@ -8,9 +8,9 @@ Milestones in dependency order. A milestone is done when its acceptance criteria
 | **0.1 Core** (done) | Engine, five policies, evaluator, CLI, tests, docs | All checks pass; hand-worked example matches | |
 | **0.1.1 Integrity** (done) | Strict `verify`, pairing by workload, horizon eligibility rule, `sjf_skip_oracle` | Reported failures reproduced, then fixed with regression tests | 0.1 |
 | **0.2 Placement** (done) | Nodes, colocated jobs, three placement rules, fragmentation metric, node-aware audit | Hand-worked fragmentation cases pass; one-node clusters reproduce 0.1 results exactly | 0.1.1 |
-| **Replay viewer** (next) | Interactive replay of saved runs: GPUs by node, queue, time slider, two runs side by side. Scope in [VISUALIZATION.md](VISUALIZATION.md) | Matches both hand-worked examples; reads saved files only; no scheduling logic | 0.2; approval to start |
+| **Replay viewer** (done) | Interactive replay of saved runs: GPUs by node, queue, time slider, two runs side by side. Scope in [VISUALIZATION.md](VISUALIZATION.md) | Matches both hand-worked examples; reads saved files only; no scheduling logic | 0.2 |
 | **More baselines** | Skip-ahead FIFO, conservative backfilling, EASY with shortest-first backfill | Hand-worked tests; needed before 0.6 so that agents face strong baselines | 0.2 |
-| **0.3 Objective** | Fixed task objective with a wait or slowdown limit | D16 decided and implemented as a metric | 0.1 |
+| **0.3 Objective** (provisional) | Mean JCT with a P99 wait limit relative to EASY. See [OBJECTIVE.md](OBJECTIVE.md) | Implemented and reported at four limits (done); checked on Helios and fixed before any agent optimizes it (open) | 0.1; 0.4 to close |
 | **0.4 Trace ingestion** | Converter for the primary trace, with an exclusion report | Every row is converted or counted by reason; split frozen with hashes | Approval to download Helios |
 | **0.5 Trace fidelity** | Simulated original policy against observed delays | Agreement reported, whatever it is | 0.4 |
 | **0.6 Headroom** | Tuned parametric policy and offline reference | Gap measured on validation data; proceed or redesign decided | 0.2, 0.3, more baselines |
@@ -21,7 +21,7 @@ Milestones in dependency order. A milestone is done when its acceptance criteria
 | **Remote execution** | `deploy`, `run --remote`, `status`, `results`, `cancel` | A run survives the laptop closing and verifies locally | 1.1; access approved |
 | **2 to 7** | One study each | Conclusion and decision written | The previous phase |
 
-The replay viewer comes first. 0.3 and the extra baselines do not depend on it. Phases run in order: one agent (1),
+Phases run in order: one agent (1),
 then collaboration quality (2 and 3), and only then hierarchy and other fixed structures (4). Skip-ahead FIFO
 and conservative backfilling were planned for 0.2. They change scheduling order, not placement, so they moved to their
 own row.

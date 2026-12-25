@@ -1,0 +1,210 @@
+{
+  "schema_version": 4,
+  "cluster": {
+    "nodes": [
+      4,
+      4
+    ]
+  },
+  "workloads": {
+    "fragmentation": {
+      "sha256": "0a22fa66417fa1bed7a5eb20c4e629939c109adc0da05ffd5cdc4866e5ded05e",
+      "jobs": 5,
+      "estimates_are_exact": false
+    }
+  },
+  "runs": [
+    {
+      "workload": "fragmentation",
+      "policy": "fifo",
+      "placement": "first_fit",
+      "oracle": false,
+      "metrics": {
+        "outcome": "drained",
+        "jobs_completed": 5,
+        "jobs_unfinished": 0,
+        "jobs_not_submitted": 0,
+        "mean_jct": 16.6,
+        "median_jct": 20.0,
+        "p95_jct": 20,
+        "p99_jct": 20,
+        "mean_wait": 3.0,
+        "p95_wait": 15,
+        "p99_wait": 15,
+        "max_wait": 15,
+        "mean_bounded_slowdown": 1.1800000000000002,
+        "p99_bounded_slowdown": 1.9,
+        "makespan": 25,
+        "mean_jct_lower_bound": 16.6,
+        "gpu_allocation": 0.62,
+        "throughput_per_hour": 720.0,
+        "fragmentation_share": 0.6,
+        "wait_by_gpus": [
+          {
+            "group": "1",
+            "jobs": 1,
+            "mean_wait": 0.0,
+            "p99_wait": 0,
+            "max_wait": 0
+          },
+          {
+            "group": "2",
+            "jobs": 2,
+            "mean_wait": 0.0,
+            "p99_wait": 0,
+            "max_wait": 0
+          },
+          {
+            "group": "3",
+            "jobs": 2,
+            "mean_wait": 7.5,
+            "p99_wait": 15,
+            "max_wait": 15
+          }
+        ],
+        "wait_by_runtime": [
+          {
+            "group": "<5m",
+            "jobs": 5,
+            "mean_wait": 3.0,
+            "p99_wait": 15,
+            "max_wait": 15
+          }
+        ]
+      }
+    },
+    {
+      "workload": "fragmentation",
+      "policy": "fifo",
+      "placement": "best_fit",
+      "oracle": false,
+      "metrics": {
+        "outcome": "drained",
+        "jobs_completed": 5,
+        "jobs_unfinished": 0,
+        "jobs_not_submitted": 0,
+        "mean_jct": 13.6,
+        "median_jct": 20.0,
+        "p95_jct": 20,
+        "p99_jct": 20,
+        "mean_wait": 0.0,
+        "p95_wait": 0,
+        "p99_wait": 0,
+        "max_wait": 0,
+        "mean_bounded_slowdown": 1.0,
+        "p99_bounded_slowdown": 1.0,
+        "makespan": 25,
+        "mean_jct_lower_bound": 13.6,
+        "gpu_allocation": 0.62,
+        "throughput_per_hour": 720.0,
+        "fragmentation_share": 0.0,
+        "wait_by_gpus": [
+          {
+            "group": "1",
+            "jobs": 1,
+            "mean_wait": 0.0,
+            "p99_wait": 0,
+            "max_wait": 0
+          },
+          {
+            "group": "2",
+            "jobs": 2,
+            "mean_wait": 0.0,
+            "p99_wait": 0,
+            "max_wait": 0
+          },
+          {
+            "group": "3",
+            "jobs": 2,
+            "mean_wait": 0.0,
+            "p99_wait": 0,
+            "max_wait": 0
+          }
+        ],
+        "wait_by_runtime": [
+          {
+            "group": "<5m",
+            "jobs": 5,
+            "mean_wait": 0.0,
+            "p99_wait": 0,
+            "max_wait": 0
+          }
+        ]
+      }
+    },
+    {
+      "workload": "fragmentation",
+      "policy": "fifo",
+      "placement": "worst_fit",
+      "oracle": false,
+      "metrics": {
+        "outcome": "drained",
+        "jobs_completed": 5,
+        "jobs_unfinished": 0,
+        "jobs_not_submitted": 0,
+        "mean_jct": 16.6,
+        "median_jct": 20.0,
+        "p95_jct": 20,
+        "p99_jct": 20,
+        "mean_wait": 3.0,
+        "p95_wait": 15,
+        "p99_wait": 15,
+        "max_wait": 15,
+        "mean_bounded_slowdown": 1.1800000000000002,
+        "p99_bounded_slowdown": 1.9,
+        "makespan": 25,
+        "mean_jct_lower_bound": 16.6,
+        "gpu_allocation": 0.62,
+        "throughput_per_hour": 720.0,
+        "fragmentation_share": 0.6,
+        "wait_by_gpus": [
+          {
+            "group": "1",
+            "jobs": 1,
+            "mean_wait": 0.0,
+            "p99_wait": 0,
+            "max_wait": 0
+          },
+          {
+            "group": "2",
+            "jobs": 2,
+            "mean_wait": 0.0,
+            "p99_wait": 0,
+            "max_wait": 0
+          },
+          {
+            "group": "3",
+            "jobs": 2,
+            "mean_wait": 7.5,
+            "p99_wait": 15,
+            "max_wait": 15
+          }
+        ],
+        "wait_by_runtime": [
+          {
+            "group": "<5m",
+            "jobs": 5,
+            "mean_wait": 3.0,
+            "p99_wait": 15,
+            "max_wait": 15
+          }
+        ]
+      }
+    }
+  ],
+  "comparison": {
+    "mean_jct_comparable": true,
+    "reason": "an interval needs at least 2 workloads",
+    "paired_mean_jct_change": []
+  },
+  "objective": {
+    "status": "provisional",
+    "minimize": "mean_jct",
+    "baseline_policy": "easy_backfill",
+    "limit_percent": 125,
+    "floor_seconds": 60,
+    "reason": "easy_backfill is not among the policies",
+    "sensitivity": [],
+    "checks": []
+  }
+}

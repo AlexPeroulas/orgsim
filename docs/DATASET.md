@@ -5,7 +5,7 @@ downloaded.** "User-reported" marks figures from unanswered GitHub issues. Check
 
 ## Choice of traces
 
-Approved by the maintainer on 24 December 2026. **Downloading still needs separate approval.** The project was
+Approved by the maintainer on 24 December 2026, and confirmed again with the viewer milestone. **Downloading still needs separate approval.** The project was
 planned around Alibaba GPU v2020; the evidence favoured a different order:
 
 | Role | Dataset | Why |

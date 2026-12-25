@@ -10,7 +10,7 @@ config.yaml --> experiment --> workload (immutable)
           (which) --job ids-> |        (where)     v
                               +--> event log --> evaluation --> metrics
                                        |                           |
-                                       +------- saved run ---------+--> verify, future viewer
+                                       +------- saved run ---------+--> verify, viewer
 ```
 
 | Component | Module | Depends on | Key property |
@@ -21,9 +21,13 @@ config.yaml --> experiment --> workload (immutable)
 | Engine | `engine.py` | workloads, placement, policies | Outputs an event log and nothing else |
 | Evaluation | `evaluation.py` | workloads, `Event` type | Audits the log; shares no logic with the engine, and does not import `placement` |
 | Experiments | `experiment.py` | all of the above | Validated configs, provenance, `verify` |
+| Objective | `objective.py` | evaluation | Provisional; compares waits with EASY's, run by run |
 | CLI | `cli.py` | experiments | No logic of its own |
 
-About 1,400 lines of Python and two runtime dependencies (pydantic, PyYAML).
+About 1,700 lines of Python and two runtime dependencies (pydantic, PyYAML).
+
+The **viewer** (`viewer/`, TypeScript) is separate. It shares no code with Python and reads only saved run
+directories. See [VISUALIZATION.md](VISUALIZATION.md).
 
 ### Interfaces that later phases rely on
 
@@ -119,5 +123,7 @@ recorded logs, and repeated generation is a statistical question.
 | Polars or Pandas, PyArrow | At trace ingestion | Needed for multi-million-row CSVs |
 | SQLite | When JSON is too slow to search | A directory of JSON is enough now |
 | SimPy | No | The event loop is about 70 lines; coroutines would hide the ordering rules |
+| React, Vite, TypeScript, Vitest | Used by the viewer | A static site with no backend |
+| D3 or a chart library | No | The charts are step lines on one shared time axis: a few lines of SVG |
 | FastAPI | No | The website is static |
 | Docker | Phase 1 | Sandbox for agent-written policies |

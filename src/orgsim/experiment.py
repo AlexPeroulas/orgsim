@@ -12,13 +12,22 @@ from datetime import UTC, datetime
 from importlib.metadata import version
 from itertools import product
 from pathlib import Path
-from typing import Annotated, Any, Self
+from typing import Annotated, Any, Self, cast
 
 import yaml
 from pydantic import BaseModel, ConfigDict, Field, TypeAdapter, field_validator, model_validator
 
 from orgsim.engine import Event, simulate
 from orgsim.evaluation import Metrics, audit, compute_metrics
+from orgsim.objective import (
+    BASELINE,
+    FLOOR_SECONDS,
+    LIMIT_PERCENT,
+    FairnessCheck,
+    Sensitivity,
+    check,
+    summarize,
+)
 from orgsim.placement import PLACEMENTS
 from orgsim.policies import POLICIES
 from orgsim.workload import (
@@ -30,7 +39,7 @@ from orgsim.workload import (
     load_workload,
 )
 
-SCHEMA_VERSION = 3  # bump when the layout or meaning of saved files changes
+SCHEMA_VERSION = 4  # bump when the layout or meaning of saved files changes
 RESAMPLES = 10_000
 _EVENT = TypeAdapter(Event)
 
@@ -214,6 +223,49 @@ def compare(
     return Comparison(True, None, tuple(changes))
 
 
+@dataclass(frozen=True, slots=True)
+class Objective:
+    """The provisional objective: least mean JCT within a P99 wait limit relative to EASY."""
+
+    status: str
+    minimize: str
+    baseline_policy: str
+    limit_percent: int
+    floor_seconds: int
+    reason: str | None  # why the limit could not be evaluated
+    sensitivity: tuple[Sensitivity, ...]
+    checks: tuple[FairnessCheck, ...]
+
+
+def evaluate_objective(runs: Sequence[Run]) -> Objective:
+    """Check every run against EASY on the same workload and placement."""
+
+    def result(reason: str | None, checks: Sequence[FairnessCheck] = ()) -> Objective:
+        return Objective(
+            "provisional",
+            "mean_jct",
+            BASELINE,
+            LIMIT_PERCENT,
+            FLOOR_SECONDS,
+            reason,
+            summarize(checks),
+            tuple(checks),
+        )
+
+    if any(run.metrics.p99_wait is None for run in runs):
+        return result("some runs did not drain or have no jobs")
+    baselines = {(r.workload, r.placement): r.metrics for r in runs if r.policy == BASELINE}
+    if not baselines:
+        return result(f"{BASELINE} is not among the policies")
+    return result(
+        None,
+        [
+            check(r.workload, r.condition, r.events, baselines[r.workload, r.placement])
+            for r in runs
+        ],
+    )
+
+
 def _git(*args: str) -> str | None:
     try:
         done = subprocess.run(
@@ -238,7 +290,10 @@ def results_dict(
     config: ExperimentConfig, workloads: dict[str, Workload], runs: Sequence[Run]
 ) -> dict[str, Any]:
     comparison = compare(runs, workloads, config.conditions)
-    return {
+    # In the order of the config, so that the result does not depend on the order of `runs`.
+    order = {key: i for i, key in enumerate(product(sorted(workloads), config.conditions))}
+    runs = sorted(runs, key=lambda run: order[run.workload, run.condition])
+    results = {
         "schema_version": SCHEMA_VERSION,
         # GPU ids in the event logs are consecutive: node 0 holds the first ones, and so on.
         "cluster": {"nodes": list(config.cluster)},
@@ -260,9 +315,10 @@ def results_dict(
             }
             for run in runs
         ],
-        "comparison": asdict(comparison)
-        | {"paired_mean_jct_change": [asdict(c) for c in comparison.paired_mean_jct_change]},
+        "comparison": asdict(comparison),
+        "objective": asdict(evaluate_objective(runs)),
     }
+    return cast(dict[str, Any], json.loads(json.dumps(results)))  # exactly what a file holds
 
 
 def save(
