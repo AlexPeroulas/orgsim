@@ -1,0 +1,7 @@
+# Five jobs on two 4-GPU nodes. Only the placement rule differs between runs.
+# docs/SIMULATION.md works through every schedule by hand.
+name: fragmentation
+nodes: [4, 4]
+policies: [fifo]
+placements: [first_fit, best_fit, worst_fit]
+workload_file: ../examples/fragmentation.json

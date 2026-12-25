@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+dist/
+build/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+
+# Run artifacts and data: never committed (use small fixtures in examples/)
+runs/
+data/
+*.parquet
+*.db
+*.sqlite*
+*.log
+
+# Model weights
+*.gguf
+*.safetensors
+
+# Secrets and machine-specific configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.local.*
+.claude/settings.local.json
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Future frontend
+node_modules/

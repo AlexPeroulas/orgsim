@@ -1,0 +1,5 @@
+# Five jobs on four GPUs. docs/SIMULATION.md works through every schedule by hand.
+name: handworked
+gpus: 4
+policies: [fifo, easy_backfill, sjf_estimate, sjf_skip, sjf_oracle, sjf_skip_oracle]
+workload_file: ../examples/handworked.json
