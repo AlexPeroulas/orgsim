@@ -76,4 +76,5 @@ The research question, the choice of traces and the order of phases were approve
 
 ## Next task
 
-After the decisions above: 1.0, the sandbox, with a suite of cheating policies. Then 1.1 with a mock model.
+After the decisions above: 1.0, the sandbox, with a suite of cheating policies. Then 1.1 with a mock model. The design is in
+[EXPERIMENTS.md](EXPERIMENTS.md#proposed-first-experiment-not-approved).

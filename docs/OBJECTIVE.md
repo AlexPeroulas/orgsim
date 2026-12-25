@@ -52,6 +52,9 @@ with 95% intervals that resample virtual clusters.
 | `easy_backfill`, exact estimates (oracle) | +1.5% [-3.0, 6.0] | 36 | 50 | 56 | 59 | 1 |
 | `easy_sjbf`, exact estimates (oracle) | +0.6% [-3.7, 4.8] | 36 | 52 | 58 | 61 | 0 |
 
+On validation (27 workloads), mean JCT against EASY: `fifo_skip` -10.6%, `sjf_skip` -7.2%, `easy_sjbf` -2.2%,
+`conservative_backfill` +7.7% (23 workloads), `sjf_estimate` +19.0%, `fifo` +30.1%. `fifo_skip` met 125% on all 27.
+
 **1. The limit does its job.** It accepts skip-ahead FIFO, which is faster than EASY and within the limit on every workload. It rejects
 shortest-first with skipping on a quarter of the workloads, where that policy buys its speed with the waits of wide jobs:
 its 64-GPU jobs wait 13.2 hours on average, against 6.3 under EASY and 4.8 under skip-ahead FIFO.

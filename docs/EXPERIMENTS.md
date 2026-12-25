@@ -124,6 +124,21 @@ about 10%, redesign the workloads. The threshold is a judgement, to be fixed bef
 
 **Result: failed on Helios as recorded, passed at 90% load.** See [Headroom](#headroom-how-much-could-a-better-scheduler-gain).
 
+### Proposed first experiment (not approved)
+
+1. **Task:** one agent writes one `schedule(state)` function, starting from `fifo_skip`.
+2. **Sandbox:** its code runs in a separate process without network or files and receives only `ClusterState`. A suite of
+   cheating policies must fail first.
+3. **Loop:** the model proposes code, it is scored on development, and the score goes back, until a fixed token budget is spent.
+   Every prompt, response, token count and score is logged.
+4. **Selection:** the best candidates are compared on validation, on several time-shifted copies of each workload to reduce
+   noise. Held-out is used once, at the end.
+5. **Comparators:** `fifo_skip`, the tuned policy, and independent attempts with the same token budget.
+
+Build order: the sandbox, the loop with a mock model, then one local model. It assumes the decisions in
+[PROGRESS.md](PROGRESS.md#decisions-needed-from-the-maintainer) on 90% load and the final objective. The expected gain is a few percent, so
+estimate from a pilot whether the design can detect it.
+
 | | |
 |---|---|
 | Question | Can one agent beat strong simple baselines, and how does the gain change with budget? |
