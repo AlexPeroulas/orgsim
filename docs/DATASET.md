@@ -1,11 +1,12 @@
 # Datasets
 
-Status: researched 2026-12-24 from READMEs, schema files, scripts and papers. **No trace has been
-downloaded.** "User-reported" marks figures from unanswered GitHub issues. Check them on first load.
+Status: **Helios is downloaded, converted and split** (2026-12-24); see [Helios in OrgSim](#helios-in-orgsim). The other
+traces were only researched, from READMEs, schema files, scripts and papers. "User-reported" marks figures from
+unanswered GitHub issues. Check them on first load.
 
 ## Choice of traces
 
-Approved by the maintainer on 24 December 2026, and confirmed again with the viewer milestone. **Downloading still needs separate approval.** The project was
+Approved by the maintainer on 24 December 2026. Downloading any trace but Helios needs separate approval. The project was
 planned around Alibaba GPU v2020; the evidence favoured a different order:
 
 | Role | Dataset | Why |
@@ -15,7 +16,114 @@ planned around Alibaba GPU v2020; the evidence favoured a different order:
 | Optional third | Acme Seren | 2023 A100 cluster with LLM workloads. |
 
 Swap the first two if heterogeneous hardware or GPU sharing becomes a core claim. Helios cannot
-test either. Until a trace is loaded, all results use synthetic workloads.
+test either.
+
+## Helios in OrgSim
+
+Four GPU clusters at SenseTime (Venus, Earth, Saturn, Uranus), April to September 2020. [Repository][helios],
+[paper][heliospaper] (Hu et al., SC 2021, doi 10.1145/3458817.3476223).
+
+### Source and license
+
+| | |
+|---|---|
+| File | `data.zip`, 36,437,672 bytes, from the authors' repository at commit `159f0ca` |
+| SHA-256 | `3d22a5f6c0ae669e2fcbfe4200fa9c48664507bc397c677bad8f085222c032ac` (the converter refuses anything else) |
+| License | CC BY 4.0. The README asks users to cite the paper and welcomes academic use |
+| In Git | Only `configs/helios_split.json`: names, sizes and hashes of the workloads. No rows of the trace |
+
+To reproduce it, download [the archive][heliosfile] to `data/helios/data.zip`, then:
+
+```
+uv run python -m orgsim.helios data/helios/data.zip data/helios/workloads
+```
+
+This takes about half a minute and stops with an error if any workload differs from the committed split.
+
+### What a workload is
+
+**One virtual cluster (VC) in one calendar month.** A VC is a group of 8-GPU nodes that belongs to one team and has its own
+queue. Nodes are not shared between VCs, so each VC is a small independent cluster, 16 to 328 GPUs here.
+
+How the parts of the trace map to the simulator:
+
+| Helios | OrgSim | Quality |
+|---|---|---|
+| Submit, start and end times | Arrival, and runtime = end - start | Exact, in seconds |
+| GPUs requested | The same | Exact |
+| VC capacity per day | Number of 8-GPU nodes | Exact; only months in which it did not change |
+| Whole GPUs, no preemption, one queue per VC | The same | Matches the paper |
+| Jobs packed "into as few nodes as possible" | `colocated` for every multi-GPU job | Matches the paper. 0.04 to 0.2% of jobs used more nodes than needed; they are kept, and counted as `spread_wider` |
+| Jobs running or queued when the month begins | Added at the start; running ones with the time they had left | Exact, so months do not begin with an empty cluster |
+| Failed and cancelled jobs | Kept with their recorded runtime | They did hold GPUs, but under another schedule they might have ended differently |
+| **Runtime estimates** | **None in the trace. Predicted from the user's earlier jobs** | **An assumption, see below** |
+| **CPU jobs and CPU limits** | **Left out** (1.78 million CPU jobs) | **Lost.** They ran on the same clusters, so a GPU job may have waited for CPUs |
+| **Jobs cancelled while waiting** | **Not in the trace** | **Lost.** Real queues were longer than they look |
+| **Node failures and maintenance** | **Not in the trace** | **Lost** |
+| GPU type | Not in the trace per job | Lost. Each VC is treated as uniform |
+
+**Estimates.** Each job is predicted to run as long as the mean of the last two finished jobs of the same user with the
+same number of GPUs; failing that, of the same user; failing that, of the same VC. Only jobs that had finished when it was
+submitted count. [Tsafrir et al. 2007][tsafrir] use the last two jobs of the user. Six such rules were compared on the
+development months and none was clearly better. The predictions are poor: depending on the cluster, 47 to 85% are within a
+factor of two, and about half to two thirds of the jobs of over an hour are predicted at under half their runtime.
+One small leak remains: "finished" refers to the recorded history, and a simulated schedule may finish those jobs at other times.
+
+### What was excluded
+
+A VC-month is used only if its capacity was constant and not zero, at least 500 GPU jobs were submitted (so that five lie
+beyond P99), and those jobs asked for at least 50% of its GPU time. The rules were fixed before any policy was run.
+
+| | Development | Validation | Held-out |
+|---|---:|---:|---:|
+| Workloads used | 69 | 27 | 130 |
+| Jobs submitted in them | 390,474 | 158,672 | 636,289 |
+| Median load | 84% | 80% | 83% |
+| VC-months excluded | 103 | 35 | 97 |
+| Jobs in those | 183,003 (32%) | 96,184 (38%) | 115,252 (15%) |
+| - capacity changed | 48 | 17 | 45 |
+| - under 500 jobs | 36 | 13 | 34 |
+| - load under 50% | 16 | 4 | 17 |
+| - no capacity recorded | 3 | 1 | 1 |
+
+Also outside: 590 GPU jobs from before April. **Results therefore describe busy VCs of constant size, not Helios as a whole.**
+
+### Split
+
+Always by submission time, never at random.
+
+| | Development | Validation | Held-out |
+|---|---|---|---|
+| Venus, Earth, Saturn | Apr-Jun | Jul | Aug-Sep 27 |
+| Uranus | | | whole cluster |
+
+- **Development** is for building and tuning. **Validation** is for choosing between finished candidates. **Held-out** is
+  for one final evaluation.
+- **No policy has been run on a held-out workload.** The study scripts refuse to load that split. Only file integrity checks and
+  what the converter records, such as the number of jobs and the load, have been seen.
+- 29 of the 55 held-out VCs also appear in development, in earlier months. The other 26 are new, 14 of them
+  from Uranus. Report the two groups separately.
+- **Secrecy is limited.** The trace is public, and a language model may have read about it. Workloads contain new job ids and
+  times that start at zero. Do not tell an agent the dataset, the cluster or the month.
+
+### Does the simulator reproduce what happened?
+
+Only in part. `studies/helios_fidelity.py` simulates the 69 development workloads and compares each job's wait with the
+recorded one. The paper describes the scheduler as first-in-first-out within each VC.
+
+| Policy | Mean of workload mean waits | Median ratio to recorded | Within 2x of recorded | Rank correlation |
+|---|---:|---:|---:|---:|
+| Recorded | 1,939 s | | | |
+| `fifo` | 24,313 s | 5.63 | 15 of 66 | 0.47 |
+| `fifo_skip` | 3,567 s | 1.14 | 46 of 66 | 0.78 |
+| `easy_backfill` | 4,229 s | 1.52 | 40 of 66 | 0.66 |
+
+- **The real scheduler was not strict FIFO.** Of the jobs that waited over a minute, 34% were overtaken by a job submitted
+  later. Skip-ahead FIFO describes the data much better.
+- With it, 74% of simulated waits are within a minute of the recorded ones, but most of those jobs hardly waited. On 20 of
+  66 workloads the mean wait is off by more than 2x, and on average the simulator makes queues longer than they were.
+- **So: use Helios for realistic arrivals, sizes and runtimes. Do not claim that OrgSim predicts waits in the real cluster.** Compare
+  simulated policies only with each other.
 
 ## Alibaba cluster-trace-gpu-v2020
 
@@ -105,22 +213,9 @@ Rules that follow:
 
 - Compare simulated policies only with other simulated policies, never with observed history.
 - First simulate the original policy and report how well it reproduces observed delays. If it does
-  not, say so beside every result from that trace.
+  not, say so beside every result from that trace. For Helios it does so only in part.
 - Test sensitivity to runtime changes and interference.
 - Report results with and without imputed jobs.
-
-## SenseTime Helios
-
-[Repository][helios], [paper][heliospaper]. Four clusters (Venus, Earth, Saturn, Uranus), 6,416 GPUs,
-3,362,981 jobs of which 1,580,464 use GPUs, April to September 2020.
-
-- Slurm with FIFO inside each virtual cluster (VC), gang-scheduled, exclusive GPUs, no preemption. This
-  is close to the current engine: each VC can be simulated as its own cluster of nodes. Whether jobs had to be
-  colocated must be checked in the paper and data before ingestion.
-- `cluster_gpu_number.csv` gives GPUs per VC per day. The engine assumes fixed capacity, so ingestion
-  must either choose periods of constant capacity or the engine must learn capacity changes.
-- No GPU type per job and no user runtime estimate. Time zone and per-cluster date coverage are
-  unconfirmed.
 
 ## Other traces
 
@@ -139,24 +234,12 @@ None of the large production GPU traces includes user runtime estimates. Estimat
 therefore need either a predictor trained only on jobs that have *already finished* at decision time,
 or an error distribution borrowed from PM100 or Eagle and labelled synthetic.
 
-## Proposed split
+## Proposed Alibaba split
 
-Always split by submit time, never at random.
+Trace seconds: development 1,094,400-3,513,600, validation 3,513,600-4,723,200, held-out 4,723,200-5,846,400. The
+boundaries rest on a user-reported minimum timestamp. Confirm them before freezing the split.
 
-| | Development | Validation | Held-out |
-|---|---|---|---|
-| Helios Venus, Earth, Saturn | Apr-Jun 2020 | Jul | Aug-Sep |
-| Helios Uranus | | | whole cluster |
-| Alibaba (trace seconds) | 1,094,400-3,513,600 | 3,513,600-4,723,200 | 4,723,200-5,846,400 |
-
-In each window the first 7 days are warm-up and are not scored; the window is then run until it drains.
-The Alibaba boundaries rest on a user-reported minimum timestamp. Confirm them, and Helios's date
-coverage, before freezing the split. Then record file hashes and do not change it.
-
-These traces are public, so a language model may have seen them. Hide dataset names, dates and
-published findings from agents.
-
-## Ingestion requirements (not implemented)
+## Ingestion requirements for any further trace
 
 Convert to the `Workload` schema; round times to integer seconds; count and report every excluded row
 by reason; never drop a job silently; record the source file's hash and the converter version.
@@ -166,6 +249,8 @@ by reason; never drop a job silently; record the source file's hash and the conv
 [rootreadme]: https://github.com/alibaba/clusterdata/blob/master/README.md
 [p20]: https://www.usenix.org/system/files/nsdi22-paper-weng.pdf
 [i198]: https://github.com/alibaba/clusterdata/issues/198
+[heliosfile]: https://raw.githubusercontent.com/S-Lab-System-Group/HeliosData/159f0caeec16600b9b6017862952a36aae01c43f/data.zip
+[tsafrir]: https://www.cs.huji.ac.il/~feit/papers/Pred07TPDS.pdf
 [helios]: https://github.com/S-Lab-System-Group/HeliosData
 [heliospaper]: https://arxiv.org/abs/2109.01313
 [acme]: https://github.com/InternLM/AcmeTrace

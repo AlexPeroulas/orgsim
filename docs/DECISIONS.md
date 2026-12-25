@@ -148,3 +148,15 @@ existing workloads, results and the schema version keep their meaning.
 Published versions either keep old promises and compress the schedule, or plan again. Planning again needs no stored state,
 so the policy is a function of what it is shown, like all others. The cost is speed, and on several nodes a promise may
 move.
+
+### D33. A Helios workload is one virtual cluster for one month
+A VC owns its nodes and has its own queue, so it is a cluster of its own. A month gives enough jobs for a P99, and constant
+capacity for most VCs. Months start with the jobs that were really running and queued, which replaces the planned 7-day
+warm-up: discarding a week would lose a quarter of the data. Changing capacity was not added to the engine, because
+enough months without it remain. The exclusion rules and their counts are in [DATASET.md](DATASET.md).
+
+### D34. The Helios split is frozen
+Frozen 2026-12-24, before any policy was run on it, in `configs/helios_split.json` with a hash for every workload.
+Development is April to June, validation July, held-out August and September plus all of Uranus. The converter fails if its
+output differs. Changing the split, the estimates or the exclusion rules after an agent has been tuned invalidates the
+held-out results.
